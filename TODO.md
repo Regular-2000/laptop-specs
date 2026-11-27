@@ -391,6 +391,12 @@ OPEN / next:
   the sketches (calipers + photo — ties in with §7 Chargers PHOTOSESSION).
 - dell.csv C-series rows say "legacy Dell barrel" but the plug is the 3-pin square PA-6 / PA-9 type — relabel
   (needs the PWRFAMS key + `chg-legacy-barrel.svg` icon changed in dell.html / precision.html together).
+- **Own photos** (best fix for the missing ones): one photo per plug of SM's own bricks — tip end-on next to a ruler
+  + the label — saved as `img/chargers/<card-id>.jpg` (≤ 1600 px, ~150 KB) and listed in the `photos` column with
+  author "SM". Priority: hp-ultra (black 4.8 × 1.7 Ultrabook tip — confirm label: 19.5 V 3.33 A, P/N), hp-45 blue,
+  hp-74, dell-45, tp-slim, asus-60, msi-rect, razer.
+- hp-ultra vs hp-bullet: both 4.8 × 1.7 nominal — check by hand whether an 18.5 V Compaq bullet plug and a 19.5 V
+  black Ultrabook plug really cross-fit (C row today).
 - Possible: per-brick "genuine vs fake" tells (weight, label fonts, ID chip) — needs hands-on samples, not web copy.
 - Possible: add more consumer lines (HP Pavilion / Envy blue tip years, Dell Inspiron / XPS details, Huawei,
   LG gram, Chromebooks) — only with sources.

@@ -65,6 +65,21 @@
   .ls a{white-space:nowrap}
   .src a{display:block;font-size:11.5px;word-break:break-all;margin:2px 0}
   .empty{color:var(--dim);padding:20px 4px}
+  /* photos */
+  .phw{width:112px;margin-top:6px}
+  .phw img{display:block;width:112px;height:84px;object-fit:cover;border-radius:7px;border:1px solid var(--line);background:#0e1117;cursor:zoom-in}
+  .phw .cr{font-size:9.5px;color:var(--dim);line-height:1.25;margin-top:2px;word-break:break-word}
+  .phw .cr a{color:var(--dim)}
+  .rp a{white-space:nowrap}
+  #lb{position:fixed;inset:0;z-index:50;background:rgba(5,7,10,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top)) 10px 14px}
+  #lb.on{display:flex}
+  #lb img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:8px}
+  #lb .cap{color:var(--text);font-size:13px;margin-top:8px;text-align:center;max-width:640px}
+  #lb .cr{color:var(--dim);font-size:11.5px;margin-top:3px;text-align:center}
+  #lb .x{position:absolute;top:calc(8px + env(safe-area-inset-top));right:12px;font-size:26px;color:var(--text);cursor:pointer;line-height:1;padding:4px 8px}
+  .gen{display:flex;gap:10px;flex-wrap:wrap}
+  .gen .phw,.gen .phw img{width:200px}
+  .gen .phw img{height:120px}
   /* look-alikes */
   .band{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
   .band h3{margin:0 0 4px;font-size:14px}
@@ -111,13 +126,14 @@
   <div class="tabs" id="tabs"></div>
 </header>
 <main id="main"><div class="empty">Loading…</div></main>
+<div id="lb" onclick="if(event.target===this||event.target.classList.contains('x'))LBX()"><span class="x" title="close">×</span><img alt=""><div class="cap"></div><div class="cr"></div></div>
 <footer>
   <div class="legend">
     <span><span class="badge A">A</span> maker's own document, parts catalogue or hands-on</span>
     <span><span class="badge B">B</span> several retailer / aftermarket listings or a good reference agree</span>
     <span><span class="badge C">C</span> thin or unverified — check the unit</span>
   </div>
-  Drawings are to scale relative to each other (front view of the plug), except shapes marked "≈". Data: <a href="chargers.csv">chargers.csv</a> · <a href="charger_makers.csv">charger_makers.csv</a> — add a row, no code change. Prices are deliberately left out.
+  Drawings are to scale relative to each other (front view of the plug), except shapes marked "≈". Data: <a href="chargers.csv">chargers.csv</a> · <a href="charger_makers.csv">charger_makers.csv</a> — add a row, no code change. Prices are deliberately left out. Photos: Wikimedia Commons files, credited on each photo (hotlinked, not copied). "Real photos" links open a Google / eBay image search — those photos belong to their owners.
 </footer>
 <script type="module">
 const BR=[ // tab key, label, accent
@@ -265,11 +281,39 @@ function lsHTML(c){
   const parts=fs.map(f=>{const n=SPEC.filter(d=>rowMatches(f,d)).length;const pg=PAGE[f.b];return n&&pg?`<a href="${famLink(f)}">${esc(pg[1])}: ${n} model${n>1?'s':''} →</a>`:'';}).filter(Boolean);
   return parts.length?`<div class="ls"><span class="k">On this site</span> ${parts.join(' · ')}</div>`:'';
 }
+// ---------- photos ----------
+// photos column: "file | licence | author | caption" entries joined by " ;; ". file = Commons file name, or img/chargers/… for our own photos.
+const LIC={'CC0':'https://creativecommons.org/publicdomain/zero/1.0/','CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/','CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/','CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/',
+  'CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/'};
+function photos(c){ return (c.photos||'').split(';;').map(e=>e.split('|').map(s=>s.trim())).filter(e=>e[0]).map(([f,lic,by,cap])=>{
+  const own=/^img\//.test(f);
+  return {own,cap:cap||'',lic:lic||'',by:by||'',
+    thumb:own?f:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=330',
+    big:own?f:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=1280',
+    page:own?f:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f.replace(/ /g,'_'))};}); }
+function credit(p){
+  if(p.own) return esc(p.by?'Photo: '+p.by:'Own photo');
+  const l=LIC[p.lic]?`<a href="${LIC[p.lic]}" target="_blank" rel="noopener">${esc(p.lic)}</a>`:esc(p.lic||'');
+  return `${p.by?esc(p.by)+', ':''}${l} · <a href="${esc(p.page)}" target="_blank" rel="noopener">Commons</a>`;
+}
+let LBP=[];
+function photoHTML(c){
+  return photos(c).map(p=>{const i=LBP.push(p)-1;
+    return `<div class="phw"><img loading="lazy" src="${esc(p.thumb)}" alt="${esc(p.cap)}" title="${esc(p.cap)} — tap to enlarge" onclick="LB(${i})" onerror="this.parentNode.style.display='none'"><div class="cr">${credit(p)}</div></div>`;}).join('');
+}
+window.LB=i=>{const p=LBP[i]; if(!p) return; const b=$('#lb'); b.querySelector('img').src=p.big; b.querySelector('.cap').textContent=p.cap; b.querySelector('.cr').innerHTML=credit(p); b.classList.add('on');};
+window.LBX=()=>{const b=$('#lb'); b.classList.remove('on'); b.querySelector('img').removeAttribute('src');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')LBX();});
+function pqHTML(c){
+  const w=c.pq||c.name.replace(/\s*\(.*$/,'');
+  const g='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(w), e='https://www.ebay.com/sch/i.html?_nkw='+encodeURIComponent(w);
+  return `<div class="row rp"><span class="k">📷 Real photos</span><a href="${g}" target="_blank" rel="noopener">Google Images</a> · <a href="${e}" target="_blank" rel="noopener">eBay</a> <span style="color:var(--dim);font-size:11px">(“${esc(w)}”)</span></div>`;
+}
 function cardHTML(c,toks,showBrands){
   const t=svgTip(c,7);
   const bchips=showBrands?`<span class="bchips">${c.brands.map(b=>`<span class="bchip" onclick="GOTAB('${b}','${c.id}')">${esc(BRL[b]||b)}</span>`).join('')}</span>`:'';
   return `<article class="card" id="c-${esc(c.id)}">
-  <div class="pic">${t.svg}<div class="dim">${esc(t.dim)}</div>${t.approx?'<div class="approx">≈ shape only</div>':''}</div>
+  <div class="pic">${t.svg}<div class="dim">${esc(t.dim)}</div>${t.approx?'<div class="approx">≈ shape only</div>':''}${photoHTML(c)}</div>
   <div class="body">
     <h3>${esc(c.name)}${badge(c.conf)}</h3>
     <div class="meta">${c.years?`<b>${esc(c.years)}</b>`:''}${c.volts?` · <b>${esc(c.volts)}</b>`:''}${c.watts?` · ${esc(c.watts)}`:''} ${bchips}</div>
@@ -277,6 +321,7 @@ function cardHTML(c,toks,showBrands){
     ${warnHTML(c.warn)}
     ${c.makers?`<div class="row"><span class="k">🏭 Genuine bricks made by</span>${fmt(c.makers)}</div>`:''}
     ${noteHTML(c.note)}
+    ${pqHTML(c)}
     ${partsHTML(c,toks)}
     ${lsHTML(c)}
     ${srcHTML(c)}
@@ -299,6 +344,7 @@ window.GOTAB=(b,id)=>{q.value='';setTab(b,id);};
 window.SEARCH=s=>{q.value=s;render();window.scrollTo(0,0);};
 
 function render(){
+  LBP=[];
   const s=norm(q.value.trim());
   document.body.classList.toggle('searching',!!s);
   if(s){ renderSearch(s); return; }
@@ -339,16 +385,19 @@ function renderSearch(s){
 let pxmmTrue=null; try{const v=+localStorage.getItem('chg_pxmm');if(v>1)pxmmTrue=v;}catch(e){}
 let trueSize=false;
 function renderLook(){
+  LBP=[];
   const R=CARDS.filter(c=>c.shape==='round'&&c.od);
   const bands=[['≈ 7.4 – 7.9 mm (big barrels)',7.2,99,'Dell / HP / MSI 7.4 mm vs Lenovo 7.9 mm. Lenovo\'s is yellow and slightly fatter; Dell, HP and MSI 7.4 mm plugs look the same — the brick label is the only reliable tell (HP calls its 7.4 mm plug the "black tip").'],
     ['≈ 6.0 – 6.5 mm',5.9,7.2,'Asus ROG 6.0 (needle inside) vs Toshiba 15 V 6.3 (plain hole) vs Sony 6.5 × 4.4 (wide hole, pin).'],
     ['5.5 mm — the crowded size',5.2,5.9,'Same outside, different inside: 5.5 × 2.5 (IBM 16 V, Toshiba, Asus, Gigabyte, Panasonic 15.6 V…), 5.5 × 1.7 (Acer), 5.5 × 3.0 with pin (Samsung). Voltages run from 15.6 to 20 V.'],
-    ['4.0 – 4.8 mm',3.9,5.2,'4.5 × 3.0 with pin: Dell, HP (blue), Asus, MSI — physically interchangeable, electrically not. 4.0 × 1.7 (Lenovo 20 V) vs 4.0 × 1.35 (Asus 19 V). 4.8 × 1.7 = old Compaq / HP 18.5 V.'],
+    ['4.0 – 4.8 mm',3.9,5.2,'4.5 × 3.0 with pin: Dell, HP (blue), Asus, MSI — physically interchangeable, electrically not. 4.0 × 1.7 (Lenovo 20 V) vs 4.0 × 1.35 (Asus 19 V). 4.8 × 1.7 = old Compaq / HP 18.5 V bullet, and HP\'s 2012–14 black "Ultrabook" tip at 19.5 V.'],
     ['≤ 3.0 mm',0,3.9,'3.0 × 1.1: early Zenbook, Acer Swift, Samsung Series 9 — all 19 V.']];
   const pxmm=trueSize&&pxmmTrue?pxmmTrue:7;
   let h=`<p class="intro">Every round plug in the data, grouped by outside diameter. Use this when all you have is a photo of the tip. Tap a plug to open its card.</p>
   <div class="scalebar">Scale: <button class="btn${trueSize?'':' on'}" id="sc1">compare</button><button class="btn${trueSize?' on':''}" id="sc2">📏 actual size${pxmmTrue?'':' (calibrate)'}</button>${pxmmTrue?'<button class="btn" id="sc3">re-calibrate</button>':''}</div>
   <div id="calib"><b>Calibrate once:</b> hold a bank / ID card against the screen and drag the slider until the striped bar is exactly as long as the card's long edge (85.6 mm).<div id="calbar"></div><input type="range" id="calr" min="150" max="700" value="${Math.round((pxmmTrue||3.78)*85.6)}"><button class="btn" id="calok">Done</button></div>`;
+  const GEN=[{photos:'Photo-RoundPowerConnectors.jpg | Public domain | | Generic round barrel plugs of different sizes'},{photos:'Hohlstecker und Hohlbuchse 5,5x2,5.jpg | CC BY-SA 3.0 | Martin Meise | Generic 5.5 × 2.5 mm plug and jack'}];
+  h+=`<div class="band"><h3>Real barrels</h3><div class="tip">Generic plugs (not brand bricks) to get a feel for the sizes. Tap to enlarge.</div><div class="gen">${GEN.map(photoHTML).join('')}</div></div>`;
   for(const [t,lo,hi,tip] of bands){
     const L=R.filter(c=>+c.od>=lo&&+c.od<hi).sort((a,b)=>b.od-a.od||b.idm-a.idm);
     if(!L.length) continue;

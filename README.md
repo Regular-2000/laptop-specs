@@ -184,6 +184,14 @@ plus the time GitHub Pages published the page. Bump it with every commit — see
   "actual size" mode calibrated against a bank card (stored in localStorage `chg_pxmm`).
 - **🏭 Who made it?** tab: Dell LA/DA/HA/FA prefixes (Dell's own list), Lite-On `PA-1xx0-…`, Delta `ADP-…`,
   Chicony `A0xxR…` / `Axx-xxxP1A`, Lenovo `ADLX…N[C|L|D]C3A` (Lenovo HMM), HP `TPN-[C|D|L]A…` (pattern, C).
+- **Photos (added 2026-11-27):** column `photos` = entries `file | licence | author | caption` joined by ` ;; `.
+  `file` is either a **Wikimedia Commons file name** (hotlinked via `Special:FilePath?width=330`, credit + licence
+  link + Commons link shown under the thumbnail, tap = enlarge) or a repo path **`img/chargers/<card-id>.jpg`** for
+  our own photos (credit = `author`, e.g. "SM"). Only CC / public-domain Commons files — never copy retailer or
+  eBay photos into the repo. Column `pq` = search words for the "📷 Real photos: Google Images · eBay" link-outs
+  on every card (links only; nothing is fetched or copied). Commons had usable photos for 12 plug cards
+  (Apple, ThinkPad round / slim, Dell 7.4 brick, HP bullet brick, Eee PC, USB-C, 4-pin DIN shape); none for
+  HP blue / black tips, Razer, MSI, Acer, Samsung, Sony, Surface Connect, Alienware or Getac (searched 2026-11-27).
 - **Known pitfalls captured:** the same brick model is sold with different plugs (Dell LA65NM130 7.4 vs 4.5 mm,
   Asus ADP-240EB B round vs rectangle, Lenovo ADLX65 slim vs 4.0 mm round, Delta ADP-280BB B on Asus and MSI).
 - No prices (needs live sold comps under the eBay pace rule). Research notes and sources are in each row's `src`.
