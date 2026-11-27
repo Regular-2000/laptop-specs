@@ -396,9 +396,11 @@ OPEN / next:
   author "SM" — use `tools/charger_photo.py`. Done 2026-11-27: dell-45, dell-74, dell-74-hw, tp-round, tosh-19,
   ibm-16v. Still wanted: hp-ultra (black 4.8 × 1.7 — label: V / A / P/N), hp-45 blue, hp-74, tp-slim, asus-60,
   msi-rect, razer.
-- SM's "blue-stripe" 4.5 mm-looking plug (black end ring, blue mark on the overmold, cable hook): brick not
-  identified yet — photos held back (not in the repo) until the brick label is known. If it is one of SM's
-  "black narrow HP" chargers, the hp-ultra (4.8 × 1.7) guess for those may be wrong.
+- Done 2026-11-27: SM's "blue-stripe" plug = Dell 130 W slim 4.5 mm with LED (now dell-45 photo 2).
+  precision.csv 5510 / 5520 / 5530 / 5540 / M3800 corrected 7.4 mm → 4.5 mm (Dell 332-1829 / 450-19159 pages).
+  Still open: whether 5530 / 5540 also charge over USB-C (not recorded); M2800 (Dell's 4.5 mm page lists it,
+  but it is an E6540-type chassis with a 7.4 mm jack per retailers — left as 7.4 mm, check a unit).
+- SM's "black narrow HP" chargers: still unconfirmed — hp-ultra (4.8 × 1.7) is the working guess.
 - hp-ultra vs hp-bullet: both 4.8 × 1.7 nominal — check by hand whether an 18.5 V Compaq bullet plug and a 19.5 V
   black Ultrabook plug really cross-fit (C row today).
 - Possible: per-brick "genuine vs fake" tells (weight, label fonts, ID chip) — needs hands-on samples, not web copy.
