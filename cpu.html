@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>CPU Badge Finder</title>
+<style>
+:root{
+  --bg:#f4f5f7; --card:#ffffff; --ink:#15171a; --muted:#5d6570; --line:#e1e4e8;
+  --accent:#0068b5; --chip:#eef2f6; --warn-bg:#fff6e0; --warn-ink:#6b4a00; --hit:#e6f2ff;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#101214; --card:#1a1d21; --ink:#e9ecef; --muted:#9aa3ad; --line:#2b3036;
+    --accent:#4da3ff; --chip:#23272c; --warn-bg:#2d2512; --warn-ink:#f1d18a; --hit:#12304d; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);
+  padding:calc(8px + env(safe-area-inset-top)) 0 6px}
+.top{display:flex;align-items:center;gap:8px;padding:0 16px}
+.top h1{flex:1;white-space:nowrap}
+h1{font-size:17px;margin:0;letter-spacing:-.01em}
+.top small{color:var(--muted);font-size:12px}
+.home{flex:0 0 auto;color:var(--muted);font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:4px 8px;white-space:nowrap}
+.home:hover{color:var(--ink);border-color:var(--accent)}
+.top h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:440px){.top{padding:0 10px;gap:6px}.top h1{font-size:16px}.seg button{padding:6px 7px}.home{padding:4px 7px}}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;
+  color:var(--ink);font-size:11px;font-weight:600;min-width:48px}
+nav a img{width:44px;height:44px;object-fit:contain;border-radius:6px;background:#fff;padding:2px}
+nav a span{white-space:nowrap}
+main{max-width:1180px;margin:0 auto;padding:12px 16px 40px}
+.decoder{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.decoder label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+.decoder input{width:100%;font-size:17px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink)}
+#result{margin-top:8px;font-size:14px;min-height:20px}
+#result b{color:var(--accent)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+summary{padding:12px;font-weight:600;cursor:pointer}
+details .body{padding:0 12px 12px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border-top:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+code{font:12.5px ui-monospace,Menlo,Consolas,monospace;background:var(--chip);padding:1px 4px;border-radius:4px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;scroll-margin-top:118px}
+.card.hit{outline:3px solid var(--accent)}
+.ch{display:flex;gap:10px;align-items:center;padding:10px 12px;border-left:6px solid var(--tint)}
+.gen{font-size:20px;font-weight:800;min-width:54px;line-height:1.05}
+.gen small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.meta{flex:1}
+.meta .yrs{font-weight:700}
+.meta .cn{color:var(--muted);font-size:13px}
+.badges{display:flex;gap:8px;overflow-x:auto;padding:4px 12px 8px;-webkit-overflow-scrolling:touch}
+.b{flex:0 0 auto;text-align:center;font-size:11px;color:var(--muted)}
+.b img{height:92px;width:auto;max-width:150px;object-fit:contain;display:block;margin:0 auto 2px;
+  background:#fff;border-radius:6px;padding:3px;cursor:zoom-in}
+.b .miss{height:92px;width:80px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:6px;font-size:10px}
+.info{padding:0 12px 12px;font-size:14px}
+.info p{margin:4px 0}
+.k{font-weight:700}
+.warn{background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:6px 8px;font-size:13px;margin-top:6px}
+.pre{opacity:.92}
+footer{color:var(--muted);font-size:12px;padding:8px 16px 30px;max-width:1180px;margin:0 auto}
+footer a{color:var(--accent)}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+#lb.on{display:flex}
+#lb img{max-width:92vw;max-height:80vh;background:#fff;border-radius:10px;padding:10px}
+#lb p{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#fff;margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font-family:inherit;font-weight:600;font-size:12px;line-height:1;padding:6px 10px;border:0;background:var(--card);color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff}
+#list{display:flex;flex-direction:column;gap:6px}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px;scroll-margin-top:70px}
+.row.hit{outline:3px solid var(--accent)}
+.row .th{display:flex;gap:4px;flex:0 0 148px;width:148px}
+.row .th img{height:56px;width:auto;max-width:72px;object-fit:contain;background:#fff;border-radius:5px;padding:2px;cursor:zoom-in}
+.row .tx{flex:1;min-width:0;cursor:pointer}
+.row .t1{font-weight:700;font-size:14.5px;line-height:1.25}
+.row .t1 span{color:var(--muted);font-weight:600}
+.row .t2{color:var(--muted);font-size:12.5px;line-height:1.3}
+.row .go{color:var(--muted);font-size:18px;padding:0 2px;cursor:pointer}
+.row.grp{border-left:4px solid var(--accent)}
+body.compact #nav, body.compact details, body.compact #topwarn, body.compact #cards{display:none}
+body:not(.compact) #list{display:none}
+@media (min-width:900px){ #list{display:block;columns:2;column-gap:8px} body:not(.compact) #list{display:none} }
+.amdnote{font-size:13px;margin:0 0 10px}
+.row .src{display:inline-block;margin-top:2px;font-size:12px;color:var(--accent);text-decoration:none}
+.row .noimg{height:56px;width:64px;display:flex;align-items:center;justify-content:center;text-align:center;border:1px dashed var(--line);border-radius:5px;font-size:9.5px;color:var(--muted)}
+#amd{display:none}
+body.amd #amd{display:block}
+body.amd #nav, body.amd details:not(.amdd), body.amd #topwarn, body.amd #cards, body.amd #list, body.amd #vseg{display:none!important}
+#amdlist{display:flex;flex-direction:column;gap:6px}
+@media (min-width:900px){ #amdlist{display:block;columns:2;column-gap:8px} #list .row, #amdlist .row{break-inside:avoid;margin-bottom:8px} }
+.amd .seg button.on, body.amd #bseg button.on{background:#c8102e}
+.w11{display:inline-block;font-size:10.5px;font-weight:700;color:#0a7a3d;border:1px solid #0a7a3d;border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+@media (prefers-color-scheme: dark){ .w11{color:#4fd18b;border-color:#4fd18b} }
+.legend{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><a class="home" href="index.html" title="Laptop spec reference — all pages">←</a><h1>CPU Badges</h1><div class="seg" id="bseg" role="group" aria-label="Brand"><button data-b="intel">Intel</button><button data-b="amd">AMD</button></div><div class="seg" id="vseg" role="group" aria-label="View"><button data-m="compact">Compact</button><button data-m="detail">Detailed</button></div></div>
+  <nav id="nav"></nav>
+</header>
+
+<main>
+  <div class="decoder">
+    <label for="q">Have a model number (Intel or AMD)? Type it — it beats the sticker.</label>
+    <input id="q" placeholder="e.g. i5-8250U, 1165G7, Ultra 7 155H, Ryzen 5 5500U, A6-9220" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div id="result"></div>
+  </div>
+
+  <details>
+    <summary>Quick rules &amp; suffix cheat-sheet</summary>
+    <div class="body">
+      <p><span class="k">Reading the number:</span> <code>i5-520M</code> 3 digits = 1st gen · <code>i5-8250U</code> first digit = gen (2nd–9th) · <code>i5-10210U</code>, <code>i7-12700H</code> first two digits = gen (10th–14th) · <code>i5-1035G1</code>, <code>i5-1135G7</code>, <code>i5-1235U</code> 4 digits starting "1" = first two digits (10th–13th) · <code>Ultra 7 155H</code> first digit = Series (1/2/3).</p>
+      <table>
+        <tr><th>Suffix</th><th>Meaning</th></tr>
+        <tr><td><code>M</code> / <code>QM</code> / <code>MQ</code></td><td>Mobile / quad-core mobile (1st–4th gen)</td></tr>
+        <tr><td><code>U</code></td><td>Low-power ultrabook/business (15 W)</td></tr>
+        <tr><td><code>Y</code>, Core M</td><td>Very low power, fanless-type (tablets, 12" ultralights)</td></tr>
+        <tr><td><code>H</code> / <code>HQ</code> / <code>HK</code></td><td>Performance laptop (gaming / workstation); K = unlocked</td></tr>
+        <tr><td><code>G1</code>/<code>G4</code>/<code>G7</code></td><td>10th-gen Ice Lake &amp; 11th-gen Tiger Lake; higher = better iGPU</td></tr>
+        <tr><td><code>P</code></td><td>12th/13th gen, mid-power thin &amp; light (28 W)</td></tr>
+        <tr><td><code>HX</code></td><td>Desktop-class laptop chip (big gaming laptops)</td></tr>
+        <tr><td><code>V</code></td><td>Core Ultra Series 2 Lunar Lake — RAM soldered on the CPU package</td></tr>
+        <tr><td><code>K</code> / <code>F</code> / <code>T</code></td><td>Desktop: unlocked / no iGPU / low-power</td></tr>
+      </table>
+      <p style="margin-top:8px"><span class="k">vPro</span> on the badge = business-managed chip (Latitude, EliteBook, ThinkPad T/X). It uses the same styling as its era, so it doesn't change the gen.</p>
+      <p><span class="k">Celeron / Pentium / Atom</span> stickers follow the same styling eras. Use them to guess the era only, not the performance.</p>
+    </div>
+  </details>
+
+  <div class="warn" id="topwarn" style="margin:0 0 12px">Stickers are the weakest clue. Palmrests get swapped, badges get re-applied, and near-identical designs cover several gens (4th/5th, 6th–8th, 11th–14th, Ultra S1/S2). When the listing shows a model number (sticker on bottom, BIOS, "System" screen, CPU-Z), trust that instead.</div>
+
+  <p class="legend"><span class="w11">Win 11</span> = officially supported by Windows 11 (Intel 8th gen+, AMD Ryzen 2000+). Older chips can run it only by bypassing the check.</p>
+  <div id="list"></div>
+  <section id="amd">
+    <div class="warn amdnote">AMD stickers change much less than Intel's, so treat them as an era guide. A sticker can tell you roughly the decade (pre-Ryzen vs Ryzen vs Ryzen AI), but only the model number pins down the chip. Ryzen laptop badge images aren’t available to link, so those rows show a description plus a link to photos of real stickers.</div>
+    <div id="amdlist"></div>
+    <details class="amdd" style="margin-top:12px">
+      <summary>AMD number cheat-sheet (Ryzen traps)</summary>
+      <div class="body">
+        <p><span class="k">Ryzen mobile:</span> first digit = the year's "series", <b>not</b> the architecture. <code>2500U</code> 2018 · <code>3500U</code> 2019 · <code>4500U</code> 2020 · <code>5500U</code> 2021 · <code>6600U</code> 2022 · <code>7530U</code> 2023 · <code>8640U</code> 2024.</p>
+        <p><span class="k">5000 trap:</span> <code>5300U/5500U/5700U</code> are older Zen 2 chips. <code>5400U/5600U/5800U</code> and <code>5x25U</code> are Zen 3.</p>
+        <p><span class="k">7000 trap (3rd digit = architecture):</span> <code>7x20</code> = Zen 2 (budget, 2020-level) · <code>7x30</code> = Zen 3 · <code>7x35</code> = Zen 3+ · <code>7x40/7x45</code> = Zen 4. The 7000 badge is orange for Zen 4 and grey for the older chips.</p>
+        <p><span class="k">Value jumps:</span> 3000 → 4000 mobile (Zen+ → Zen 2, core count doubles) is the big one. Anything pre-Ryzen (A-Series, E-Series, Turion) is low value.</p>
+        <table>
+          <tr><th>Suffix</th><th>Meaning</th></tr>
+          <tr><td><code>U</code></td><td>Thin/business, low power</td></tr>
+          <tr><td><code>H</code> / <code>HS</code></td><td>Performance / thin performance</td></tr>
+          <tr><td><code>HX</code></td><td>Desktop-class gaming laptop</td></tr>
+          <tr><td><code>PRO</code></td><td>Business version (ThinkPad, EliteBook), same generation</td></tr>
+          <tr><td><code>e</code> / <code>C</code></td><td>Very low power (Chromebooks, cheap laptops)</td></tr>
+        </table>
+      </div>
+    </details>
+  </section>
+  <div class="grid" id="cards"></div>
+</main>
+
+<footer>
+  Badge images are loaded live from <a href="https://logos.fandom.com/wiki/Intel_Core/Models">Logopedia</a> (and one from Wikimedia Commons) and aren't stored in this file, so the page needs internet. Badges © Intel / AMD. AMD badge images: Logopedia. Built Sept 2026. Next up is "Nova Lake" (Core Ultra 400), expected at the end of 2026 or early 2027.
+</footer>
+
+<div id="lb"><img alt=""><p></p></div>
+
+<script>
+const L = p => "https://static.wikia.nocookie.net/logopedia/images/" + p + "/revision/latest/scale-to-width-down/300";
+const LR = p => "https://static.wikia.nocookie.net/logopedia/images/" + p + "/revision/latest";
+
+const ERAS = [
+ {id:"c2", nav:"Core 2", gen:"pre", sub:"Core 2", yrs:"2006–2010", cn:"Core 2 Duo / Quad (Merom, Penryn)", tint:"#7a8691", pre:true,
+  badges:[[L("9/91/Intel_Core_2_Duo_%282006%29.svg"),"2006–08"],[L("d/d5/Intel_Core2_Duo2009.svg"),"2009–10"]],
+  tells:'Says <b>"Core 2 Duo" / "Core 2 Quad"</b>. The 2009 version uses the same glossy chip-pattern style as 1st-gen Core i, but with a big "2" where the i-number would be.',
+  models:"T5500, T7500, P8600, T9400, SU7300, Q9000", note:"Before 1st gen. Common in very old lots."},
+
+ {id:"g1", nav:"1st", gen:"1st", yrs:"2010 (laptops) · 2008–09 desktop", cn:"Nehalem / Westmere — Arrandale, Clarksfield", tint:"#1f6fb2",
+  badges:[[L("c/c0/Intel_Core_i7_logo_%282009%29.png"),"i7"],[L("3/3d/Intel_Core_i5_%282009-2011%29.svg"),"i5"],[L("e/e4/Core_i3_Logo.png"),"i3"],[L("f/f9/Intel_Core_i5_vPro_%282010%29.svg"),"i5 vPro"],[L("b/b4/Intel_Core_i7_%282008%29.svg"),"2008 desktop i7"]],
+  tells:'Glossy blue with a <b>circuit pattern in the top-right corner</b> and a <b>big faded "i3/i5/i7"</b> behind the word CORE. "inside" is tiny, bottom-right.',
+  models:"i3-330M, i5-520M, i5-540M, i7-620M, i7-720QM", note:"Model has 3 digits and no leading gen digit."},
+
+ {id:"g2", nav:"2nd–3rd", gen:"2nd", sub:"&amp; 3rd", yrs:"2011 (2nd) · 2012 (3rd)", cn:"Sandy Bridge (2nd) / Ivy Bridge (3rd)", tint:"#1b8bd1",
+  badges:[[L("6/62/Intel_Core_i7_logo.svg"),"i7"],[L("b/b2/Intel_Core_i5_logo.svg"),"i5"],[L("b/b5/Intel_Core_i3_logo.svg"),"i3"],[L("f/f3/Intel_Core_i5_vPro.svg"),"i5 vPro"]],
+  tells:'Two-tone: <b>"intel inside" on top, a solid blue bar at the bottom reading "CORE i5"</b>, with a gold/green circuit strip between them. Wider than tall.',
+  models:"2nd: i5-2520M, i7-2620M, i7-2720QM · 3rd: i5-3320M, i5-3317U, i7-3520M, i7-3610QM",
+  note:"2nd and 3rd gen share the exact same badge. The only way to split them is the model number (2xxx vs 3xxx)."},
+
+ {id:"g4", nav:"4th–5th", gen:"4th", sub:"&amp; 5th", yrs:"2013 (4th) · 2015 (5th)", cn:"Haswell (4th) / Broadwell (5th)", tint:"#2aa0dc",
+  badges:[[L("f/fc/Intel_Core_i7_Haswell.svg"),"i7 4th"],[L("c/cc/Intel_Core_i5_Haswell.svg"),"i5 4th"],[L("f/fb/Intel_Core_i3_Haswell.svg"),"i3 4th"],[L("0/0c/Intel_Core_i5_Broadwell.svg"),"i5 5th"],[L("a/af/Intel_Core_i7_vPro_Haswell.svg"),"i7 vPro"],[L("e/e0/Intel_Core_M_Broadwell.svg"),"Core M (5th)"]],
+  tells:'<b>Taller than wide</b> (portrait). Circuit pattern across the top, round "intel" logo, small "inside", then "CORE i5" at the bottom. No blue bar.',
+  models:"4th: i5-4300U, i7-4600U, i5-4200M, i7-4700MQ · 5th: i5-5200U, i5-5300U, i7-5600U",
+  note:"4th and 5th differ only by a slight font change, so treat them as the same on photos. The 5th gen was mostly U-series business laptops."},
+
+ {id:"g6", nav:"6th–9th", gen:"6th", sub:"– 9th", yrs:"2015 – 2019", cn:"Skylake (6th) · Kaby Lake (7th) · Kaby Lake R / Coffee / Whiskey Lake (8th) · Coffee Lake Refresh (9th)", tint:"#5aa9d6",
+  badges:[[LR("0/01/Intel_Core_i7_%282015-2019%29.svg"),"plain (6th+)"],[L("6/6b/Intelbadge0000001core2.png"),"i5 plain"],[L("5/59/I57.png"),"i5 7th Gen"],[L("0/03/Intel_Core_i7_7th_gen.png"),"i7 7th Gen"],[L("4/4e/Intel_Core_i5_8th_gen.png"),"i5 8th Gen"],[L("e/e4/Intel_Core_i7_8th_gen.png"),"i7 8th Gen"],[L("6/6a/I79.png"),"i7 9th Gen"],[L("c/ca/Core_i9_9th_Gen.png"),"i9 9th Gen"],[LR("7/74/Intel_i5_vPro_8th.svg"),"i5 vPro 8th"]],
+  tells:'<b>Silver/white square with a light-blue border</b>, blue ring logo, "CORE i5". If it says <b>"7th Gen" / "8th Gen" / "9th Gen"</b>, that settles it. With no gen text it could be 6th, 7th or 8th.',
+  models:"6th: i5-6200U, i5-6300U, i7-6600U, i7-6700HQ · 7th: i5-7200U, i5-7300U, i7-7500U, i7-7700HQ · 8th: i5-8250U, i5-8350U, i5-8265U, i7-8650U, i7-8750H · 9th: i7-9750H, i9-9880H",
+  note:"8th gen is the big jump: first quad-core U chips (Windows 11 officially starts at 8th gen). Kaby Lake appears twice because the gen number is marketing: 7th-gen Kaby Lake U chips are dual-core, and 8th-gen \"Kaby Lake R\" is the same design made quad-core. There were no 9th-gen U chips, so a 9th-gen laptop is an H-series gaming or workstation machine. i9 first appeared on laptops with the 8th gen."},
+
+ {id:"g10", nav:"10th", gen:"10th", yrs:"2019 – 2020", cn:"Comet Lake (10xxxU/H) / Ice Lake (10xxG)", tint:"#8b95a0",
+  badges:[[L("5/58/Intel_Core_i7_2019_logo.svg"),"i7 10th Gen"],[L("2/27/Intel_Core_i5_2019_logo.svg"),"i5 10th Gen"],[L("e/e6/Intel_Core_i3_2019_logo.svg"),"i3 10th Gen"],[L("4/4c/Intel_Core_i7_2019_logo_without_10th_Gen.svg"),"no-text variant"],[L("e/eb/Core_i9_10th_gen_vpro.png"),"i9 vPro"]],
+  tells:'<b>Grey/silver metallic, no blue</b>. Condensed "CORE i5" in dark grey with <b>"10TH GEN"</b> underneath. It’s the only all-grey badge, so it’s easy to spot.',
+  models:"Comet Lake: i5-10210U, i5-10310U, i7-10510U, i7-10610U, i7-10750H · Ice Lake: i5-1035G1/G4, i7-1065G7",
+  note:'"G" suffix with 4 digits (1035G1) = Ice Lake 10th gen, not 1st gen.'},
+
+ {id:"g11", nav:"11th–14th", gen:"11th", sub:"– 14th", yrs:"2020 – 2024", cn:"Tiger Lake (11th) · Alder Lake (12th) · Raptor Lake (13th) · Raptor Lake Refresh (14th)", tint:"#0071c5",
+  badges:[[L("d/d2/Intel_Core_i7_2020_logo.svg"),"i7"],[L("d/d0/Intel_Core_i5_2020_logo.svg"),"i5"],[L("8/88/Intel_Core_i3_2020_logo.svg"),"i3"],[L("c/c5/Intel_Core_i9_2020_logo.svg"),"i9"],[L("6/62/Intel_Core_i7_vPro_2020_logo.svg"),"i7 vPro"],["https://commons.wikimedia.org/wiki/Special:FilePath/Intel_Evo_Powered_by_Core_i7_2020_logo.svg?width=300","Evo (premium)"]],
+  tells:'<b>Flat solid blue, no gloss or circuits</b>. Small "intel" top-left, big "CORE" in the middle, <b>tier in a small box bottom-right</b> ("i5"). i3 is lightest blue and i9 darkest/purple. The black "evo" badge only appears on premium thin-and-lights.',
+  models:"11th: i5-1135G7, i5-1145G7, i7-1165G7, i7-1185G7, i7-11800H · 12th: i5-1235U, i7-1255U, i5-1240P, i7-1260P, i7-12700H · 13th: i5-1335U, i7-1355U, i7-13700H, i9-13900HX · 14th: i7-14700HX, i9-14900HX",
+  note:"All four gens use the same badge, so you can't narrow it further from the sticker. 14th gen on laptops is HX (big gaming) only; thin laptops went from 13th gen straight to Core Ultra."},
+
+ {id:"u1", nav:"Ultra S1–2", gen:"Ultra", sub:"Series 1 &amp; 2", yrs:"Dec 2023 – 2025", cn:"Meteor Lake (S1) · Lunar Lake / Arrow Lake (S2)", tint:"#1e2a78",
+  badges:[[L("7/77/Intel_Core_Ultra_7.svg"),"Ultra 7"],[L("7/79/Intel_Core_Ultra_5.svg"),"Ultra 5"],[L("2/20/Intel_Core_Ultra_9.svg"),"Ultra 9"],[L("b/bd/Intel_Core_7.svg"),"Core 7 (non-Ultra)"],[L("2/28/Intel_Core_5.svg"),"Core 5 (non-Ultra)"]],
+  tells:'New wordmark: <b>"intel" stacked over "CORE" with a dot grid</b> and a number (5/7/9) bottom-right, <b>no "i"</b>. <b>Dark navy with "ULTRA"</b> = Core Ultra. <b>Bright blue with no "ULTRA"</b> = plain Core 5/7, which is a cheaper chip.',
+  models:"S1: Ultra 5 125U/125H, Ultra 7 155U/155H/165U · S2: Ultra 5 226V, Ultra 7 258V, Ultra 7 255H, Ultra 9 275HX, Ultra 9 285K · plain Core: Core 5 120U, Core 7 150U (S1), Core 5 210H, Core 7 240H (S2)",
+  note:"Series 1 and 2 badges are the same. The first digit of the model tells you the series (1xx vs 2xx). Plain \"Core 5 120U / Core 7 150U\" chips are really refreshed 13th-gen silicon."},
+
+ {id:"u3", nav:"Ultra S3", gen:"Ultra", sub:"Series 3", yrs:"Jan 2026 →", cn:"Panther Lake", tint:"#0b0f2e",
+  badges:[[L("3/37/Intel_Core_Ultra_X7_Series_3.png"),"Ultra X7"],[L("f/fd/Intel_Core_Ultra_X9_Series_3.png"),"Ultra X9"]],
+  tells:'Near-black badge with <b>"Series 3"</b> printed at the top. <b>"X7"/"X9"</b> = top models with the big Arc iGPU.',
+  models:"Ultra X9 388H, Ultra 9 386H, Ultra 7 365",
+  note:"Non-X Series 3 badges may look close to Series 1/2, so check the 3xx model number. Next is \"Nova Lake\" (Core Ultra 400), expected late 2026 / early 2027."}
+];
+
+const GEN_MAP = {
+  1:"g1",2:"g2",3:"g2",4:"g4",5:"g4",6:"g6",7:"g6",8:"g6",9:"g6",10:"g10",11:"g11",12:"g11",13:"g11",14:"g11"
+};
+const INFO = {
+  1:"1st gen · Nehalem/Westmere · 2010 laptops",2:"2nd gen · Sandy Bridge · 2011",3:"3rd gen · Ivy Bridge · 2012",
+  4:"4th gen · Haswell · 2013",5:"5th gen · Broadwell · 2015",6:"6th gen · Skylake · 2015–16",
+  7:"7th gen · Kaby Lake · 2016–17",8:"8th gen · Kaby Lake R / Coffee / Whiskey Lake · 2017–19",
+  9:"9th gen · Coffee Lake Refresh · 2018–19",10:"10th gen · Comet Lake / Ice Lake · 2019–20",
+  11:"11th gen · Tiger Lake · 2020–21",12:"12th gen · Alder Lake · 2022",13:"13th gen · Raptor Lake · 2023",
+  14:"14th gen · Raptor Lake Refresh · 2023–24"
+};
+
+// ---------- render ----------
+const nav = document.getElementById("nav"), cards = document.getElementById("cards");
+for (const e of ERAS){
+  const label = e.gen + (e.sub ? " " + e.sub.replace("&amp;","&") : "");
+  nav.insertAdjacentHTML("beforeend",
+    `<a href="#${e.id}"><img src="${e.badges[0][0]}" alt="" loading="lazy" referrerpolicy="no-referrer"><span>${e.nav}</span></a>`);
+  const bs = e.badges.map(([src,cap]) =>
+    `<div class="b"><img src="${src}" alt="${cap}" loading="lazy" referrerpolicy="no-referrer" data-cap="${label} — ${cap}" onerror="this.outerHTML='<div class=miss>image<br>unavailable</div>'">${cap}</div>`).join("");
+  cards.insertAdjacentHTML("beforeend", `
+  <section class="card${e.pre?" pre":""}" id="${e.id}" style="--tint:${e.tint}">
+    <div class="ch"><div class="gen">${e.gen==="pre"?"Pre":e.gen}<small>${e.sub||"gen"}</small></div>
+      <div class="meta"><div class="yrs">${e.yrs}</div><div class="cn">${e.cn}</div></div></div>
+    <div class="badges">${bs}</div>
+    <div class="info">
+      <p><span class="k">Spot it:</span> ${e.tells}</p>
+      <p><span class="k">Typical models:</span> ${e.models}</p>
+      <div class="warn">${e.note}</div>
+    </div>
+  </section>`);
+}
+
+
+// ---------- compact rows: one per visually distinct sticker ----------
+const ROWS = [
+ {rid:"rC2a", go:"c2", t:"Core 2 (old style)", y:"2006–08", d:"Core 2 Duo/Quad · white/blue swoosh, no circuit pattern", im:[[L("9/91/Intel_Core_2_Duo_%282006%29.svg"),"Core 2 Duo 2006"]]},
+ {rid:"rC2b", go:"c2", t:"Core 2 (new style)", y:"2009–10", d:"Circuit corner + big faded “2” · pre-1st gen", im:[[L("d/d5/Intel_Core2_Duo2009.svg"),"Core 2 Duo 2009"]]},
+ {rid:"r1d", go:"g1", t:"1st gen desktop i7", y:"2008–09", d:"Nehalem · rounded glossy blue, small “Core i7” · desktops only", im:[[L("b/b4/Intel_Core_i7_%282008%29.svg"),"i7 2008"]]},
+ {rid:"r1", go:"g1", t:"1st gen", y:"2010", d:"Arrandale / Clarksfield · big faded i3/i5/i7 behind CORE", im:[[L("3/3d/Intel_Core_i5_%282009-2011%29.svg"),"i5 1st gen"],[L("c/c0/Intel_Core_i7_logo_%282009%29.png"),"i7 1st gen"]]},
+ {rid:"r23", go:"g2", grp:1, t:"2nd–3rd gen", y:"2011–12", d:"Sandy / Ivy Bridge · blue bar “CORE i5” at bottom · identical", im:[[L("b/b2/Intel_Core_i5_logo.svg"),"i5 2nd/3rd"],[L("6/62/Intel_Core_i7_logo.svg"),"i7 2nd/3rd"]]},
+ {rid:"r4", go:"g4", t:"4th gen", y:"2013", d:"Haswell · portrait, thin/condensed “CORE i5”", im:[[L("c/cc/Intel_Core_i5_Haswell.svg"),"i5 4th"],[L("f/fc/Intel_Core_i7_Haswell.svg"),"i7 4th"]]},
+ {rid:"r5", go:"g4", t:"5th gen", y:"2015", d:"Broadwell · same shape, bigger bolder “CORE i5” · Core M", im:[[L("0/0c/Intel_Core_i5_Broadwell.svg"),"i5 5th"],[L("e/e0/Intel_Core_M_Broadwell.svg"),"Core M"]]},
+ {rid:"r6", go:"g6", grp:1, t:"6th gen <span>(+ some 7th/8th)</span>", y:"2015–16", d:"Skylake · silver square, NO gen text", im:[[L("6/6b/Intelbadge0000001core2.png"),"i5 plain"],[LR("0/01/Intel_Core_i7_%282015-2019%29.svg"),"i7 plain"]]},
+ {rid:"r7", go:"g6", t:"7th gen", y:"2016–17", d:"Kaby Lake · silver, “7th Gen”", im:[[L("5/59/I57.png"),"i5 7th Gen"],[L("0/03/Intel_Core_i7_7th_gen.png"),"i7 7th Gen"]]},
+ {rid:"r8", w11:1, go:"g6", t:"8th gen", y:"2017–19", d:"Kaby Lake R / Coffee / Whiskey Lake · “8th Gen” · Kaby Lake R = 7th-gen design made quad-core", im:[[L("4/4e/Intel_Core_i5_8th_gen.png"),"i5 8th Gen"],[L("e/e4/Intel_Core_i7_8th_gen.png"),"i7 8th Gen"]]},
+ {rid:"r9", w11:1, go:"g6", t:"9th gen", y:"2018–19", d:"Coffee Lake Refresh · “9th Gen” · laptops: H-series (gaming) only", im:[[L("6/6a/I79.png"),"i7 9th Gen"],[L("c/ca/Core_i9_9th_Gen.png"),"i9 9th Gen"]]},
+ {rid:"r10", w11:1, go:"g10", t:"10th gen", y:"2019–20", d:"Comet / Ice Lake · all grey, “10TH GEN”", im:[[L("2/27/Intel_Core_i5_2019_logo.svg"),"i5 10th"],[L("4/4c/Intel_Core_i7_2019_logo_without_10th_Gen.svg"),"i7 (no-text variant)"]]},
+ {rid:"r11", w11:1, go:"g11", grp:1, t:"11th–14th gen", y:"2020–24", d:"Tiger / Alder / Raptor Lake · flat blue, tier box · identical", im:[[L("d/d0/Intel_Core_i5_2020_logo.svg"),"i5 11th–14th"],["https://commons.wikimedia.org/wiki/Special:FilePath/Intel_Evo_Powered_by_Core_i7_2020_logo.svg?width=300","Evo i7"]]},
+ {rid:"rU12", w11:1, go:"u1", grp:1, t:"Core Ultra Series 1–2", y:"Dec 2023–25", d:"Meteor / Lunar / Arrow Lake · navy, “ULTRA” · identical", im:[[L("7/79/Intel_Core_Ultra_5.svg"),"Ultra 5"],[L("7/77/Intel_Core_Ultra_7.svg"),"Ultra 7"]]},
+ {rid:"rC", w11:1, go:"u1", grp:1, t:"Core 5 / 7 (non-Ultra)", y:"2024–25", d:"Series 1–2 · bright blue, no “ULTRA” · identical", im:[[L("2/28/Intel_Core_5.svg"),"Core 5"],[L("b/bd/Intel_Core_7.svg"),"Core 7"]]},
+ {rid:"rU3", w11:1, go:"u3", t:"Core Ultra Series 3", y:"2026", d:"Panther Lake · near-black, “Series 3”, X7/X9", im:[[L("3/37/Intel_Core_Ultra_X7_Series_3.png"),"Ultra X7"],[L("f/fd/Intel_Core_Ultra_X9_Series_3.png"),"Ultra X9"]]}
+];
+const ROWMAP = {1:"r1",2:"r23",3:"r23",4:"r4",5:"r5",6:"r6",7:"r7",8:"r8",9:"r9",10:"r10",11:"r11",12:"r11",13:"r11",14:"r11"};
+const list = document.getElementById("list");
+list.innerHTML = ROWS.map(r => `
+  <div class="row${r.grp?" grp":""}" id="${r.rid}">
+    <div class="th">${r.im.map(([src,cap])=>`<img src="${src}" alt="${cap}" loading="lazy" referrerpolicy="no-referrer" data-cap="${r.t.replace(/<[^>]+>/g,"")} — ${cap}" onerror="this.style.visibility='hidden'">`).join("")}</div>
+    <div class="tx" data-go="${r.go}"><div class="t1">${r.t} · ${r.y}${r.w11?'<span class="w11">Win 11</span>':""}</div><div class="t2">${r.d}</div></div>
+    <div class="go" data-go="${r.go}" aria-label="details">›</div>
+  </div>`).join("");
+
+// ---------- view mode ----------
+function setMode(m){
+  document.body.classList.toggle("compact", m==="compact");
+  document.querySelectorAll("#vseg button").forEach(b=>b.classList.toggle("on", b.dataset.m===m));
+  try{ localStorage.setItem("ibf-mode", m); }catch(e){}
+}
+let mode = "compact";
+try{ mode = localStorage.getItem("ibf-mode") || "compact"; }catch(e){}
+setMode(mode);
+document.getElementById("vseg").addEventListener("click", e => { const b=e.target.closest("button"); if(b){ setMode(b.dataset.m); scrollTo(0,0); } });
+list.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if(!g) return;
+  setMode("detail");
+  requestAnimationFrame(()=>document.getElementById(g.dataset.go).scrollIntoView({behavior:"smooth"}));
+});
+
+
+// ---------- AMD ----------
+const GI = q => "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(q);
+const AMDROWS = [
+ {rid:"aTur1", t:"Turion 64 / Sempron", y:"2005–07", d:"Light badge with coloured ribbon · single-core era", im:[[L("0/07/AMD_Turion_64_Mobile_Technology_%282005%29.svg"),"Turion 64"],[L("2/22/AMD_Sempron_%282003%29.svg"),"Sempron"]], s:"AMD Turion 64 laptop sticker"},
+ {rid:"aTur2", grp:1, t:"Turion X2 / Athlon II / Phenom II", y:"2007–11", d:"Dark grey square, white AMD logo, coloured swoosh · dual-core", im:[[L("9/9d/Turionx2ultra2007-2010.jpg"),"Turion X2 Ultra"],[L("0/03/AMD_Phenom_II_%282008%29.svg"),"Phenom II"]], s:"AMD Turion II Athlon II laptop sticker"},
+ {rid:"aVis", t:"VISION stickers", y:"2009–12", d:"“VISION” / Premium / Ultimate / Black, often instead of a CPU badge · also E-350, C-50 netbooks", im:[], s:"AMD VISION laptop sticker"},
+ {rid:"aA1", t:"A-Series (1st design)", y:"2011–13", d:"Glossy red “A-SERIES” · Llano / Trinity (A6-3400M, A8-4500M, A10-4600M)", im:[[L("3/31/AMDAseries2011-2013.jpg"),"A-Series 2011–13"]], s:"AMD A-Series 2012 laptop sticker"},
+ {rid:"aA2", t:"A-Series (black/red “A”)", y:"2013–16", d:"Black square, big red “A” · Kaveri / Carrizo (A8-6410, A10-7300, A10-8700P)", im:[[L("a/ab/AMDAseries2013.jpg"),"A-Series 2013–16"],[L("0/0d/AMD_Athlon_logotipo.png"),"Athlon 2013–16"]], s:"AMD A10 A8 laptop sticker black red"},
+ {rid:"aA3", t:"A-Series 7th gen / Athlon (silver)", y:"2016–19", d:"Silver frame, red logo · Bristol / Stoney Ridge (A9-9420, A6-9220), common in cheap laptops", im:[[L("a/a9/A-series-badge.jpg"),"A-Series 7th gen"],[L("f/ff/Amd_athlon_2016-2018_%28HD%29.png"),"Athlon 2016–18"]], s:"AMD A9 A6 7th generation sticker"},
+ {rid:"aAth", w11:1, t:"Athlon Silver / Gold", y:"2018–23", d:"White/silver badge with Athlon ring · budget Zen (Athlon 3050U, Silver 7120U)", im:[[L("3/3d/Amd_athlon_silver.jpg"),"Athlon Silver"],[L("9/9c/Amd_athlon_gold.png"),"Athlon Gold"]], s:"AMD Athlon Silver laptop sticker"},
+ {rid:"aRyz", w11:1, grp:1, t:"Ryzen 2000–6000", y:"2018–22", d:"Black badge, Ryzen ring logo, tier 3/5/7/9 · early ones often have a separate “Radeon Vega Graphics” sticker · some later ones print “4000/5000 Series”", im:[[L("7/7a/Ryzen.svg"),"Ryzen brand logo (not the badge)"]], s:"AMD Ryzen 5 laptop sticker"},
+ {rid:"aRyz7", w11:1, t:"Ryzen 7000", y:"2023", d:"“7000 Series” badge · <b>orange</b> = Zen 4 (7x40/7x45) · <b>grey</b> = older Zen 2/3 (7x20/7x30/7x35)", im:[], s:"AMD Ryzen 7000 series laptop sticker orange"},
+ {rid:"aRyz8", w11:1, t:"Ryzen 8040 / Ryzen 200", y:"2024–25", d:"Zen 4 refresh (8640U, 8840HS → renamed Ryzen 7 260 etc.) · check the model number", im:[], s:"AMD Ryzen 8040 laptop sticker"},
+ {rid:"aAI", w11:1, t:"Ryzen AI 300 / AI Max / AI 400", y:"2024–26", d:"“Ryzen AI” branding · Zen 5 (AI 9 HX 370, AI 7 350, AI Max+ 395, AI 9 HX 470)", im:[], s:"AMD Ryzen AI 300 laptop sticker"}
+];
+document.getElementById("amdlist").innerHTML = AMDROWS.map(r => `
+  <div class="row${r.grp?" grp":""}" id="${r.rid}">
+    <div class="th">${r.im.length ? r.im.map(([src,cap])=>`<img src="${src}" alt="${cap}" loading="lazy" referrerpolicy="no-referrer" data-cap="${r.t} — ${cap}" onerror="this.style.visibility='hidden'">`).join("") : `<div class="noimg">no badge image online</div>`}</div>
+    <div class="tx" style="cursor:default"><div class="t1">${r.t} · ${r.y}${r.w11?'<span class="w11">Win 11</span>':""}</div><div class="t2">${r.d}</div>
+      <a class="src" href="${GI(r.s)}" target="_blank" rel="noopener">photos of real stickers ↗</a></div>
+  </div>`).join("");
+
+function decodeAMD(s){
+  s = s.replace(/amd/g,"").replace(/\s+/g," ").trim();
+  const R = (txt,rid) => ({txt: txt + (["aAth","aRyz","aRyz7","aRyz8","aAI"].includes(rid) && !/Ryzen 1000/.test(txt) ? ' <span class="w11">Win 11</span>' : ' · no official Win 11'), rid, amd:true, id:rid});
+  let m;
+  // Ryzen AI (300 / Max / 400)
+  if(/\bai\b/.test(s) && /ryzen|^ai|\bai\s*(max|[3579])/.test(s)){
+    const n = (s.match(/\b(\d{3})\b/)||[])[1];
+    if(/max/.test(s)) return R("<b>Ryzen AI Max</b> · Strix Halo · Zen 5 · 2025", "aAI");
+    if(n && n[0]==="3") return R("<b>Ryzen AI 300</b> · Strix Point / Krackan · Zen 5 · 2024–25", "aAI");
+    if(n && n[0]==="4") return R("<b>Ryzen AI 400</b> · Gorgon Point · Zen 5 · 2026", "aAI");
+    return R("<b>Ryzen AI</b> family · 2024+", "aAI");
+  }
+  if(/ryzen|^r[3579]\b/.test(s)){
+    m = s.match(/\b(\d)(\d)(\d)(\d)\s*([a-z]*)/);
+    if(m){ const [_,a,b,c,d,suf]=m; const mob=/^(u|h|hs|hx)/.test(suf); let t;
+      switch(a){
+        case "1": t="Ryzen 1000 · Zen · 2017 (desktop)"; break;
+        case "2": t= mob?"Ryzen 2000 mobile · Zen · 2018":"Ryzen 2000 · Zen/Zen+ · 2018"; break;
+        case "3": t= mob?"Ryzen 3000 mobile · Zen+ · 2019":"Ryzen 3000 desktop · Zen 2 · 2019"; break;
+        case "4": t="Ryzen 4000 · Zen 2 · 2020"; break;
+        case "5": t= !mob?"Ryzen 5000 desktop · Zen 3 · 2020–22": c==="2"?"Ryzen 5000 (5x25) · Zen 3 · 2022": (["3","5","7"].includes(b)&&c==="0"? "Ryzen 5000 · <u>Zen 2</u> (older design!) · 2021":"Ryzen 5000 · Zen 3 · 2021"); break;
+        case "6": t="Ryzen 6000 · Zen 3+ · 2022"; break;
+        case "7": if(!mob){ t="Ryzen 7000 desktop · Zen 4 · 2022–23"; break; }
+          t = c==="2"?"Ryzen 7000 (7x20) · <u>Zen 2</u>, budget · 2022–23 · grey badge"
+            : c==="3"? (d==="5"?"Ryzen 7000 (7x35) · Zen 3+ · 2023 · grey badge":"Ryzen 7000 (7x30) · Zen 3 · 2023 · grey badge")
+            : c==="4"? (d==="5"?"Ryzen 7000 (7x45) · Zen 4 HX · 2023 · orange badge":"Ryzen 7000 (7x40) · Zen 4 · 2023 · orange badge") : "Ryzen 7000 · 2023";
+          return R(`<b>${t}</b>`, "aRyz7");
+        case "8": t= mob?"Ryzen 8040 · Zen 4 · 2024":"Ryzen 8000G desktop · Zen 4 · 2024"; return R(`<b>${t}</b>`, "aRyz8");
+        case "9": t= mob?"Ryzen 9000 HX · Zen 5 · 2025":"Ryzen 9000 desktop · Zen 5 · 2024"; return R(`<b>${t}</b>`, "aAI");
+      }
+      return R(`<b>${t}</b>${suf?` · suffix <code>${suf.toUpperCase()}</code>`:""}`, "aRyz");
+    }
+    m = s.match(/\b2(\d\d)\b/);
+    if(m) return R("<b>Ryzen 200 series</b> · Zen 4 (renamed 8040) · 2025", "aRyz8");
+    return R("Ryzen family (2018+). Add the 4-digit model for details.", "aRyz");
+  }
+  if(/athlon/.test(s)){
+    if(/\bii\b|\b[pmnk]\d{3}\b/.test(s)) return R("<b>Athlon II</b> mobile · 2009–11", "aTur2");
+    if(/64|x2|\btk-?\d|\bql-?\d/.test(s)) return R("<b>Athlon 64 / X2</b> mobile · 2006–09", "aTur2");
+    m = s.match(/\b(\d{3,4})\s*([a-z]*)/);
+    if(m && (m[1].length===3 || /^[37]/.test(m[1]))) return R(`<b>Athlon ${/silver|gold/.test(s)?"Silver/Gold ":""}${m[1]}</b> · budget Zen · ${m[1][0]==="7"?"2022–23":"2019–20"}`, "aAth");
+    return R("<b>Athlon</b> · name used 1999–today; add the model number", "aAth");
+  }
+  m = s.match(/\ba(4|6|8|9|10|12)\s*-?\s*(\d)(\d{3})([a-z]*)/);
+  if(m){ const y={3:"Llano · 2011",4:"Trinity · 2012",5:"Richland/Kabini · 2013",6:"Kabini/Beema · 2013–14",7:"Kaveri/Carrizo-L · 2014–15",8:"Carrizo · 2015",9:"Bristol/Stoney Ridge · 2016–18"}[m[2]];
+    if(y) return R(`<b>A-Series</b> · ${y}`, +m[2]<=5?"aA1":+m[2]<=8?"aA2":"aA3"); }
+  m = s.match(/\be([12])?\s*-\s*(\d{3,4})/);
+  if(m){ const n=m[2]; if(n.length===3) return R("<b>E-Series</b> (E-350/E-450) · 2011 · VISION era", "aVis");
+    const y={1:"2012",2:"2013",3:"2013",6:"2014",7:"2015",9:"2016–17"}[n[0]];
+    if(y) return R(`<b>E-Series</b> budget · ${y}`, n[0]==="9"?"aA3":+n[0]>=6?"aA2":"aA1"); }
+  if(/\bc-?(30|50|60|70)\b/.test(s)) return R("<b>C-Series</b> netbook · 2011", "aVis");
+  if(/turion|phenom|sempron|\b(tl|ml|mt|zm|rm|mk|tk|ql)-?\d\d\b|\b[pnmv]\d{3}\b/.test(s)){
+    if(/\b(ml|mt|tl)-?\d\d|turion 64/.test(s)) return R("<b>Turion 64 / Turion 64 X2</b> · 2005–07", "aTur1");
+    if(/sempron/.test(s)) return R("<b>Sempron</b> mobile · 2004–10 (budget; sticker style tells the era)", "aTur1");
+    if(/\b[pnmv]\d{3}\b|\bii\b/.test(s)) return R("<b>Turion II / Phenom II / Athlon II</b> mobile · 2009–11", "aTur2");
+    return R("<b>Turion X2</b> era · 2007–09", "aTur2");
+  }
+  return null;
+}
+function setBrand(b){
+  document.body.classList.toggle("amd", b==="amd");
+  document.querySelectorAll("#bseg button").forEach(x=>x.classList.toggle("on", x.dataset.b===b));
+  try{ localStorage.setItem("ibf-brand", b); }catch(e){}
+}
+let brand="intel"; try{ brand = localStorage.getItem("ibf-brand") || "intel"; }catch(e){}
+setBrand(brand);
+document.getElementById("bseg").addEventListener("click", e => { const b=e.target.closest("button"); if(b){ setBrand(b.dataset.b); scrollTo(0,0); } });
+
+// ---------- lightbox ----------
+const lb = document.getElementById("lb");
+document.addEventListener("click", ev => {
+  const im = ev.target.closest(".b img, .row .th img"); if(!im) return;
+  lb.querySelector("img").src = im.src.replace(/scale-to-width-down\/\d+/,"scale-to-width-down/600");
+  lb.querySelector("p").textContent = im.dataset.cap;
+  lb.classList.add("on");
+});
+lb.addEventListener("click", () => lb.classList.remove("on"));
+
+// ---------- decoder ----------
+function decode(raw){
+  let s = raw.toLowerCase().replace(/intel|®|™|processor|cpu/g,"").replace(/[\s_]+/g," ").trim();
+  if(!s) return null;
+  if(/amd|ryzen|athlon|turion|phenom|sempron|\ba(4|6|8|9|10|12)\s*-|\be[12]?\s*-\s*\d|\bc-?(30|50|60|70)\b|\b(tl|ml|mt|zm|rm|mk|tk|ql)-\d\d|^ai\b|^r[3579]\b/.test(s)){ const a=decodeAMD(s); if(a) return a; }
+  // Core Ultra: "ultra 7 155h", "ultra x9 388h", "u7 258v"
+  let m = s.match(/(?:ultra|u)\s*x?\s*([3579])\s*-?\s*([1-4])(\d\d)([a-z]*)/);
+  if(m){ const ser=+m[2]; if(ser===4) return {txt:"Core Ultra 400 (Nova Lake) — newer than this chart", id:"u3", rid:"rU3"};
+    return {txt:`Core Ultra <b>Series ${ser}</b> · ${ser===1?"Meteor Lake · Dec 2023–24":ser===2?(m[4].startsWith("v")?"Lunar Lake · late 2024":"Arrow Lake · late 2024–25"):"Panther Lake · 2026"}`, id: ser===3?"u3":"u1", rid: ser===3?"rU3":"rU12", w:1}; }
+  // plain Core 3/5/7 (no i): "core 5 120u", "core 7 240h"
+  m = s.match(/core\s*([357])\s*-?\s*([12])(\d\d)([a-z]*)/);
+  if(m) return {txt:`Core ${m[1]} (non-Ultra) <b>Series ${m[2]}</b> · ${m[2]==="1"?"2024 (refreshed 13th-gen silicon)":"2025 (refreshed 12th/13th-gen silicon)"}`, id:"u1", rid:"rC", w:1};
+  // Core 2: T7500, P8600, SU7300, Q9000, E8400, L7500
+  if(!/i[3579]/.test(s)){ m = s.match(/\b(t|p|su|sl|sp|q|qx|x|e|l|u)\s*-?\s*(\d{4,5})\b/);
+    if(m) return {txt:"<b>Core 2</b> era (Core 2 Duo/Quad) · 2006–2010 — before 1st gen · no official Win 11", id:"c2", rid:"rC2b"}; }
+  // Core i: grab digits after i3/i5/i7/i9 or bare number
+  m = s.match(/i\s*[3579]\s*-?\s*(\d{3,5})([a-z]*\d?)/) || s.match(/^(\d{3,5})([a-z]*\d?)$/);
+  if(m){ const d=m[1], suf=(m[2]||"").toUpperCase(); let g;
+    if(d.length===3) g=1;
+    else if(d.length===5) g=+d.slice(0,2);
+    else if(d[0]==="1") g=+d.slice(0,2);      // 1035G1, 1135G7, 1235U, 1335U
+    else g=+d[0];
+    if(GEN_MAP[g]) return {txt:`<b>${INFO[g]}</b>${suf?` · suffix <code>${suf}</code>`:""}${g>=8?' <span class="w11">Win 11</span>':' · no official Win 11'}`, id:GEN_MAP[g], rid:ROWMAP[g]};
+  }
+  return {txt:"Couldn't parse that — try formats like <code>i5-8250U</code>, <code>1165G7</code>, <code>Ultra 7 155H</code>.", id:null};
+}
+const q=document.getElementById("q"), out=document.getElementById("result");
+let hits=[];
+q.addEventListener("input", () => {
+  const r = decode(q.value);
+  hits.forEach(h=>h.classList.remove("hit")); hits=[];
+  if(!r){ out.innerHTML=""; return; }
+  out.innerHTML = r.txt + (r.w?' <span class="w11">Win 11</span>':'') + (r.id?` — <a href="#" id="seeb">see badge ↓</a>`:"");
+  if(r.id){ setBrand(r.amd?"amd":"intel");
+    hits=[document.getElementById(r.id), document.getElementById(r.rid)].filter(Boolean); hits.forEach(h=>h.classList.add("hit"));
+    document.getElementById("seeb").onclick = ev => { ev.preventDefault();
+      const tgt = (r.amd || document.body.classList.contains("compact")) ? r.rid : r.id;
+      document.getElementById(tgt).scrollIntoView({behavior:"smooth"}); }; }
+});
+q.addEventListener("keydown", e => { if(e.key==="Enter"){ const a=out.querySelector("a"); if(a){ q.blur(); a.click(); } }});
+// laptop-specs: ?q=<model number> opens the page with the decoder filled in
+const dq = new URLSearchParams(location.search).get("q"); if(dq){ q.value = dq; q.dispatchEvent(new Event("input")); }
+</script>
+</body>
+</html>

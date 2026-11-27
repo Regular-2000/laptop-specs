@@ -200,6 +200,20 @@ plus the time GitHub Pages published the page. Bump it with every commit — see
   Asus ADP-240EB B round vs rectangle, Lenovo ADLX65 slim vs 4.0 mm round, Delta ADP-280BB B on Asus and MSI).
 - No prices (needs live sold comps under the eBay pace rule). Research notes and sources are in each row's `src`.
 
+## CPU badges page (added 2026-11-27)
+
+- `cpu.html` = SM's "CPU Badge Finder" from `C:\Claude\Intel_Logos\intel_badges.html` (built 2026-09-21), copied in
+  as-is plus three small changes: a "←" link back to the home page, a narrow-phone header tweak, and
+  **`cpu.html?q=<model number>`** (fills the decoder, e.g. `?q=i5-8250U`). **Edit the repo copy from now on** —
+  the Intel_Logos folder copy is no longer what the site serves.
+- Self-contained: no CSV, no specdata.js. Intel Core 2 → Core Ultra eras + AMD rows, model-number decoder,
+  Win 11 flag, compact / detailed views, "photos of real stickers" link-outs.
+- Badge images are **hotlinked** from Logopedia (static.wikia.nocookie.net, loaded with `referrerpolicy="no-referrer"`)
+  plus one Wikimedia Commons file — nothing is copied into the repo. If Logopedia changes its paths or blocks
+  hotlinking, badges show "image unavailable"; the text, years and decoder keep working.
+- Home page: new 🏷️ CPU badges card; the home search box offers "CPU badges: decode …" when the text looks like a
+  CPU model number (i5-8250U, 1165G7, Ultra 7 155H, Ryzen …), and Enter goes there when no laptop model matches.
+
 ## Source-of-truth hierarchy (how much to trust a given cell)
 
 Buying 400 machines to touch every one isn't realistic, so most cells lean on documents.

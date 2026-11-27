@@ -407,6 +407,11 @@ OPEN / next:
 - Possible: add more consumer lines (HP Pavilion / Envy blue tip years, Dell Inspiron / XPS details, Huawei,
   LG gram, Chromebooks) — only with sources.
 
+## 17. CPU badges page follow-ups (2026-11-27)
+- cpu.html is the Sept-2026 Intel_Logos page: check Core Ultra Series 3 (Panther Lake) / 400 entries are still current.
+- Badge images depend on Logopedia hotlinks — if they break, swap to Commons files where licensed, else link-outs.
+- Possible: link brand-page CPU cells to `cpu.html?q=…` where the cell holds a real model number.
+
 ## ⚠ eBay scraping pace — NEVER do rapid searches (SM's rule, 2026-11-16)
 On 2026-11-16 ~110 eBay search loads in one session at 4–9 s gaps got eBay to answer **403 on search** for
 SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP depend on eBay — don't burn it.
