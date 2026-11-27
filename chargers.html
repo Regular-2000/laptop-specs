@@ -78,8 +78,8 @@
   #lb .cr{color:var(--dim);font-size:11.5px;margin-top:3px;text-align:center}
   #lb .x{position:absolute;top:calc(8px + env(safe-area-inset-top));right:12px;font-size:26px;color:var(--text);cursor:pointer;line-height:1;padding:4px 8px}
   .gen{display:flex;gap:10px;flex-wrap:wrap}
-  .gen .phw,.gen .phw img{width:200px}
-  .gen .phw img{height:120px}
+  .gen .phw{width:calc(50% - 5px);max-width:220px}
+  .gen .phw img{width:100%;height:120px}
   /* look-alikes */
   .band{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
   .band h3{margin:0 0 4px;font-size:14px}
@@ -399,6 +399,9 @@ function renderLook(){
   <div id="calib"><b>Calibrate once:</b> hold a bank / ID card against the screen and drag the slider until the striped bar is exactly as long as the card's long edge (85.6 mm).<div id="calbar"></div><input type="range" id="calr" min="150" max="700" value="${Math.round((pxmmTrue||3.78)*85.6)}"><button class="btn" id="calok">Done</button></div>`;
   const GEN=[{photos:'Photo-RoundPowerConnectors.jpg | Public domain | | Generic round barrel plugs of different sizes'},{photos:'Hohlstecker und Hohlbuchse 5,5x2,5.jpg | CC BY-SA 3.0 | Martin Meise | Generic 5.5 × 2.5 mm plug and jack'}];
   h+=`<div class="band"><h3>Real barrels</h3><div class="tip">Generic plugs (not brand bricks) to get a feel for the sizes. Tap to enlarge.</div><div class="gen">${GEN.map(photoHTML).join('')}</div></div>`;
+  // SM's own HP bricks side by side: the blue tip vs the black narrow "Ultrabook" tip people mix up
+  const HPBB=[{photos:'img/chargers/hp-45-sm1.jpg | | SM | HP blue tip — 4.5 × 3.0 smart pin (45 W 854054-002)'},{photos:'img/chargers/hp-ultra-sm1.jpg | | SM | HP black narrow tip — 4.8 × 1.7 “Ultrabook”, no pin (65 W PPP009D)'}];
+  h+=`<div class="band"><h3>HP: blue tip vs black narrow tip</h3><div class="tip"><b>Blue collar</b> = 4.5 × 3.0 with a smart pin (2013 →). <b>Black narrow, no blue</b> = 4.8 × 1.7 “Ultrabook” tip, 19.5 V, no pin (≈2012–14) — not the fat 7.4 mm plug HP also calls “black tip”. They don't swap. <a href="#hp:hp-45">blue-tip card</a> · <a href="#hp:hp-ultra">black-tip card</a></div><div class="gen">${HPBB.map(photoHTML).join('')}</div></div>`;
   for(const [t,lo,hi,tip] of bands){
     const L=R.filter(c=>+c.od>=lo&&+c.od<hi).sort((a,b)=>b.od-a.od||b.idm-a.idm);
     if(!L.length) continue;

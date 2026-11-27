@@ -394,8 +394,8 @@ OPEN / next:
 - **Own photos** (best fix for the missing ones): one photo per plug of SM's own bricks — tip end-on next to a ruler
   + the label — saved as `img/chargers/<card-id>.jpg` (≤ 1600 px, ~150 KB) and listed in the `photos` column with
   author "SM" — use `tools/charger_photo.py`. Done 2026-11-27: dell-45, dell-74, dell-74-hw, tp-round, tosh-19,
-  ibm-16v. Still wanted: hp-ultra (black 4.8 × 1.7 — label: V / A / P/N), hp-45 blue, hp-74, tp-slim, asus-60,
-  msi-rect, razer.
+  ibm-16v, dell-usbc, len-usbc (+ HIBBO knock-off), hp-45, hp-ultra (confirmed: SM's "black narrow" HP = PPP009D /
+  693715-001). Still wanted: hp-74, tp-slim, asus-60, msi-rect, razer.
 - Done 2026-11-27: SM's "blue-stripe" plug = Dell 130 W slim 4.5 mm with LED (now dell-45 photo 2).
   precision.csv 5510 / 5520 / 5530 / 5540 / M3800 corrected 7.4 mm → 4.5 mm (Dell 332-1829 / 450-19159 pages).
   Still open: whether 5530 / 5540 also charge over USB-C (not recorded); M2800 (Dell's 4.5 mm page lists it,
