@@ -133,7 +133,7 @@
     <span><span class="badge B">B</span> several retailer / aftermarket listings or a good reference agree</span>
     <span><span class="badge C">C</span> thin or unverified — check the unit</span>
   </div>
-  Drawings are to scale relative to each other (front view of the plug), except shapes marked "≈". Data: <a href="chargers.csv">chargers.csv</a> · <a href="charger_makers.csv">charger_makers.csv</a> — add a row, no code change. Prices are deliberately left out. Photos: Wikimedia Commons files, credited on each photo (hotlinked, not copied). "Real photos" links open a Google / eBay image search — those photos belong to their owners.
+  Drawings are to scale relative to each other (front view of the plug), except shapes marked "≈". Data: <a href="chargers.csv">chargers.csv</a> · <a href="charger_makers.csv">charger_makers.csv</a> — add a row, no code change. Prices are deliberately left out. Photos: our own (© SM, watermarked — not for reuse) and Wikimedia Commons files credited on each photo (hotlinked, not copied). "Real photos" links open a Google / eBay image search — those photos belong to their owners.
 </footer>
 <script type="module">
 const BR=[ // tab key, label, accent
@@ -282,17 +282,18 @@ function lsHTML(c){
   return parts.length?`<div class="ls"><span class="k">On this site</span> ${parts.join(' · ')}</div>`:'';
 }
 // ---------- photos ----------
-// photos column: "file | licence | author | caption" entries joined by " ;; ". file = Commons file name, or img/chargers/… for our own photos.
+// photos column: "file | licence | author | caption" entries joined by " ;; " (max 2). file = Commons file name, or img/chargers/<id>-smN.jpg
+// for our own photos (watermarked, plus a 4:3 <name>_t.jpg thumbnail made by the same script).
 const LIC={'CC0':'https://creativecommons.org/publicdomain/zero/1.0/','CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/','CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/','CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/',
   'CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/'};
 function photos(c){ return (c.photos||'').split(';;').map(e=>e.split('|').map(s=>s.trim())).filter(e=>e[0]).map(([f,lic,by,cap])=>{
   const own=/^img\//.test(f);
   return {own,cap:cap||'',lic:lic||'',by:by||'',
-    thumb:own?f:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=330',
+    thumb:own?f.replace(/\.jpg$/i,'_t.jpg'):'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=330',
     big:own?f:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width=1280',
     page:own?f:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f.replace(/ /g,'_'))};}); }
 function credit(p){
-  if(p.own) return esc(p.by?'Photo: '+p.by:'Own photo');
+  if(p.own) return `© ${esc(p.by||'SM')} · own photo, not for reuse`;
   const l=LIC[p.lic]?`<a href="${LIC[p.lic]}" target="_blank" rel="noopener">${esc(p.lic)}</a>`:esc(p.lic||'');
   return `${p.by?esc(p.by)+', ':''}${l} · <a href="${esc(p.page)}" target="_blank" rel="noopener">Commons</a>`;
 }

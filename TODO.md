@@ -393,8 +393,12 @@ OPEN / next:
   (needs the PWRFAMS key + `chg-legacy-barrel.svg` icon changed in dell.html / precision.html together).
 - **Own photos** (best fix for the missing ones): one photo per plug of SM's own bricks — tip end-on next to a ruler
   + the label — saved as `img/chargers/<card-id>.jpg` (≤ 1600 px, ~150 KB) and listed in the `photos` column with
-  author "SM". Priority: hp-ultra (black 4.8 × 1.7 Ultrabook tip — confirm label: 19.5 V 3.33 A, P/N), hp-45 blue,
-  hp-74, dell-45, tp-slim, asus-60, msi-rect, razer.
+  author "SM" — use `tools/charger_photo.py`. Done 2026-11-27: dell-45, dell-74, dell-74-hw, tp-round, tosh-19,
+  ibm-16v. Still wanted: hp-ultra (black 4.8 × 1.7 — label: V / A / P/N), hp-45 blue, hp-74, tp-slim, asus-60,
+  msi-rect, razer.
+- SM's "blue-stripe" 4.5 mm-looking plug (black end ring, blue mark on the overmold, cable hook): brick not
+  identified yet — photos held back (not in the repo) until the brick label is known. If it is one of SM's
+  "black narrow HP" chargers, the hp-ultra (4.8 × 1.7) guess for those may be wrong.
 - hp-ultra vs hp-bullet: both 4.8 × 1.7 nominal — check by hand whether an 18.5 V Compaq bullet plug and a 19.5 V
   black Ultrabook plug really cross-fit (C row today).
 - Possible: per-brick "genuine vs fake" tells (weight, label fonts, ID chip) — needs hands-on samples, not web copy.

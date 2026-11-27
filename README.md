@@ -192,6 +192,10 @@ plus the time GitHub Pages published the page. Bump it with every commit — see
   on every card (links only; nothing is fetched or copied). Commons had usable photos for 12 plug cards
   (Apple, ThinkPad round / slim, Dell 7.4 brick, HP bullet brick, Eee PC, USB-C, 4-pin DIN shape); none for
   HP blue / black tips, Razer, MSI, Acer, Samsung, Sony, Surface Connect, Alienware or Getac (searched 2026-11-27).
+  **SM's own photos** (first batch 2026-11-27: Dell 4.5 / 7.4 / 180 W, Lenovo round tip, Toshiba 19 V, IBM 16 V) are
+  made with `tools/charger_photo.py` — strips all metadata (iPhone GPS), burns in "© 2026 SM · laptop-specs",
+  writes a 4:3 plug-focused `_t.jpg` thumbnail. Max 2 photos per card, own photos first, then Commons.
+  The labels in them are used as hands-on evidence (source link = the photo on GitHub).
 - **Known pitfalls captured:** the same brick model is sold with different plugs (Dell LA65NM130 7.4 vs 4.5 mm,
   Asus ADP-240EB B round vs rectangle, Lenovo ADLX65 slim vs 4.0 mm round, Delta ADP-280BB B on Asus and MSI).
 - No prices (needs live sold comps under the eBay pace rule). Research notes and sources are in each row's `src`.
