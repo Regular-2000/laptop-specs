@@ -202,7 +202,8 @@ plus the time GitHub Pages published the page. Bump it with every commit — see
 
 ## CPU badges page (added 2026-11-27)
 
-- `cpu.html` = SM's "CPU Badge Finder" from `C:\Claude\Intel_Logos\intel_badges.html` (built 2026-09-21), copied in
+- `cpu.html` = SM's "CPU Badge Finder" from `C:\Claude\Intel_Logos\intel_badges.html` (built 2026-09-21, content refreshed
+  2026-11-27 — see TODO §17), copied in
   as-is plus three small changes: a "←" link back to the home page, a narrow-phone header tweak, and
   **`cpu.html?q=<model number>`** (fills the decoder, e.g. `?q=i5-8250U`). **Edit the repo copy from now on** —
   the Intel_Logos folder copy is no longer what the site serves.

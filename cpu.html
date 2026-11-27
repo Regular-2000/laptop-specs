@@ -122,7 +122,7 @@ body.amd #nav, body.amd details:not(.amdd), body.amd #topwarn, body.amd #cards, 
   <details>
     <summary>Quick rules &amp; suffix cheat-sheet</summary>
     <div class="body">
-      <p><span class="k">Reading the number:</span> <code>i5-520M</code> 3 digits = 1st gen · <code>i5-8250U</code> first digit = gen (2nd–9th) · <code>i5-10210U</code>, <code>i7-12700H</code> first two digits = gen (10th–14th) · <code>i5-1035G1</code>, <code>i5-1135G7</code>, <code>i5-1235U</code> 4 digits starting "1" = first two digits (10th–13th) · <code>Ultra 7 155H</code> first digit = Series (1/2/3).</p>
+      <p><span class="k">Reading the number:</span> <code>i5-520M</code> 3 digits = 1st gen · <code>i5-8250U</code> first digit = gen (2nd–9th) · <code>i5-10210U</code>, <code>i7-12700H</code> first two digits = gen (10th–14th) · <code>i5-1035G1</code>, <code>i5-1135G7</code>, <code>i5-1235U</code> 4 digits starting "1" = first two digits (10th–13th) · <code>Ultra 7 155H</code> first digit = Series (1/2/3) · <code>Ultra X9 388H</code> "X" = Series 3 with the big Arc iGPU · <code>Core 7 360</code> (no "Ultra", no "i") = budget Core Series 3 (2026) · <code>Core 5 120U</code>, <code>Core i5-110</code> = "Series 1" names on older chips.</p>
       <table>
         <tr><th>Suffix</th><th>Meaning</th></tr>
         <tr><td><code>M</code> / <code>QM</code> / <code>MQ</code></td><td>Mobile / quad-core mobile (1st–4th gen)</td></tr>
@@ -133,6 +133,8 @@ body.amd #nav, body.amd details:not(.amdd), body.amd #topwarn, body.amd #cards, 
         <tr><td><code>P</code></td><td>12th/13th gen, mid-power thin &amp; light (28 W)</td></tr>
         <tr><td><code>HX</code></td><td>Desktop-class laptop chip (big gaming laptops)</td></tr>
         <tr><td><code>V</code></td><td>Core Ultra Series 2 Lunar Lake — RAM soldered on the CPU package</td></tr>
+        <tr><td><code>Plus</code></td><td>Core Ultra 200HX Plus / 200S Plus = Arrow Lake Refresh (2026), still a Series 2 chip</td></tr>
+        <tr><td><code>X</code> (Series 3)</td><td>Ultra X7 / X9: Panther Lake with the 12-core Arc B390 iGPU; plain <code>H</code> on Series 3 = the 16-core chips</td></tr>
         <tr><td><code>K</code> / <code>F</code> / <code>T</code></td><td>Desktop: unlocked / no iGPU / low-power</td></tr>
       </table>
       <p style="margin-top:8px"><span class="k">vPro</span> on the badge = business-managed chip (Latitude, EliteBook, ThinkPad T/X). It uses the same styling as its era, so it doesn't change the gen.</p>
@@ -140,7 +142,7 @@ body.amd #nav, body.amd details:not(.amdd), body.amd #topwarn, body.amd #cards, 
     </div>
   </details>
 
-  <div class="warn" id="topwarn" style="margin:0 0 12px">Stickers are the weakest clue. Palmrests get swapped, badges get re-applied, and near-identical designs cover several gens (4th/5th, 6th–8th, 11th–14th, Ultra S1/S2). When the listing shows a model number (sticker on bottom, BIOS, "System" screen, CPU-Z), trust that instead.</div>
+  <div class="warn" id="topwarn" style="margin:0 0 12px">Stickers are the weakest clue. Palmrests get swapped, badges get re-applied, and near-identical designs cover several gens (4th/5th, 6th–8th, 11th–14th, Ultra S1/S2). From 2026 Intel prints <b>"Series 3"</b> on the badge, which at least separates the newest chips. When the listing shows a model number (sticker on bottom, BIOS, "System" screen, CPU-Z), trust that instead.</div>
 
   <p class="legend"><span class="w11">Win 11</span> = officially supported by Windows 11 (Intel 8th gen+, AMD Ryzen 2000+). Older chips can run it only by bypassing the check.</p>
   <div id="list"></div>
@@ -153,6 +155,7 @@ body.amd #nav, body.amd details:not(.amdd), body.amd #topwarn, body.amd #cards, 
         <p><span class="k">Ryzen mobile:</span> first digit = the year's "series", <b>not</b> the architecture. <code>2500U</code> 2018 · <code>3500U</code> 2019 · <code>4500U</code> 2020 · <code>5500U</code> 2021 · <code>6600U</code> 2022 · <code>7530U</code> 2023 · <code>8640U</code> 2024.</p>
         <p><span class="k">5000 trap:</span> <code>5300U/5500U/5700U</code> are older Zen 2 chips. <code>5400U/5600U/5800U</code> and <code>5x25U</code> are Zen 3.</p>
         <p><span class="k">7000 trap (3rd digit = architecture):</span> <code>7x20</code> = Zen 2 (budget, 2020-level) · <code>7x30</code> = Zen 3 · <code>7x35</code> = Zen 3+ · <code>7x40/7x45</code> = Zen 4. The 7000 badge is orange for Zen 4 and grey for the older chips.</p>
+        <p><span class="k">Rebrand trap (2025–26):</span> <code>Ryzen 5 40</code> = 7520U (Zen 2) · <code>Ryzen 7 170</code> = 7735HS (Zen 3+) · but <code>Ryzen 7 165</code> / <code>Ryzen 9 180</code> are Zen 4 (2026). <code>Ryzen 200</code> = Zen 4. <code>Ryzen AI 300 → AI 400</code> are both Zen 5; 400 is only a small refresh.</p>
         <p><span class="k">Value jumps:</span> 3000 → 4000 mobile (Zen+ → Zen 2, core count doubles) is the big one. Anything pre-Ryzen (A-Series, E-Series, Turion) is low value.</p>
         <table>
           <tr><th>Suffix</th><th>Meaning</th></tr>
@@ -169,7 +172,7 @@ body.amd #nav, body.amd details:not(.amdd), body.amd #topwarn, body.amd #cards, 
 </main>
 
 <footer>
-  Badge images are loaded live from <a href="https://logos.fandom.com/wiki/Intel_Core/Models">Logopedia</a> (and one from Wikimedia Commons) and aren't stored in this file, so the page needs internet. Badges © Intel / AMD. AMD badge images: Logopedia. Built Sept 2026. Next up is "Nova Lake" (Core Ultra 400), expected at the end of 2026 or early 2027.
+  Badge images are loaded live from <a href="https://logos.fandom.com/wiki/Intel_Core/Models">Logopedia</a> (and one from Wikimedia Commons) and aren't stored in this file, so the page needs internet. Badges © Intel / AMD. AMD badge images: Logopedia. Built Sept 2026 · refreshed Nov 27, 2026 (Core Ultra Series 3 + Core Series 3 badges, Arrow Lake HX Plus, Ryzen AI 400 / AI Max+, Ryzen 10 / 100 / 200 renames). Next up is "Nova Lake" (Core Ultra Series 4): not out yet — Intel says more at CES in January 2027.
 </footer>
 
 <div id="lb"><img alt=""><p></p></div>
@@ -219,17 +222,23 @@ const ERAS = [
   models:"11th: i5-1135G7, i5-1145G7, i7-1165G7, i7-1185G7, i7-11800H · 12th: i5-1235U, i7-1255U, i5-1240P, i7-1260P, i7-12700H · 13th: i5-1335U, i7-1355U, i7-13700H, i9-13900HX · 14th: i7-14700HX, i9-14900HX",
   note:"All four gens use the same badge, so you can't narrow it further from the sticker. 14th gen on laptops is HX (big gaming) only; thin laptops went from 13th gen straight to Core Ultra."},
 
- {id:"u1", nav:"Ultra S1–2", gen:"Ultra", sub:"Series 1 &amp; 2", yrs:"Dec 2023 – 2025", cn:"Meteor Lake (S1) · Lunar Lake / Arrow Lake (S2)", tint:"#1e2a78",
+ {id:"u1", nav:"Ultra S1–2", gen:"Ultra", sub:"Series 1 &amp; 2", yrs:"Dec 2023 – 2026", cn:"Meteor Lake (S1) · Lunar Lake / Arrow Lake (S2) · Arrow Lake Refresh (S2 “Plus”, 2026)", tint:"#1e2a78",
   badges:[[L("7/77/Intel_Core_Ultra_7.svg"),"Ultra 7"],[L("7/79/Intel_Core_Ultra_5.svg"),"Ultra 5"],[L("2/20/Intel_Core_Ultra_9.svg"),"Ultra 9"],[L("b/bd/Intel_Core_7.svg"),"Core 7 (non-Ultra)"],[L("2/28/Intel_Core_5.svg"),"Core 5 (non-Ultra)"]],
   tells:'New wordmark: <b>"intel" stacked over "CORE" with a dot grid</b> and a number (5/7/9) bottom-right, <b>no "i"</b>. <b>Dark navy with "ULTRA"</b> = Core Ultra. <b>Bright blue with no "ULTRA"</b> = plain Core 5/7, which is a cheaper chip.',
-  models:"S1: Ultra 5 125U/125H, Ultra 7 155U/155H/165U · S2: Ultra 5 226V, Ultra 7 258V, Ultra 7 255H, Ultra 9 275HX, Ultra 9 285K · plain Core: Core 5 120U, Core 7 150U (S1), Core 5 210H, Core 7 240H (S2)",
-  note:"Series 1 and 2 badges are the same. The first digit of the model tells you the series (1xx vs 2xx). Plain \"Core 5 120U / Core 7 150U\" chips are really refreshed 13th-gen silicon."},
+  models:"S1: Ultra 5 125U/125H, Ultra 7 155U/155H/165U · S2: Ultra 5 226V, Ultra 7 258V, Ultra 7 255H, Ultra 9 275HX, Ultra 9 285K · plain Core: Core 5 120U, Core 7 150U (S1), Core 5 210H, Core 7 240H (S2) · Plus (Mar 2026): Ultra 9 290HX Plus, Ultra 7 270HX Plus",
+  note:"Series 1 and 2 badges are the same. The first digit of the model tells you the series (1xx vs 2xx). Plain \"Core 5 120U / Core 7 150U\" chips are really refreshed 13th-gen silicon. The 2026 \"HX Plus\" gaming chips are a tuned Arrow Lake, still Series 2."},
 
- {id:"u3", nav:"Ultra S3", gen:"Ultra", sub:"Series 3", yrs:"Jan 2026 →", cn:"Panther Lake", tint:"#0b0f2e",
-  badges:[[L("3/37/Intel_Core_Ultra_X7_Series_3.png"),"Ultra X7"],[L("f/fd/Intel_Core_Ultra_X9_Series_3.png"),"Ultra X9"]],
-  tells:'Near-black badge with <b>"Series 3"</b> printed at the top. <b>"X7"/"X9"</b> = top models with the big Arc iGPU.',
-  models:"Ultra X9 388H, Ultra 9 386H, Ultra 7 365",
-  note:"Non-X Series 3 badges may look close to Series 1/2, so check the 3xx model number. Next is \"Nova Lake\" (Core Ultra 400), expected late 2026 / early 2027."}
+ {id:"u3", nav:"Ultra S3", gen:"Ultra", sub:"Series 3", yrs:"Jan 2026 →", cn:"Panther Lake (Intel 18A) · laptops only", tint:"#0b0f2e",
+  badges:[[L("c/c0/Intel_Core_Ultra_Series_3_2026_Logo.jpg"),"Ultra (Series 3)"],[L("3/37/Intel_Core_Ultra_X7_Series_3.png"),"Ultra X7"],[L("f/fd/Intel_Core_Ultra_X9_Series_3.png"),"Ultra X9"]],
+  tells:'Every Series 3 badge has <b>"Series 3"</b> printed at the top. <b>Near-black with "X7"/"X9"</b> = the models with the big Arc B390 iGPU. <b>Navy with "ULTRA"</b> = the other Core Ultra Series 3 chips. Bright blue with "Series 3" but <b>no "ULTRA"</b> = the budget Core Series 3 (next card).',
+  models:"X9 388H, X7 368H, X7 358H · Ultra 9 386H, Ultra 7 366H / 365 / 355, Ultra 5 338H / 336H / 322",
+  note:"Launched at CES in January 2026 (14 models); laptops on sale from Jan 27. \"X\" = 12-core Arc B390 graphics; a plain \"H\" = the 16-core chips without it. Desktops stay on Core Ultra 200. Next is \"Nova Lake\" (Core Ultra Series 4): not out as of late Nov 2026 — Intel says more at CES in January 2027, desktop first; leaks disagree on \"400\" vs \"4000\" model numbers."},
+
+ {id:"c3", nav:"Core S3", gen:"Core", sub:"Series 3", yrs:"Apr 2026 →", cn:"Wildcat Lake (Intel 18A) · budget, not Ultra", tint:"#2f7de1",
+  badges:[[L("8/82/Intel_Core_Series_3_V2.png"),"Core (Series 3)"]],
+  tells:'<b>Bright blue</b>, "Series 3" at the top, <b>"intel CORE" with no "ULTRA"</b> and no "i". Found in value laptops: Acer Aspire Go 14/15/16, HP OmniBook 5 14, MSI Modern 14S/16S, Asus Vivobook 14/15/17, Lenovo IdeaPad Slim 3i and ThinkPad E.',
+  models:"Core 7 360 / 350, Core 5 330 / 320 / 315, Core 3 304",
+  note:"Launched April 16, 2026. A small chip — up to 6 cores, 2 Xe3 graphics cores, 15 W — on the same process as Panther Lake but far slower than any Core Ultra Series 3. Older \"Core 5 / Core 7\" without \"Series 3\" on the badge are the Series 1–2 rebrands (previous card)."}
 ];
 
 const GEN_MAP = {
@@ -281,9 +290,10 @@ const ROWS = [
  {rid:"r9", w11:1, go:"g6", t:"9th gen", y:"2018–19", d:"Coffee Lake Refresh · “9th Gen” · laptops: H-series (gaming) only", im:[[L("6/6a/I79.png"),"i7 9th Gen"],[L("c/ca/Core_i9_9th_Gen.png"),"i9 9th Gen"]]},
  {rid:"r10", w11:1, go:"g10", t:"10th gen", y:"2019–20", d:"Comet / Ice Lake · all grey, “10TH GEN”", im:[[L("2/27/Intel_Core_i5_2019_logo.svg"),"i5 10th"],[L("4/4c/Intel_Core_i7_2019_logo_without_10th_Gen.svg"),"i7 (no-text variant)"]]},
  {rid:"r11", w11:1, go:"g11", grp:1, t:"11th–14th gen", y:"2020–24", d:"Tiger / Alder / Raptor Lake · flat blue, tier box · identical", im:[[L("d/d0/Intel_Core_i5_2020_logo.svg"),"i5 11th–14th"],["https://commons.wikimedia.org/wiki/Special:FilePath/Intel_Evo_Powered_by_Core_i7_2020_logo.svg?width=300","Evo i7"]]},
- {rid:"rU12", w11:1, go:"u1", grp:1, t:"Core Ultra Series 1–2", y:"Dec 2023–25", d:"Meteor / Lunar / Arrow Lake · navy, “ULTRA” · identical", im:[[L("7/79/Intel_Core_Ultra_5.svg"),"Ultra 5"],[L("7/77/Intel_Core_Ultra_7.svg"),"Ultra 7"]]},
- {rid:"rC", w11:1, go:"u1", grp:1, t:"Core 5 / 7 (non-Ultra)", y:"2024–25", d:"Series 1–2 · bright blue, no “ULTRA” · identical", im:[[L("2/28/Intel_Core_5.svg"),"Core 5"],[L("b/bd/Intel_Core_7.svg"),"Core 7"]]},
- {rid:"rU3", w11:1, go:"u3", t:"Core Ultra Series 3", y:"2026", d:"Panther Lake · near-black, “Series 3”, X7/X9", im:[[L("3/37/Intel_Core_Ultra_X7_Series_3.png"),"Ultra X7"],[L("f/fd/Intel_Core_Ultra_X9_Series_3.png"),"Ultra X9"]]}
+ {rid:"rU12", w11:1, go:"u1", grp:1, t:"Core Ultra Series 1–2", y:"Dec 2023–26", d:"Meteor / Lunar / Arrow Lake (+ 2026 HX Plus) · navy, “ULTRA”, no “Series 3” · identical", im:[[L("7/79/Intel_Core_Ultra_5.svg"),"Ultra 5"],[L("7/77/Intel_Core_Ultra_7.svg"),"Ultra 7"]]},
+ {rid:"rC", w11:1, go:"u1", grp:1, t:"Core 5 / 7 (non-Ultra)", y:"2024–25", d:"Series 1–2 · bright blue, no “ULTRA”, no “Series 3” · identical", im:[[L("2/28/Intel_Core_5.svg"),"Core 5"],[L("b/bd/Intel_Core_7.svg"),"Core 7"]]},
+ {rid:"rU3", w11:1, go:"u3", t:"Core Ultra Series 3", y:"Jan 2026", d:"Panther Lake · “Series 3” on top · navy = Ultra, near-black X7/X9 = big iGPU", im:[[L("c/c0/Intel_Core_Ultra_Series_3_2026_Logo.jpg"),"Ultra Series 3"],[L("3/37/Intel_Core_Ultra_X7_Series_3.png"),"Ultra X7"]]},
+ {rid:"rC3", w11:1, go:"c3", t:"Core Series 3 (non-Ultra)", y:"Apr 2026", d:"Wildcat Lake · bright blue, “Series 3”, no “ULTRA” · budget laptops", im:[[L("8/82/Intel_Core_Series_3_V2.png"),"Core Series 3"]]}
 ];
 const ROWMAP = {1:"r1",2:"r23",3:"r23",4:"r4",5:"r5",6:"r6",7:"r7",8:"r8",9:"r9",10:"r10",11:"r11",12:"r11",13:"r11",14:"r11"};
 const list = document.getElementById("list");
@@ -323,8 +333,9 @@ const AMDROWS = [
  {rid:"aAth", w11:1, t:"Athlon Silver / Gold", y:"2018–23", d:"White/silver badge with Athlon ring · budget Zen (Athlon 3050U, Silver 7120U)", im:[[L("3/3d/Amd_athlon_silver.jpg"),"Athlon Silver"],[L("9/9c/Amd_athlon_gold.png"),"Athlon Gold"]], s:"AMD Athlon Silver laptop sticker"},
  {rid:"aRyz", w11:1, grp:1, t:"Ryzen 2000–6000", y:"2018–22", d:"Black badge, Ryzen ring logo, tier 3/5/7/9 · early ones often have a separate “Radeon Vega Graphics” sticker · some later ones print “4000/5000 Series”", im:[[L("7/7a/Ryzen.svg"),"Ryzen brand logo (not the badge)"]], s:"AMD Ryzen 5 laptop sticker"},
  {rid:"aRyz7", w11:1, t:"Ryzen 7000", y:"2023", d:"“7000 Series” badge · <b>orange</b> = Zen 4 (7x40/7x45) · <b>grey</b> = older Zen 2/3 (7x20/7x30/7x35)", im:[], s:"AMD Ryzen 7000 series laptop sticker orange"},
- {rid:"aRyz8", w11:1, t:"Ryzen 8040 / Ryzen 200", y:"2024–25", d:"Zen 4 refresh (8640U, 8840HS → renamed Ryzen 7 260 etc.) · check the model number", im:[], s:"AMD Ryzen 8040 laptop sticker"},
- {rid:"aAI", w11:1, t:"Ryzen AI 300 / AI Max / AI 400", y:"2024–26", d:"“Ryzen AI” branding · Zen 5 (AI 9 HX 370, AI 7 350, AI Max+ 395, AI 9 HX 470)", im:[], s:"AMD Ryzen AI 300 laptop sticker"}
+ {rid:"aRyz8", w11:1, t:"Ryzen 8040 / Ryzen 200", y:"2024–26", d:"Zen 4 “Hawk Point” (8640U, 8840HS → renamed Ryzen 7 260 etc.; June 2026 adds Ryzen 7 253 / 249, Ryzen 5 225 / 224 / 216, Ryzen 3 205) · check the model number", im:[], s:"AMD Ryzen 8040 laptop sticker"},
+ {rid:"aR100", w11:1, t:"Ryzen 10 / Ryzen 100 (new names, old chips)", y:"Oct 2025 →", d:"Ryzen 5 40 / 3 30 = 7520U / 7320U (Zen 2) · Ryzen 7 170 / 160, 5 150 / 130, 3 110 = 7035-series (Zen 3+) · but Ryzen 9 180, 7 165 / 155, 5 125 (June 2026) are Zen 4 · the number alone doesn't show the age", im:[], s:"AMD Ryzen 5 130 laptop sticker"},
+ {rid:"aAI", w11:1, t:"Ryzen AI 300 / AI Max / AI 400", y:"2024–26", d:"“Ryzen AI” branding · Zen 5 · AI 300 (AI 9 HX 370, AI 7 350) 2024–25 · AI 400 “Gorgon Point” (AI 9 HX 475 / 470, AI 9 465, AI 7 450 / 445, AI 5 435 / 430) 2026, a small refresh · AI Max+ 395 / 392 / 388", im:[], s:"AMD Ryzen AI 300 laptop sticker"}
 ];
 document.getElementById("amdlist").innerHTML = AMDROWS.map(r => `
   <div class="row${r.grp?" grp":""}" id="${r.rid}">
@@ -335,14 +346,14 @@ document.getElementById("amdlist").innerHTML = AMDROWS.map(r => `
 
 function decodeAMD(s){
   s = s.replace(/amd/g,"").replace(/\s+/g," ").trim();
-  const R = (txt,rid) => ({txt: txt + (["aAth","aRyz","aRyz7","aRyz8","aAI"].includes(rid) && !/Ryzen 1000/.test(txt) ? ' <span class="w11">Win 11</span>' : ' · no official Win 11'), rid, amd:true, id:rid});
+  const R = (txt,rid) => ({txt: txt + (["aAth","aRyz","aRyz7","aRyz8","aR100","aAI"].includes(rid) && !/Ryzen 1000/.test(txt) ? ' <span class="w11">Win 11</span>' : ' · no official Win 11'), rid, amd:true, id:rid});
   let m;
   // Ryzen AI (300 / Max / 400)
   if(/\bai\b/.test(s) && /ryzen|^ai|\bai\s*(max|[3579])/.test(s)){
     const n = (s.match(/\b(\d{3})\b/)||[])[1];
-    if(/max/.test(s)) return R("<b>Ryzen AI Max</b> · Strix Halo · Zen 5 · 2025", "aAI");
+    if(/max/.test(s)) return R("<b>Ryzen AI Max</b> · Strix Halo · Zen 5 · 2025 (Max+ 392 / 388 added 2026)", "aAI");
     if(n && n[0]==="3") return R("<b>Ryzen AI 300</b> · Strix Point / Krackan · Zen 5 · 2024–25", "aAI");
-    if(n && n[0]==="4") return R("<b>Ryzen AI 400</b> · Gorgon Point · Zen 5 · 2026", "aAI");
+    if(n && n[0]==="4") return R("<b>Ryzen AI 400</b> · Gorgon Point · Zen 5 refresh · 2026", "aAI");
     return R("<b>Ryzen AI</b> family · 2024+", "aAI");
   }
   if(/ryzen|^r[3579]\b/.test(s)){
@@ -365,13 +376,22 @@ function decodeAMD(s){
       }
       return R(`<b>${t}</b>${suf?` · suffix <code>${suf.toUpperCase()}</code>`:""}`, "aRyz");
     }
+    const tier=(s.match(/ryzen\s*([3579])\b/)||[,""])[1], T=tier?tier+" ":"";
+    m = s.match(/\b1(\d\d)\b/);
+    if(m){ const n=+("1"+m[1]);
+      if([125,155,165,180].includes(n)) return R(`<b>Ryzen ${T}${n}</b> · Zen 4 Hawk Point · June 2026 (despite the “100” name)`, "aR100");
+      if([110,130,150,160,170].includes(n)) return R(`<b>Ryzen ${T}${n}</b> · renamed Ryzen ${{110:"3 7335U",130:"5 7535U",150:"5 7535HS",160:"7 7735U",170:"7 7735HS"}[n]} · Zen 3+ · 2025`, "aR100");
+      return R("<b>Ryzen 100 series</b> · 2025–26 rebrand family (Zen 3+ or Zen 4) — check AMD's page for the exact model", "aR100"); }
     m = s.match(/\b2(\d\d)\b/);
-    if(m) return R("<b>Ryzen 200 series</b> · Zen 4 (renamed 8040) · 2025", "aRyz8");
+    if(m) return R(`<b>Ryzen 200 series</b> · Zen 4 Hawk Point · ${["205","216","217","224","225","249","253"].includes("2"+m[1])?"added June 2026":"renamed 8040 · 2025"}`, "aRyz8");
+    m = s.match(/\bryzen\s*[357]\s*-?\s*(30|40)\b/);
+    if(m) return R(`<b>Ryzen ${T}${m[1]}</b> (Ryzen 10 series) · renamed Ryzen ${m[1]==="40"?"5 7520U":"3 7320U"} · Zen 2 · 2025`, "aR100");
     return R("Ryzen family (2018+). Add the 4-digit model for details.", "aRyz");
   }
   if(/athlon/.test(s)){
     if(/\bii\b|\b[pmnk]\d{3}\b/.test(s)) return R("<b>Athlon II</b> mobile · 2009–11", "aTur2");
     if(/64|x2|\btk-?\d|\bql-?\d/.test(s)) return R("<b>Athlon 64 / X2</b> mobile · 2006–09", "aTur2");
+    if(/\b(10|20)\b/.test(s)) return R(`<b>Athlon ${/\b20\b/.test(s)?"Gold 20 = Gold 7220U":"Silver 10 = Silver 7120U"}</b> (renamed) · Zen 2 · 2025`, "aR100");
     m = s.match(/\b(\d{3,4})\s*([a-z]*)/);
     if(m && (m[1].length===3 || /^[37]/.test(m[1]))) return R(`<b>Athlon ${/silver|gold/.test(s)?"Silver/Gold ":""}${m[1]}</b> · budget Zen · ${m[1][0]==="7"?"2022–23":"2019–20"}`, "aAth");
     return R("<b>Athlon</b> · name used 1999–today; add the model number", "aAth");
@@ -418,10 +438,12 @@ function decode(raw){
   if(/amd|ryzen|athlon|turion|phenom|sempron|\ba(4|6|8|9|10|12)\s*-|\be[12]?\s*-\s*\d|\bc-?(30|50|60|70)\b|\b(tl|ml|mt|zm|rm|mk|tk|ql)-\d\d|^ai\b|^r[3579]\b/.test(s)){ const a=decodeAMD(s); if(a) return a; }
   // Core Ultra: "ultra 7 155h", "ultra x9 388h", "u7 258v"
   let m = s.match(/(?:ultra|u)\s*x?\s*([3579])\s*-?\s*([1-4])(\d\d)([a-z]*)/);
-  if(m){ const ser=+m[2]; if(ser===4) return {txt:"Core Ultra 400 (Nova Lake) — newer than this chart", id:"u3", rid:"rU3"};
-    return {txt:`Core Ultra <b>Series ${ser}</b> · ${ser===1?"Meteor Lake · Dec 2023–24":ser===2?(m[4].startsWith("v")?"Lunar Lake · late 2024":"Arrow Lake · late 2024–25"):"Panther Lake · 2026"}`, id: ser===3?"u3":"u1", rid: ser===3?"rU3":"rU12", w:1}; }
+  if(m){ const ser=+m[2], plus=/plus/.test(s), xx=/\bx\s*[3579]\b|ultra\s*x/.test(s);
+    if(ser===4) return {txt:"Core Ultra <b>Series 4</b> (Nova Lake) — not launched as of late Nov 2026 (expected early 2027)", id:"u3", rid:"rU3"};
+    return {txt:`Core Ultra <b>Series ${ser}</b> · ${ser===1?"Meteor Lake · Dec 2023–24":ser===2?(plus?"Arrow Lake Refresh (“Plus”) · 2026":m[4].startsWith("v")?"Lunar Lake · late 2024":"Arrow Lake · late 2024–25"):"Panther Lake · 2026"+(xx?" · X = big Arc B390 iGPU":"")}`, id: ser===3?"u3":"u1", rid: ser===3?"rU3":"rU12", w:1}; }
   // plain Core 3/5/7 (no i): "core 5 120u", "core 7 240h"
-  m = s.match(/core\s*([357])\s*-?\s*([12])(\d\d)([a-z]*)/);
+  m = s.match(/core\s*([357])\s*-?\s*([123])(\d\d)([a-z]*)/);
+  if(m && m[2]==="3") return {txt:`Core ${m[1]} (non-Ultra) <b>Series 3</b> · Wildcat Lake · 2026 (budget)`, id:"c3", rid:"rC3", w:1};
   if(m) return {txt:`Core ${m[1]} (non-Ultra) <b>Series ${m[2]}</b> · ${m[2]==="1"?"2024 (refreshed 13th-gen silicon)":"2025 (refreshed 12th/13th-gen silicon)"}`, id:"u1", rid:"rC", w:1};
   // Core 2: T7500, P8600, SU7300, Q9000, E8400, L7500
   if(!/i[3579]/.test(s)){ m = s.match(/\b(t|p|su|sl|sp|q|qx|x|e|l|u)\s*-?\s*(\d{4,5})\b/);
@@ -429,6 +451,7 @@ function decode(raw){
   // Core i: grab digits after i3/i5/i7/i9 or bare number
   m = s.match(/i\s*[3579]\s*-?\s*(\d{3,5})([a-z]*\d?)/) || s.match(/^(\d{3,5})([a-z]*\d?)$/);
   if(m){ const d=m[1], suf=(m[2]||"").toUpperCase(); let g;
+    if(/^1\d\d$/.test(d)) return {txt:`<b>Core i${(s.match(/i\s*([3579])/)||[,"5"])[1]}-${d}</b> · a 2025 “Series 1” name for an old chip (i5-110 = 10th-gen Comet Lake i5-10400, desktop) <span class="w11">Win 11</span>`, id:"g10", rid:"r10"};
     if(d.length===3) g=1;
     else if(d.length===5) g=+d.slice(0,2);
     else if(d[0]==="1") g=+d.slice(0,2);      // 1035G1, 1135G7, 1235U, 1335U

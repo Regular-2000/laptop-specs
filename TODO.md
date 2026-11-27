@@ -408,7 +408,9 @@ OPEN / next:
   LG gram, Chromebooks) — only with sources.
 
 ## 17. CPU badges page follow-ups (2026-11-27)
-- cpu.html is the Sept-2026 Intel_Logos page: check Core Ultra Series 3 (Panther Lake) / 400 entries are still current.
+- cpu.html refreshed 2026-11-27 (Panther Lake / Wildcat Lake Series 3 badges, Arrow Lake HX Plus, Ryzen AI 400, AI Max+ 392/388,
+  Ryzen 10/100/200 renames, Core i5-110). Next check: Nova Lake (Core Ultra Series 4) after CES Jan 2027 — model numbers
+  (400 vs 4000) and badge; AMD Zen 6 laptop chips.
 - Badge images depend on Logopedia hotlinks — if they break, swap to Commons files where licensed, else link-outs.
 - Possible: link brand-page CPU cells to `cpu.html?q=…` where the cell holds a real model number.
 
