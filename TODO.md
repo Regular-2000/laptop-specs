@@ -384,6 +384,17 @@ OPEN / next:
 - Dell text oddities kept as-is with a note: 5510 manual says "GeForce GTX 960M" (XPS copy), 3510 says "Radeon R7 M370",
   7530 lists the UHD panel as 1920×1080, M4400 sheet names only the FX 580M.
 
+## 16. Chargers page follow-ups (2026-11-27)
+- C rows to verify: Getac plug size, Apple pre-2006 (PowerBook / iBook), Asus Eee PC, Surface Pro 1 / 2, Fujitsu 16 V,
+  MSI 7.4 mm / 4.5 mm model lists, Sony 10.5 V small VAIOs.
+- Shapes drawn "≈": measure a real Razer, MSI rectangle, Asus rectangle, 4-hole DIN and MagSafe plug and replace
+  the sketches (calipers + photo — ties in with §7 Chargers PHOTOSESSION).
+- dell.csv C-series rows say "legacy Dell barrel" but the plug is the 3-pin square PA-6 / PA-9 type — relabel
+  (needs the PWRFAMS key + `chg-legacy-barrel.svg` icon changed in dell.html / precision.html together).
+- Possible: per-brick "genuine vs fake" tells (weight, label fonts, ID chip) — needs hands-on samples, not web copy.
+- Possible: add more consumer lines (HP Pavilion / Envy blue tip years, Dell Inspiron / XPS details, Huawei,
+  LG gram, Chromebooks) — only with sources.
+
 ## ⚠ eBay scraping pace — NEVER do rapid searches (SM's rule, 2026-11-16)
 On 2026-11-16 ~110 eBay search loads in one session at 4–9 s gaps got eBay to answer **403 on search** for
 SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP depend on eBay — don't burn it.

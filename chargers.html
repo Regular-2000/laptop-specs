@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Laptop Charger Plug Reference — brand → plug type</title>
+<style>
+  :root{--bg:#12151c;--panel:#1b1f2a;--panel2:#232937;--text:#e8ebf2;--dim:#9aa3b5;--line:#333b4d;
+    --accent:#e5b567;--A:#59a14f;--B:#4e79a7;--C:#b07a3a;--warn:#e5b567;--red:#ff6b6b;
+    --metal:#c8ced9;--metal2:#8a93a8;--hole:#0d1016}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+  a{color:#9db4ff}
+  header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 12px 0}
+  .htop{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  h1{font-size:16px;margin:0;white-space:nowrap}
+  h1 small{color:var(--dim);font-weight:normal}
+  .home{color:var(--dim);font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:4px 9px;white-space:nowrap}
+  .home:hover{color:var(--text);border-color:var(--accent)}
+  #q{flex:1 1 220px;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 12px;font-size:16px}
+  #q:focus{outline:none;border-color:var(--accent)}
+  .tabs{display:flex;gap:2px;margin-top:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;cursor:pointer;user-select:none;padding:8px 11px;font-size:13px;font-weight:600;color:var(--dim);border:none;background:none;border-bottom:2px solid transparent;white-space:nowrap;font-family:inherit}
+  .tab:hover{color:var(--text)}
+  .tab.active{color:var(--text);border-bottom-color:var(--accent)}
+  .tab.special{color:#9db4ff}
+  body.searching .tab.active{border-bottom-color:transparent;color:var(--dim)}
+  .tab small{font-weight:normal;opacity:.6}
+  main{max-width:1180px;margin:0 auto;padding:10px 12px 60px}
+  .intro{color:var(--dim);font-size:12.5px;margin:4px 2px 10px}
+  .intro b{color:var(--text)}
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+  .card{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;scroll-margin-top:135px}
+  .card.hit{outline:2px solid var(--accent)}
+  .pic{flex:0 0 112px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding-top:2px}
+  .pic svg{display:block;max-width:112px;height:auto}
+  .pic .dim{font-size:11px;color:var(--dim);text-align:center;line-height:1.25}
+  .pic .approx{font-size:10px;color:var(--C);text-align:center}
+  .body{flex:1;min-width:0}
+  .card h3{font-size:14.5px;margin:0 0 3px;line-height:1.3}
+  .badge{display:inline-block;font-size:10px;font-weight:700;border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:1px;color:#fff;cursor:help}
+  .badge.A{background:var(--A)} .badge.B{background:var(--B)} .badge.C{background:var(--C)}
+  .meta{color:var(--dim);font-size:12px;margin-bottom:4px}
+  .meta b{color:var(--text);font-weight:600}
+  .bchips{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:middle}
+  .bchip{font-size:10.5px;border:1px solid var(--line);border-radius:10px;padding:0 6px;color:var(--dim);cursor:pointer}
+  .row{margin:5px 0;font-size:12.5px}
+  .row .k{color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+  .warns{margin:6px 0}
+  .warn{background:#2a2414;border-left:3px solid var(--warn);border-radius:0 6px 6px 0;padding:5px 8px;margin:4px 0;font-size:12.5px}
+  .warn .badge{margin:0 6px 0 0}
+  details{margin:5px 0}
+  summary{cursor:pointer;color:#9db4ff;font-size:12.5px}
+  .parts{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+  .pn{white-space:nowrap;font:11.5px ui-monospace,Menlo,Consolas,monospace;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;cursor:pointer}
+  .pn:hover{border-color:var(--accent)}
+  .pn.m{background:#3a3214;border-color:var(--accent)}
+  .note{font-size:12.5px;color:#cfd5e1}
+  .deep{display:none;color:var(--dim);margin-top:3px}
+  .note.open .deep{display:block}
+  .ib{cursor:pointer;color:#9db4ff;user-select:none}
+  .ls{font-size:12.5px;margin-top:6px}
+  .ls a{white-space:nowrap}
+  .src a{display:block;font-size:11.5px;word-break:break-all;margin:2px 0}
+  .empty{color:var(--dim);padding:20px 4px}
+  /* look-alikes */
+  .band{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+  .band h3{margin:0 0 4px;font-size:14px}
+  .band .tip{color:var(--dim);font-size:12px;margin-bottom:6px}
+  .la{display:flex;flex-wrap:wrap;gap:10px}
+  .lai{display:flex;flex-direction:column;align-items:center;width:128px;padding:6px 4px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);cursor:pointer;text-align:center}
+  .lai:hover{border-color:var(--accent)}
+  .lai svg{max-width:118px;height:auto}
+  .lai .t{font-weight:700;font-size:12.5px;margin-top:4px}
+  .lai .s{font-size:11px;color:var(--dim);line-height:1.3}
+  .lai .v{font-size:11.5px;color:var(--warn);font-weight:600}
+  .scalebar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 2px 10px;font-size:12.5px;color:var(--dim)}
+  .btn{cursor:pointer;user-select:none;font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:4px 10px;background:var(--panel);color:var(--text);font-family:inherit}
+  .btn.on{border-color:var(--accent);color:var(--accent)}
+  #calib{display:none;background:var(--panel);border:1px solid var(--accent);border-radius:10px;padding:10px;margin:0 0 10px}
+  #calbar{height:28px;background:repeating-linear-gradient(90deg,var(--accent) 0 2px,#3a3214 2px 10px);border-radius:3px;margin:8px 0}
+  #calib input[type=range]{width:100%}
+  /* makers */
+  table{border-collapse:collapse;width:100%;font-size:12.5px}
+  th,td{text-align:left;vertical-align:top;border-top:1px solid var(--line);padding:6px 5px}
+  th{color:var(--dim);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+  td code{font:12px ui-monospace,Menlo,Consolas,monospace;color:#e8ebf2}
+  .mkc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+  .mkc .code{font:13px ui-monospace,Menlo,Consolas,monospace;color:var(--text)}
+  .mkc .by{margin:4px 0;font-size:13px}
+  .mkc .on{color:var(--dim);font-size:12px}
+  /* model lookup */
+  .lookup{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:10px;font-size:12.5px}
+  .lookup .hd{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+  .lk{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:3px 0;border-top:1px solid #252b38}
+  .lk:first-of-type{border-top:none}
+  .lk b{min-width:120px}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);margin:0 2px 8px}
+  footer{max-width:1180px;margin:0 auto;padding:0 12px 40px;color:var(--dim);font-size:11.5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="htop">
+    <a class="home" href="index.html">← all brands</a>
+    <h1>🔌 Charger plugs <small>brand → plug type</small></h1>
+    <input id="q" type="search" placeholder="Search: laptop model, part #, 7.4x5.0, 19.5V, Chicony…" autocomplete="off" autocapitalize="off" spellcheck="false">
+  </div>
+  <div class="tabs" id="tabs"></div>
+</header>
+<main id="main"><div class="empty">Loading…</div></main>
+<footer>
+  <div class="legend">
+    <span><span class="badge A">A</span> maker's own document, parts catalogue or hands-on</span>
+    <span><span class="badge B">B</span> several retailer / aftermarket listings or a good reference agree</span>
+    <span><span class="badge C">C</span> thin or unverified — check the unit</span>
+  </div>
+  Drawings are to scale relative to each other (front view of the plug), except shapes marked "≈". Data: <a href="chargers.csv">chargers.csv</a> · <a href="charger_makers.csv">charger_makers.csv</a> — add a row, no code change. Prices are deliberately left out.
+</footer>
+<script type="module">
+const BR=[ // tab key, label, accent
+ ['dell','Dell · Alienware','#4ea1ff'],['hp','HP · Compaq','#0096d6'],['lenovo','Lenovo · IBM','#e2352b'],
+ ['apple','Apple','#c8ced9'],['asus','Asus · ROG','#e0566a'],['acer','Acer','#83b81a'],['msi','MSI','#ff3b3b'],
+ ['razer','Razer','#44d62c'],['gigabyte','Gigabyte · Clevo','#f39c12'],['toshiba','Toshiba','#e74c3c'],
+ ['sony','Sony','#bbbbbb'],['fujitsu','Fujitsu','#d0021b'],['samsung','Samsung','#3d7cff'],
+ ['microsoft','Surface','#8fb8ff'],['rugged','Panasonic · Getac','#5cc8a1'],['usbc','USB-C','#9db4ff']];
+const BRL=Object.fromEntries(BR.map(b=>[b[0],b[1]]));
+const SPECIAL=[['look','🔍 Look-alikes'],['makers','🏭 Who made it?']];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const SEP=String.fromCharCode(124,62); // the "short |> deep" separator used across the site
+
+// ---------- data ----------
+let CARDS=[], MAKERS=[], SPEC=null, specLoading=null;
+const sm=await import('./specdata.js?b=20261119c');
+async function loadData(){
+  const [c,m]=await Promise.all([raw('chargers.csv'),raw('charger_makers.csv')]);
+  CARDS=c; MAKERS=m;
+  CARDS.forEach(x=>{x.brands=x.brand.split(/\s+/).filter(Boolean);x.order=+x.order||0;x.hay=buildHay(x);x.chay=x.hay.replace(/[\s\-_.\/]/g,'');});
+}
+async function raw(url){ // generic CSV → array of objects keyed by header (specdata.loadCSV maps laptop columns only)
+  const r=await fetch(url,{cache:'no-cache'}); if(!r.ok) throw new Error(url+' '+r.status);
+  const rows=sm.parseCSV(await r.text()); const h=rows.shift().map(s=>s.trim());
+  return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]??'').trim()])));
+}
+// laptop-specs model rows (lazy) — used for "which plug does model X take?" and live model counts
+const EXTRA=['getac.csv','panasonic.csv','precision.csv'];
+function loadSpec(){
+  if(!specLoading) specLoading=sm.loadAllBrands().then(async a=>{const x=await Promise.all(EXTRA.map(f=>sm.loadCSV(f).catch(()=>[])));SPEC=a.concat(...x);return SPEC;});
+  return specLoading;
+}
+// charger-family logic copied from the brand pages (PWRFAMS) so counts and ⇄ filters agree exactly
+const PF_DELL=[[/7\.4mm barrel/i,'7.4mm barrel'],[/4\.5mm small barrel/i,'Dell 4.5mm small barrel'],[/legacy dell barrel/i,'legacy Dell barrel'],[/usb-c/i,'USB-C']];
+const PF={dell:PF_DELL,precision:PF_DELL,
+  hp:[[/7\.4mm HP barrel/i,'7.4mm HP smart-pin'],[/4\.5mm blue tip/i,'4.5mm blue tip'],[/usb-c/i,'USB-C']],
+  thinkpad:[[/16V barrel/i,'16V barrel'],[/round tip/i,'round tip'],[/slim tip/i,'slim tip'],[/usb-c/i,'USB-C']]};
+const PAGE={dell:['dell.html','Dell Latitude'],precision:['precision.html','Dell Precision'],hp:['hp.html','HP'],thinkpad:['thinkpad.html','ThinkPad'],getac:['getac.html','Getac'],panasonic:['panasonic.html','Panasonic']};
+const short=p=>{const j=p.indexOf(SEP);return j<0?p:p.slice(0,j);};
+function famsOf(d){
+  const L=PF[d.brand]; if(!L||!d.pwr) return [];
+  const sh=short(d.pwr);
+  return L.filter(p=>p[0].test(sh)&&!(p[1]==='USB-C'&&/no USB-C charging/i.test(sh))).map(p=>p[1]);
+}
+function famSpec(c){ // "dell:7.4mm barrel;panasonic?Panasonic" → [{b,key}|{b,text}]
+  return (c.fam||'').split(';').filter(Boolean).map(s=>{const i=s.indexOf(':'),j=s.indexOf('?');
+    return i>0&&(j<0||i<j)?{b:s.slice(0,i),key:s.slice(i+1)}:{b:s.slice(0,j),text:s.slice(j+1)};});
+}
+function rowMatches(f,d){ if(d.brand!==f.b) return false; return f.key?famsOf(d).includes(f.key):!!(d.pwr&&short(d.pwr).toLowerCase().includes(f.text.toLowerCase())); }
+function famLink(f){const pg=PAGE[f.b]; if(!pg) return '#'; return pg[0]+(f.key?'?fam='+encodeURIComponent(f.key):'?q='+encodeURIComponent(f.text));}
+
+// ---------- search normalisation ----------
+function norm(s){
+  return String(s).toLowerCase().replace(/[×*]/g,'x').replace(/(\d),(\d)/g,'$1.$2')
+    .replace(/(\d)\s*x\s*(\d)/g,'$1x$2').replace(/(\d)\s*mm\b/g,'$1').replace(/(\d)\s*(v|w)\b/g,'$1$2').replace(/\s+/g,' ').trim();
+}
+function sizeTok(c){
+  if(!c.od) return '';
+  const t=[c.od+'x'+c.idm]; const o=String(+c.od), i=String(+c.idm); t.push(o+'x'+i, o);
+  return t.join(' ');
+}
+function buildHay(c){
+  return norm([c.name,c.brands.map(b=>BRL[b]||b).join(' '),c.lines,c.parts,c.makers,c.volts,c.watts,c.years,c.tags,c.note,sizeTok(c)].join(' '));
+}
+// short tokens (≤3 chars, e.g. "g3", "840") must start a word, so they don't hit the inside of part numbers
+const reEsc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function has(h,t){ return t.length<=3 ? new RegExp('(^|[^a-z0-9])'+reEsc(t)).test(h) : h.includes(t); }
+function cardMatch(c,toks){ return toks.every(t=>{ if(t.startsWith('-')&&t.length>1) return !has(c.hay,t.slice(1)); return has(c.hay,t)||(t.length>=4&&c.chay.includes(t.replace(/[\s\-_.\/]/g,''))); }); }
+
+// ---------- drawings (front view of the plug, true relative scale) ----------
+const COL={metal:'#c8ced9',metal2:'#8a93a8',hole:'#0d1016',plastic:'#2a2f3a'};
+function svgTip(c,pxmm){
+  const sh=c.shape, od=+c.od||0, id=+c.idm||0;
+  const box=(wmm,hmm)=>{const w=Math.max(18,wmm*pxmm),h=Math.max(18,hmm*pxmm);return [w,h];};
+  let w,h,g='',approx=false,dim='';
+  if(sh==='round'){
+    const col=(c.tipcolor||COL.plastic), R=(od/2+2)*pxmm;
+    [w,h]=box(od+4.4,od+4.4); const cx=w/2, cy=h/2;
+    g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${col}" stroke="#555d70" stroke-width="1"/>`;
+    g+=`<circle cx="${cx}" cy="${cy}" r="${od/2*pxmm}" fill="${COL.metal}"/>`;
+    g+=`<circle cx="${cx}" cy="${cy}" r="${id/2*pxmm}" fill="${COL.hole}"/>`;
+    if(c.pin==='plug') g+=`<circle cx="${cx}" cy="${cy}" r="${Math.max(1.3,Math.min(0.5,id*0.14)*pxmm)}" fill="${COL.metal}"/>`;
+    else g+=`<circle cx="${cx}" cy="${cy}" r="${Math.max(1,id/2*pxmm-1.2)}" fill="none" stroke="#3a4152" stroke-width="1"/>`;
+    dim=`Ø ${c.od} × ${c.idm} mm${c.pin==='plug'?' · pin in plug':''}`;
+  }else if(sh==='slim'){
+    [w,h]=box(14.5,8.5); const cx=w/2,cy=h/2, W=od*pxmm, H=id*pxmm;
+    g+=`<rect x="${cx-7*pxmm}" y="${cy-4*pxmm}" width="${14*pxmm}" height="${8*pxmm}" rx="${1.5*pxmm}" fill="${COL.plastic}" stroke="#555d70"/>`;
+    g+=`<rect x="${cx-W/2}" y="${cy-H/2}" width="${W}" height="${H}" rx="${0.7*pxmm}" fill="${COL.metal}"/>`;
+    g+=`<rect x="${cx-W/2+0.6*pxmm}" y="${cy-H/2+0.6*pxmm}" width="${W-1.2*pxmm}" height="${H-1.2*pxmm}" rx="${0.4*pxmm}" fill="${COL.hole}"/>`;
+    g+=`<rect x="${cx-3*pxmm}" y="${cy-0.8*pxmm}" width="${6*pxmm}" height="${1.6*pxmm}" rx="${0.3*pxmm}" fill="${c.tipcolor||'#e8b93b'}"/>`;
+    dim=`${c.od} × ${c.idm} mm rectangle`;
+  }else if(sh==='usbc'){
+    [w,h]=box(12.5,6.4); const cx=w/2,cy=h/2, W=8.25*pxmm, H=2.4*pxmm;
+    g+=`<rect x="${cx-6*pxmm}" y="${cy-3*pxmm}" width="${12*pxmm}" height="${6*pxmm}" rx="${2*pxmm}" fill="${COL.plastic}" stroke="#555d70"/>`;
+    g+=`<rect x="${cx-W/2}" y="${cy-H/2}" width="${W}" height="${H}" rx="${H/2}" fill="${COL.metal}"/>`;
+    g+=`<rect x="${cx-W/2+0.5*pxmm}" y="${cy-H/2+0.45*pxmm}" width="${W-1*pxmm}" height="${H-0.9*pxmm}" rx="${0.6*pxmm}" fill="${COL.hole}"/>`;
+    g+=`<rect x="${cx-2.8*pxmm}" y="${cy-0.2*pxmm}" width="${5.6*pxmm}" height="${0.4*pxmm}" fill="${COL.metal2}"/>`;
+    dim='8.25 × 2.4 mm (USB-C)';
+  }else if(sh==='dell3pin'){
+    [w,h]=box(10.5,9.5); const cx=w/2,cy=h/2, W=7.3*pxmm, H=6.2*pxmm;
+    g+=`<rect x="${cx-5*pxmm}" y="${cy-4.5*pxmm}" width="${10*pxmm}" height="${9*pxmm}" rx="${1.6*pxmm}" fill="${COL.plastic}" stroke="#555d70"/>`;
+    g+=`<rect x="${cx-W/2}" y="${cy-H/2}" width="${W}" height="${H}" rx="${1.4*pxmm}" fill="${COL.metal2}"/>`;
+    [[-1.6,-1.1],[1.6,-1.1],[0,1.4]].forEach(([x,y])=>g+=`<circle cx="${cx+x*pxmm}" cy="${cy+y*pxmm}" r="${0.65*pxmm}" fill="${COL.hole}"/>`);
+    dim='≈ 7.3 × 6.2 mm · 3 pins';
+  }else{
+    approx=true;
+    const S={razer:[10,6],din4:[11,11],asusrect:[11,6],msirect:[11,6.5],magsafe1:[16,7],magsafe2:[18,5.5],magsafe3:[17,6],surface:[15,5.5],other:[10,10]}[sh]||[10,10];
+    [w,h]=box(S[0],S[1]); const cx=w/2,cy=h/2;
+    const rr=(W,H,r,f,st)=>`<rect x="${cx-W*pxmm/2}" y="${cy-H*pxmm/2}" width="${W*pxmm}" height="${H*pxmm}" rx="${r*pxmm}" fill="${f}"${st?` stroke="${st}"`:''}/>`;
+    const pins=(n,span,r,y=0,f=COL.metal)=>{let s='';for(let i=0;i<n;i++){const x=n===1?0:-span/2+span*i/(n-1);s+=`<circle cx="${cx+x*pxmm}" cy="${cy+y*pxmm}" r="${r*pxmm}" fill="${f}"/>`;}return s;};
+    if(sh==='razer'){g+=rr(10,6,2.2,COL.plastic,'#555d70')+rr(8,4,1.8,COL.hole);[[-2.6,0.55],[0,0.9],[2.6,0.55]].forEach(([x,r])=>g+=`<circle cx="${cx+x*pxmm}" cy="${cy}" r="${r*pxmm}" fill="#2b3040" stroke="${COL.metal2}"/>`);dim='3 holes, middle larger';}
+    else if(sh==='din4'){g+=`<circle cx="${cx}" cy="${cy}" r="${5.5*pxmm}" fill="${COL.plastic}" stroke="#555d70"/><circle cx="${cx}" cy="${cy}" r="${4.3*pxmm}" fill="${COL.metal2}"/><circle cx="${cx}" cy="${cy}" r="${3.6*pxmm}" fill="${COL.hole}"/>`;[[-1.5,-1.5],[1.5,-1.5],[-1.5,1.5],[1.5,1.5]].forEach(([x,y])=>g+=`<circle cx="${cx+x*pxmm}" cy="${cy+y*pxmm}" r="${0.55*pxmm}" fill="#2b3040" stroke="${COL.metal2}"/>`);g+=`<rect x="${cx-0.6*pxmm}" y="${cy-4.6*pxmm}" width="${1.2*pxmm}" height="${1.2*pxmm}" fill="${COL.plastic}"/>`;dim='round · 4 holes + key';}
+    else if(sh==='asusrect'){g+=rr(11,6,1.6,COL.plastic,'#555d70')+rr(8.5,3.4,0.8,COL.metal)+rr(7.3,2.3,0.5,COL.hole)+rr(4.5,0.7,0.2,COL.metal2);dim='rectangle plug';}
+    else if(sh==='msirect'){g+=rr(11,6.5,1.4,COL.plastic,'#555d70')+rr(9,4.4,0.7,COL.metal)+rr(7.8,3.3,0.4,COL.hole)+pins(4,5.2,0.42);dim='rectangle · 4 pins';}
+    else if(sh==='magsafe1'){g+=rr(16,7,3.4,'#e9ecf2','#999')+rr(13,4.4,2.2,COL.metal)+pins(5,8.4,0.55,0,'#5b6273');dim='MagSafe 1 · 5 pins';}
+    else if(sh==='magsafe2'){g+=rr(18,5.5,2.7,'#e9ecf2','#999')+rr(15.5,3.2,1.6,COL.metal)+pins(5,9.6,0.48,0,'#5b6273');dim='MagSafe 2 · thinner, wider';}
+    else if(sh==='magsafe3'){g+=rr(17,6,2.9,'#6a7180','#999')+rr(14.5,3.6,1.8,COL.metal)+pins(5,9,0.5,0,'#5b6273');dim='MagSafe 3';}
+    else if(sh==='surface'){g+=rr(15,5.5,2.6,'#6a7180','#999')+rr(12.5,2.6,1.3,COL.metal)+pins(6,9.5,0.35,0,'#5b6273');dim='Surface Connect';}
+    else {g+=`<circle cx="${cx}" cy="${cy}" r="${4.6*pxmm}" fill="none" stroke="${COL.metal2}" stroke-dasharray="4 3"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="${Math.max(14,4*pxmm)}" fill="${COL.metal2}" font-family="sans-serif">?</text>`;dim='various / not drawn';}
+  }
+  return {svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(w)}" height="${Math.round(h)}" viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="${esc(c.name)}">${g}</svg>`,approx,dim};
+}
+
+// ---------- rendering ----------
+let tab='dell';
+const main=$('#main'), q=$('#q');
+const confTitle={A:"A — maker's document, parts catalogue or hands-on",B:'B — several listings / good reference agree',C:'C — thin or unverified, check the unit'};
+const badge=k=>k?`<span class="badge ${k}" title="${esc(confTitle[k]||'')}">${k}</span>`:'';
+function noteHTML(n){ if(!n) return ''; const j=n.indexOf(SEP); if(j<0) return `<div class="row note">${fmt(n)}</div>`;
+  return `<div class="row note">${fmt(n.slice(0,j).trim())} <span class="ib" onclick="this.parentNode.classList.toggle('open')">ⓘ</span><div class="deep">${fmt(n.slice(j+2).trim())}</div></div>`; }
+function warnHTML(w){ if(!w) return ''; return '<div class="warns">'+w.split('||').map(s=>s.trim()).filter(Boolean).map(s=>{const m=s.match(/^\[([ABC])\]\s*/);return `<div class="warn">${m?badge(m[1]):''}${fmt(m?s.slice(m[0].length):s)}</div>`;}).join('')+'</div>'; }
+function partsHTML(c,toks){
+  if(!c.parts) return ''; const ps=c.parts.split('·').map(s=>s.trim()).filter(Boolean);
+  const hit=p=>toks&&toks.length&&toks.some(t=>t.length>=3&&norm(p).replace(/[\s\-_.\/]/g,'').includes(t.replace(/[\s\-_.\/]/g,'')));
+  const anyHit=ps.some(hit);
+  return `<details${anyHit?' open':''}><summary>Part / model numbers (${ps.length})</summary><div class="parts">${ps.map(p=>`<span class="pn${hit(p)?' m':''}" title="search this" onclick="SEARCH(this.textContent)">${esc(p)}</span>`).join('')}</div></details>`;
+}
+function srcHTML(c){ if(!c.src) return ''; const u=c.src.split(/\s+/).filter(Boolean);
+  return `<details class="src"><summary>Sources (${u.length})</summary>${u.map(x=>{let d=x;try{const U=new URL(x);d=U.hostname.replace(/^www\./,'')+U.pathname.replace(/\/$/,'').slice(0,60);}catch(e){}return `<a href="${esc(x)}" target="_blank" rel="noopener">${esc(d)}</a>`;}).join('')}</details>`; }
+function lsHTML(c){
+  const fs=famSpec(c); if(!fs.length) return '';
+  if(!SPEC) return `<div class="ls" data-ls="${esc(c.id)}"><span class="k">On this site</span> …</div>`;
+  const parts=fs.map(f=>{const n=SPEC.filter(d=>rowMatches(f,d)).length;const pg=PAGE[f.b];return n&&pg?`<a href="${famLink(f)}">${esc(pg[1])}: ${n} model${n>1?'s':''} →</a>`:'';}).filter(Boolean);
+  return parts.length?`<div class="ls"><span class="k">On this site</span> ${parts.join(' · ')}</div>`:'';
+}
+function cardHTML(c,toks,showBrands){
+  const t=svgTip(c,7);
+  const bchips=showBrands?`<span class="bchips">${c.brands.map(b=>`<span class="bchip" onclick="GOTAB('${b}','${c.id}')">${esc(BRL[b]||b)}</span>`).join('')}</span>`:'';
+  return `<article class="card" id="c-${esc(c.id)}">
+  <div class="pic">${t.svg}<div class="dim">${esc(t.dim)}</div>${t.approx?'<div class="approx">≈ shape only</div>':''}</div>
+  <div class="body">
+    <h3>${esc(c.name)}${badge(c.conf)}</h3>
+    <div class="meta">${c.years?`<b>${esc(c.years)}</b>`:''}${c.volts?` · <b>${esc(c.volts)}</b>`:''}${c.watts?` · ${esc(c.watts)}`:''} ${bchips}</div>
+    ${c.lines?`<div class="row"><span class="k">Used on</span>${esc(c.lines)}</div>`:''}
+    ${warnHTML(c.warn)}
+    ${c.makers?`<div class="row"><span class="k">🏭 Genuine bricks made by</span>${fmt(c.makers)}</div>`:''}
+    ${noteHTML(c.note)}
+    ${partsHTML(c,toks)}
+    ${lsHTML(c)}
+    ${srcHTML(c)}
+  </div></article>`;
+}
+function renderTabs(){
+  const T=$('#tabs');
+  T.innerHTML=BR.map(b=>{const n=CARDS.filter(c=>c.brands.includes(b[0])).length;return `<button class="tab${tab===b[0]?' active':''}" data-t="${b[0]}">${esc(b[1])} <small>${n}</small></button>`;}).join('')
+   +SPECIAL.map(s=>`<button class="tab special${tab===s[0]?' active':''}" data-t="${s[0]}">${esc(s[1])}</button>`).join('');
+  T.querySelectorAll('.tab').forEach(el=>el.onclick=()=>{q.value='';setTab(el.dataset.t);});
+  const a=T.querySelector('.tab.active'); if(a) a.scrollIntoView({block:'nearest',inline:'center'});
+}
+function setTab(t,cardId){
+  tab=t; history.replaceState(null,'','#'+t+(cardId?':'+cardId:''));
+  renderTabs(); render();
+  if(cardId){const el=document.getElementById('c-'+cardId);if(el){el.classList.add('hit');el.scrollIntoView({block:'start'});setTimeout(()=>el.classList.remove('hit'),2500);}}
+  else window.scrollTo(0,0);
+}
+window.GOTAB=(b,id)=>{q.value='';setTab(b,id);};
+window.SEARCH=s=>{q.value=s;render();window.scrollTo(0,0);};
+
+function render(){
+  const s=norm(q.value.trim());
+  document.body.classList.toggle('searching',!!s);
+  if(s){ renderSearch(s); return; }
+  if(tab==='look') return renderLook();
+  if(tab==='makers') return renderMakers();
+  const list=CARDS.filter(c=>c.brands.includes(tab)).sort((a,b)=>(a.brands[0]===tab?0:1)-(b.brands[0]===tab?0:1)||a.order-b.order);
+  const intro={usbc:'One plug for every brand — but not every USB-C port charges, and not every brick is strong enough. Brand quirks are on each brand tab too.',
+    rugged:'Rugged machines mostly reuse common barrels at <b>unusual voltages</b> (Panasonic 15.6 V). Read the label.',
+    gigabyte:'Gigabyte, Clevo (Sager, XMG, Eluktronics…) and many white-label gaming laptops use generic 5.5 × 2.5 mm or the 4-hole plug.',
+    asus:'Asus has used <b>six different plugs</b> plus USB-C. Easiest tell: plain small barrel (3.0 / 4.0) = Zenbook / VivoBook; thick barrel with a needle (6.0) = ROG / TUF to 2023; flat rectangle = ROG / TUF 2024+.',
+    msi:'MSI is the other confusing one: 5.5 mm (thin models), 7.4 mm with pin (GE / GL / GP / GT ~2015–20), 4-hole round (big Titans), and the rectangular "USB-style" tip (2020+).'}[tab]||'';
+  main.innerHTML=(intro?`<p class="intro">${intro}</p>`:'')+`<div class="grid">${list.map(c=>cardHTML(c,null,c.brands.length>1)).join('')}</div>`;
+  fillLs();
+}
+function fillLs(){ // swap the "On this site …" placeholders in place once the model CSVs arrive (no full re-render → no scroll jump)
+  if(SPEC){ main.querySelectorAll('[data-ls]').forEach(el=>{const c=CARDS.find(x=>x.id===el.dataset.ls);el.outerHTML=c?lsHTML(c):'';}); return; }
+  loadSpec().then(fillLs);
+}
+
+function renderSearch(s){
+  const toks=s.split(' ').filter(Boolean);
+  const hits=CARDS.filter(c=>cardMatch(c,toks));
+  let lk='';
+  if(SPEC){
+    const mt=toks.filter(t=>!t.startsWith('-'));
+    const rows=s.length>=3?SPEC.filter(d=>{const h=norm(d.m+' '+(d.aliases||''));return mt.every(t=>h.includes(t));}).slice(0,10):[];
+    if(rows.length){
+      lk=`<div class="lookup"><div class="hd">Laptop models on this site</div>${rows.map(d=>{
+        const pg=PAGE[d.brand];const cs=CARDS.filter(c=>famSpec(c).some(f=>rowMatches(f,d)));
+        return `<div class="lk"><b>${esc((pg?pg[1]+' ':'')+d.m)}</b><span>${esc(d.pwr?short(d.pwr):'charger not recorded')}</span>${cs.map(c=>`<a href="#" onclick="GOTAB('${c.brands[0]}','${c.id}');return false">→ ${esc(c.name.split(' (')[0])}</a>`).join(' ')}</div>`;}).join('')}</div>`;
+    }
+  }else loadSpec().then(()=>{if(norm(q.value.trim())===s) render();});
+  main.innerHTML=lk+(hits.length?`<p class="intro">${hits.length} plug card${hits.length>1?'s':''} match “${esc(q.value.trim())}” · words are AND-ed, <b>-word</b> excludes</p><div class="grid">${hits.map(c=>cardHTML(c,toks,true)).join('')}</div>`
+    :(lk?'':`<div class="empty">Nothing matches “${esc(q.value.trim())}”. Try a size (7.4x5.0), a voltage (15.6v), a part number or fewer words.</div>`));
+}
+
+// ---------- look-alikes ----------
+let pxmmTrue=null; try{const v=+localStorage.getItem('chg_pxmm');if(v>1)pxmmTrue=v;}catch(e){}
+let trueSize=false;
+function renderLook(){
+  const R=CARDS.filter(c=>c.shape==='round'&&c.od);
+  const bands=[['≈ 7.4 – 7.9 mm (big barrels)',7.2,99,'Dell / HP / MSI 7.4 mm vs Lenovo 7.9 mm. Lenovo\'s is yellow and slightly fatter; Dell, HP and MSI 7.4 mm plugs look the same — the brick label is the only reliable tell (HP calls its 7.4 mm plug the "black tip").'],
+    ['≈ 6.0 – 6.5 mm',5.9,7.2,'Asus ROG 6.0 (needle inside) vs Toshiba 15 V 6.3 (plain hole) vs Sony 6.5 × 4.4 (wide hole, pin).'],
+    ['5.5 mm — the crowded size',5.2,5.9,'Same outside, different inside: 5.5 × 2.5 (IBM 16 V, Toshiba, Asus, Gigabyte, Panasonic 15.6 V…), 5.5 × 1.7 (Acer), 5.5 × 3.0 with pin (Samsung). Voltages run from 15.6 to 20 V.'],
+    ['4.0 – 4.8 mm',3.9,5.2,'4.5 × 3.0 with pin: Dell, HP (blue), Asus, MSI — physically interchangeable, electrically not. 4.0 × 1.7 (Lenovo 20 V) vs 4.0 × 1.35 (Asus 19 V). 4.8 × 1.7 = old Compaq / HP 18.5 V.'],
+    ['≤ 3.0 mm',0,3.9,'3.0 × 1.1: early Zenbook, Acer Swift, Samsung Series 9 — all 19 V.']];
+  const pxmm=trueSize&&pxmmTrue?pxmmTrue:7;
+  let h=`<p class="intro">Every round plug in the data, grouped by outside diameter. Use this when all you have is a photo of the tip. Tap a plug to open its card.</p>
+  <div class="scalebar">Scale: <button class="btn${trueSize?'':' on'}" id="sc1">compare</button><button class="btn${trueSize?' on':''}" id="sc2">📏 actual size${pxmmTrue?'':' (calibrate)'}</button>${pxmmTrue?'<button class="btn" id="sc3">re-calibrate</button>':''}</div>
+  <div id="calib"><b>Calibrate once:</b> hold a bank / ID card against the screen and drag the slider until the striped bar is exactly as long as the card's long edge (85.6 mm).<div id="calbar"></div><input type="range" id="calr" min="150" max="700" value="${Math.round((pxmmTrue||3.78)*85.6)}"><button class="btn" id="calok">Done</button></div>`;
+  for(const [t,lo,hi,tip] of bands){
+    const L=R.filter(c=>+c.od>=lo&&+c.od<hi).sort((a,b)=>b.od-a.od||b.idm-a.idm);
+    if(!L.length) continue;
+    h+=`<div class="band"><h3>${esc(t)}</h3><div class="tip">${esc(tip)}</div><div class="la">${L.map(c=>{const d=svgTip(c,pxmm);
+      return `<div class="lai" onclick="GOTAB('${c.brands[0]}','${c.id}')">${d.svg}<div class="t">${esc(c.od)} × ${esc(c.idm)}${c.pin==='plug'?' · pin':''}</div><div class="v">${esc(c.volts)}</div><div class="s">${esc(c.brands.map(b=>BRL[b]||b).join(', '))}<br>${esc(c.name.length>58?c.name.slice(0,56)+'…':c.name)}</div></div>`;}).join('')}</div></div>`;
+  }
+  const other=CARDS.filter(c=>c.shape!=='round'&&c.shape!=='other'&&(c.shape!=='usbc'||c.id==='usbc'));
+  h+=`<div class="band"><h3>Non-round plugs</h3><div class="tip">Rectangles, magnetic and multi-pin plugs. Shapes marked ≈ are drawn from descriptions, not measured.</div><div class="la">${other.map(c=>{const d=svgTip(c,trueSize&&pxmmTrue?pxmmTrue:7);
+    return `<div class="lai" onclick="GOTAB('${c.brands[0]}','${c.id}')">${d.svg}<div class="t">${esc(d.dim)}</div><div class="v">${esc(c.volts)}</div><div class="s">${esc(c.brands.map(b=>BRL[b]||b).join(', '))}${d.approx?'<br>≈ shape only':''}</div></div>`;}).join('')}</div></div>`;
+  main.innerHTML=h;
+  $('#sc1').onclick=()=>{trueSize=false;renderLook();};
+  $('#sc2').onclick=()=>{if(!pxmmTrue){openCal();return;}trueSize=true;renderLook();};
+  if($('#sc3')) $('#sc3').onclick=openCal;
+}
+function openCal(){
+  const C=$('#calib'),r=$('#calr'),bar=$('#calbar'); C.style.display='block';
+  const upd=()=>{bar.style.width=r.value+'px';}; r.oninput=upd; upd();
+  $('#calok').onclick=()=>{pxmmTrue=+r.value/85.6; try{localStorage.setItem('chg_pxmm',String(pxmmTrue));}catch(e){} trueSize=true; renderLook();};
+}
+
+// ---------- makers ----------
+function renderMakers(){
+  const ex=m=>m.example.split('·').map(e=>e.trim()).filter(Boolean).map(e=>`<span class="pn" title="search this" onclick="SEARCH(this.textContent.replace(/ \(.*\)$/,''))">${esc(e)}</span>`).join(' ');
+  const src=m=>m.src?`<details class="src"><summary>Sources</summary>${m.src.split(/\s+/).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))}</a>`).join('')}</details>`:'';
+  main.innerHTML=`<p class="intro">Laptop brands buy their bricks from a handful of power-supply factories. A <b>genuine</b> brick often carries the factory's name (Chicony, Delta, Lite-On…) instead of — or next to — the laptop brand, and the model code on the label usually tells you which factory made it. Same specs + same plug = functionally the same brick, whoever made it. Tap an example to search it.</p>
+  <div class="grid">${MAKERS.map(m=>`<div class="mkc"><div class="code">${fmt(m.pattern)} ${badge(m.conf)}</div>
+    <div class="by">→ <b>${fmt(m.maker)}</b> <span class="on">· seen on ${fmt(m.brands)}</span></div>
+    ${m.example?`<div class="parts">${ex(m)}</div>`:''}${m.note?`<div class="row note">${fmt(m.note)}</div>`:''}${src(m)}</div>`).join('')}</div>`;
+}
+
+// ---------- boot ----------
+let qt=null;
+q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{render();},120);});
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';render();}});
+try{
+  await loadData();
+  const hs=decodeURIComponent(location.hash.slice(1)); const [ht,hc]=hs.split(':');
+  if(ht&&(BRL[ht]||SPECIAL.some(s=>s[0]===ht))) tab=ht;
+  const pq=new URLSearchParams(location.search).get('q'); if(pq) q.value=pq;
+  renderTabs(); render();
+  if(hc){const el=document.getElementById('c-'+hc);if(el){el.classList.add('hit');el.scrollIntoView({block:'start'});}}
+  loadSpec().then(()=>{ if(q.value.trim()) render(); else fillLs(); });
+  window.addEventListener('hashchange',()=>{ // links like chargers.html#asus or #lenovo:tp-slim, back / forward
+    const [t,c]=decodeURIComponent(location.hash.slice(1)).split(':');
+    if(t&&(BRL[t]||SPECIAL.some(x=>x[0]===t))){ q.value=''; setTab(t,c); }
+  });
+}catch(e){ main.innerHTML=`<div class="empty">Could not load the charger data (${esc(e.message)}).</div>`; }
+</script>
+</body>
+</html>

@@ -518,6 +518,9 @@ cm.onclick=()=>{compact=!compact;localStorage.setItem('specs_compact',compact?'1
 
 if(dq) q.value=dq;
 render();
+// deep link from chargers.html: ?fam=<charger family key> opens the ⇄ same-charger filter directly
+const dfam=new URLSearchParams(location.search).get('fam');
+if(dfam&&PWRFAMS.some(p=>p[1]===dfam)) FAMGO('pwr',dfam);
 </script>
 </body>
 </html>

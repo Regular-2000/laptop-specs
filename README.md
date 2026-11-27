@@ -161,6 +161,33 @@ plus the time GitHub Pages published the page. Bump it with every commit — see
   itself or other sources, the note says so instead of picking one.
 - No prices, no likely-GPU odds, no screen value premium yet — those need slow live pulls (TODO §15).
 
+## Chargers page (added 2026-11-27)
+
+- `chargers.html` + `chargers.csv` (one row per plug type) + `charger_makers.csv` (label-code → factory decoder).
+  **Adding a plug = adding one CSV row.** Organised brand → plug type (tabs), chronological inside a brand.
+- **Columns:** `brand` (space-separated tab keys — a row can sit under several brands, first = home tab),
+  `shape` (`round` / `slim` / `usbc` / `dell3pin` draw to scale from `od` × `idm` mm; `razer`, `din4`, `asusrect`,
+  `msirect`, `magsafe1-3`, `surface` are drawn approximately and labelled "≈ shape only"; `other` = "?"),
+  `pin` = `plug` when the PLUG has a center pin (Dell / HP / Lenovo ID pins, Asus 6.0, Sony, Samsung),
+  `warn` = items separated by `||`, each starting with `[A]` / `[B]` / `[C]`, `note` supports `short |> deep`,
+  `makers` = who builds the genuine bricks (`**x**` = bold), `src` = space-separated URLs,
+  `fam` = link to the brand pages: `dell:7.4mm barrel` (exact ⇄ family key from that page's PWRFAMS) or
+  `panasonic?Panasonic` (text search). The page counts matching rows live and links with `?fam=` / `?q=`.
+- **Confidence:** A = maker's own document / parts catalogue / hands-on 🔬 · B = several retailer or aftermarket
+  listings or a good reference (thinkwiki, macdat) agree · C = thin / unverified. Same rule as the rest of the site:
+  blank or C beats a guess. Aftermarket listings are tier 3 — they confirm a family, not edge cases.
+- **Brand pages now accept `?fam=<family key>`** (dell / hp / thinkpad / precision.html — 3-line patch after the
+  initial `render()`), which opens the ⇄ same-charger filter directly.
+- **Search** (top box) matches plug cards (name, sizes like `7.4x5.0` / `7.4*5`, volts, watts, part numbers, makers,
+  tags; `-word` excludes) AND laptop models from all the brand CSVs ("T480 → Lenovo USB-C").
+- **🔍 Look-alikes** tab: every round plug grouped by outside diameter, drawn to the same scale, with an optional
+  "actual size" mode calibrated against a bank card (stored in localStorage `chg_pxmm`).
+- **🏭 Who made it?** tab: Dell LA/DA/HA/FA prefixes (Dell's own list), Lite-On `PA-1xx0-…`, Delta `ADP-…`,
+  Chicony `A0xxR…` / `Axx-xxxP1A`, Lenovo `ADLX…N[C|L|D]C3A` (Lenovo HMM), HP `TPN-[C|D|L]A…` (pattern, C).
+- **Known pitfalls captured:** the same brick model is sold with different plugs (Dell LA65NM130 7.4 vs 4.5 mm,
+  Asus ADP-240EB B round vs rectangle, Lenovo ADLX65 slim vs 4.0 mm round, Delta ADP-280BB B on Asus and MSI).
+- No prices (needs live sold comps under the eBay pace rule). Research notes and sources are in each row's `src`.
+
 ## Source-of-truth hierarchy (how much to trust a given cell)
 
 Buying 400 machines to touch every one isn't realistic, so most cells lean on documents.
