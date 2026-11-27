@@ -207,7 +207,8 @@ plus the time GitHub Pages published the page. Bump it with every commit — see
   as-is plus three small changes: a "←" link back to the home page, a narrow-phone header tweak, and
   **`cpu.html?q=<model number>`** (fills the decoder, e.g. `?q=i5-8250U`). **Edit the repo copy from now on** —
   the Intel_Logos folder copy is no longer what the site serves.
-- Self-contained: no CSV, no specdata.js. Intel Core 2 → Core Ultra eras + AMD rows, model-number decoder,
+- Self-contained: no CSV, no specdata.js. Intel Core 2 → Core Ultra eras + AMD rows + Snapdragon (Windows on ARM) rows
+  with a "before you buy" warning (added 2026-11-27), model-number decoder (incl. X1E-/X2E- part numbers),
   Win 11 flag, compact / detailed views, "photos of real stickers" link-outs.
 - Badge images are **hotlinked** from Logopedia (static.wikia.nocookie.net, loaded with `referrerpolicy="no-referrer"`)
   plus one Wikimedia Commons file — nothing is copied into the repo. If Logopedia changes its paths or blocks

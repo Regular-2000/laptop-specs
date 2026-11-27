@@ -101,6 +101,21 @@ body.amd #nav, body.amd details:not(.amdd), body.amd #topwarn, body.amd #cards, 
 #amdlist{display:flex;flex-direction:column;gap:6px}
 @media (min-width:900px){ #amdlist{display:block;columns:2;column-gap:8px} #list .row, #amdlist .row{break-inside:avoid;margin-bottom:8px} }
 .amd .seg button.on, body.amd #bseg button.on{background:#c8102e}
+#qc{display:none}
+body.qc #qc{display:block}
+body.qc #nav, body.qc details:not(.qcd), body.qc #topwarn, body.qc #cards, body.qc #list, body.qc #vseg{display:none!important}
+#qclist{display:flex;flex-direction:column;gap:6px}
+@media (min-width:900px){ #qclist{display:block;columns:2;column-gap:8px} #qclist .row{break-inside:avoid;margin-bottom:8px} }
+body.qc #bseg button.on{background:#3253dc}
+.qcwarn{font-size:13px;margin:0 0 10px}
+.qcwarn ul{margin:6px 0 0 18px;padding:0}
+.qcwarn li{margin:2px 0}
+.row .cr{font-size:10.5px;color:var(--muted)}
+.row .cr a{color:var(--muted)}
+.arm{display:inline-block;font-size:10.5px;font-weight:700;color:#b54708;border:1px solid #b54708;border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+@media (prefers-color-scheme: dark){ .arm{color:#f5a15c;border-color:#f5a15c} }
+@media (max-width:480px){ .top h1{display:none} .top{justify-content:space-between} }
+@media (max-width:440px){ #bseg button{padding:6px 7px} }
 .w11{display:inline-block;font-size:10.5px;font-weight:700;color:#0a7a3d;border:1px solid #0a7a3d;border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px;white-space:nowrap}
 @media (prefers-color-scheme: dark){ .w11{color:#4fd18b;border-color:#4fd18b} }
 .legend{font-size:12.5px;color:var(--muted);margin:0 0 8px}
@@ -108,14 +123,14 @@ body.amd #nav, body.amd details:not(.amdd), body.amd #topwarn, body.amd #cards, 
 </head>
 <body>
 <header>
-  <div class="top"><a class="home" href="index.html" title="Laptop spec reference — all pages">←</a><h1>CPU Badges</h1><div class="seg" id="bseg" role="group" aria-label="Brand"><button data-b="intel">Intel</button><button data-b="amd">AMD</button></div><div class="seg" id="vseg" role="group" aria-label="View"><button data-m="compact">Compact</button><button data-m="detail">Detailed</button></div></div>
+  <div class="top"><a class="home" href="index.html" title="Laptop spec reference — all pages">←</a><h1>CPU Badges</h1><div class="seg" id="bseg" role="group" aria-label="Brand"><button data-b="intel">Intel</button><button data-b="amd">AMD</button><button data-b="qc" title="Qualcomm Snapdragon — Windows on ARM">Snapdragon</button></div><div class="seg" id="vseg" role="group" aria-label="View"><button data-m="compact">Compact</button><button data-m="detail">Detailed</button></div></div>
   <nav id="nav"></nav>
 </header>
 
 <main>
   <div class="decoder">
-    <label for="q">Have a model number (Intel or AMD)? Type it — it beats the sticker.</label>
-    <input id="q" placeholder="e.g. i5-8250U, 1165G7, Ultra 7 155H, Ryzen 5 5500U, A6-9220" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <label for="q">Have a model number (Intel, AMD or Snapdragon)? Type it — it beats the sticker.</label>
+    <input id="q" placeholder="e.g. i5-8250U, Ultra 7 155H, Ryzen 5 5500U, X1E-78-100" autocomplete="off" autocapitalize="off" spellcheck="false">
     <div id="result"></div>
   </div>
 
@@ -144,7 +159,7 @@ body.amd #nav, body.amd details:not(.amdd), body.amd #topwarn, body.amd #cards, 
 
   <div class="warn" id="topwarn" style="margin:0 0 12px">Stickers are the weakest clue. Palmrests get swapped, badges get re-applied, and near-identical designs cover several gens (4th/5th, 6th–8th, 11th–14th, Ultra S1/S2). From 2026 Intel prints <b>"Series 3"</b> on the badge, which at least separates the newest chips. When the listing shows a model number (sticker on bottom, BIOS, "System" screen, CPU-Z), trust that instead.</div>
 
-  <p class="legend"><span class="w11">Win 11</span> = officially supported by Windows 11 (Intel 8th gen+, AMD Ryzen 2000+). Older chips can run it only by bypassing the check.</p>
+  <p class="legend"><span class="w11">Win 11</span> = officially supported by Windows 11 (Intel 8th gen+, AMD Ryzen 2000+, Snapdragon 850+). Older chips can run it only by bypassing the check.</p>
   <div id="list"></div>
   <section id="amd">
     <div class="warn amdnote">AMD stickers change much less than Intel's, so treat them as an era guide. A sticker can tell you roughly the decade (pre-Ryzen vs Ryzen vs Ryzen AI), but only the model number pins down the chip. Ryzen laptop badge images aren’t available to link, so those rows show a description plus a link to photos of real stickers.</div>
@@ -168,11 +183,39 @@ body.amd #nav, body.amd details:not(.amdd), body.amd #topwarn, body.amd #cards, 
       </div>
     </details>
   </section>
+  <section id="qc">
+    <div class="warn qcwarn"><b>Snapdragon = ARM, not x86.</b> These laptops run <b>Windows on ARM</b>: most everyday apps work (natively or through Microsoft's "Prism" emulation), but know this before you buy or sell one:
+      <ul>
+        <li><b>Drivers:</b> a printer, scanner, dock or other device works only if Windows has a built-in driver or the maker ships an ARM64 one.</li>
+        <li><b>Games:</b> titles with anti-cheat that hasn't been ported to ARM won't run.</li>
+        <li><b>Low-level software</b> (VPN clients, antivirus, disk / imaging tools) needs an ARM64 version — emulation can't run drivers.</li>
+        <li><b>Reinstalling Windows:</b> a normal x64 Windows USB won't work — use Microsoft's ARM64 install media or the maker's recovery image.</li>
+        <li><b>Age:</b> Windows 11 never supported the Snapdragon 835, and 26H2 is the last Windows 11 version for the 850.</li>
+      </ul>
+    </div>
+    <div id="qclist"></div>
+    <details class="qcd" style="margin-top:12px">
+      <summary>Snapdragon number cheat-sheet</summary>
+      <div class="body">
+        <p><span class="k">X series part numbers:</span> <code>X1E-80-100</code> = <b>X1</b> (1st gen, 2024) · <b>E</b> = Elite (P = Plus, none = plain "Snapdragon X") · <b>80</b> = speed grade, higher is faster. <code>X2E-88-100</code> = 2nd gen (2026). The badge shows only "Snapdragon X Elite / X Plus" — the part number is in Settings → System → About or on the box.</p>
+        <table>
+          <tr><th>Part</th><th>What it is</th></tr>
+          <tr><td><code>X1E-78/80/84-100</code></td><td>X Elite · 12 cores · 2024</td></tr>
+          <tr><td><code>X1P-64/66-100</code> · <code>X1P-42/46-100</code></td><td>X Plus · 10 cores · 8 cores · 2024</td></tr>
+          <tr><td><code>X1-26-100</code></td><td>Snapdragon X (budget) · 8 cores · 2025</td></tr>
+          <tr><td><code>X2E-96-100</code></td><td>X2 Elite Extreme · 18 cores · 2026</td></tr>
+          <tr><td><code>X2E-88-100</code> · <code>X2E-80-100</code></td><td>X2 Elite · 18 cores · 12 cores · 2026</td></tr>
+          <tr><td><code>X2P-64-100</code> · <code>X2P-42-100</code></td><td>X2 Plus · 10 cores · 6 cores · 2026</td></tr>
+        </table>
+        <p style="margin-top:8px"><span class="k">Older names:</span> 835 → 850 → 8cx (Gen 1–3), 8c, 7c → X series. Microsoft's <code>SQ1 / SQ2 / SQ3</code> are custom 8cx chips in the Surface Pro X and Surface Pro 9 5G.</p>
+      </div>
+    </details>
+  </section>
   <div class="grid" id="cards"></div>
 </main>
 
 <footer>
-  Badge images are loaded live from <a href="https://logos.fandom.com/wiki/Intel_Core/Models">Logopedia</a> (and one from Wikimedia Commons) and aren't stored in this file, so the page needs internet. Badges © Intel / AMD. AMD badge images: Logopedia. Built Sept 2026 · refreshed Nov 27, 2026 (Core Ultra Series 3 + Core Series 3 badges, Arrow Lake HX Plus, Ryzen AI 400 / AI Max+, Ryzen 10 / 100 / 200 renames). Next up is "Nova Lake" (Core Ultra Series 4): not out yet — Intel says more at CES in January 2027.
+  Badge images are loaded live from <a href="https://logos.fandom.com/wiki/Intel_Core/Models">Logopedia</a> (and one from Wikimedia Commons) and aren't stored in this file, so the page needs internet. Badges © Intel / AMD / Qualcomm. Snapdragon X photo: Thebronzejame, CC BY-SA 4.0, via Wikimedia Commons. Built Sept 2026 · refreshed Nov 27, 2026 (Core Ultra Series 3 + Core Series 3 badges, Arrow Lake HX Plus, Ryzen AI 400 / AI Max+, Ryzen 10 / 100 / 200 renames). Next up is "Nova Lake" (Core Ultra Series 4): not out yet — Intel says more at CES in January 2027.
 </footer>
 
 <div id="lb"><img alt=""><p></p></div>
@@ -344,6 +387,42 @@ document.getElementById("amdlist").innerHTML = AMDROWS.map(r => `
       <a class="src" href="${GI(r.s)}" target="_blank" rel="noopener">photos of real stickers ↗</a></div>
   </div>`).join("");
 
+// ---------- Snapdragon (Windows on ARM) ----------
+const CX = "https://commons.wikimedia.org/wiki/Special:FilePath/Snapdragon_X_Processors.jpg?width=300";
+const QCROWS = [
+ {rid:"q835", t:"Snapdragon 835 / 850", y:"2018–19", d:"First Windows-on-ARM laptops and 2-in-1s: HP Envy x2, Asus NovaGo, Lenovo Miix 630 (835) · Lenovo Yoga C630, Samsung Galaxy Book2 (850) · slow; 835 = no Windows 11, 850 = last version 26H2", im:[], s:"Snapdragon 850 laptop sticker"},
+ {rid:"q8cx", w11:1, t:"Snapdragon 8cx / 8c / 7c · Microsoft SQ1 / SQ2", y:"2019–21", d:"Surface Pro X (SQ1 / SQ2), Lenovo Flex 5G, Samsung Galaxy Book S, Acer Spin 7, HP Elite Folio · 7c / 8c = cheap Windows laptops and Chromebooks", im:[], s:"Snapdragon 8cx laptop sticker"},
+ {rid:"q8cx3", w11:1, t:"Snapdragon 8cx Gen 3 / 7c+ Gen 3 · Microsoft SQ3", y:"2022–23", d:"Lenovo ThinkPad X13s, Surface Pro 9 with 5G (SQ3), Windows Dev Kit 2023 · last generation before the X series", im:[], s:"Snapdragon 8cx Gen 3 ThinkPad X13s sticker"},
+ {rid:"qX1", w11:1, grp:1, t:"Snapdragon X Elite / X Plus / X", y:"2024–25", d:"First “Copilot+ PC” wave: Surface Laptop 7 / Pro 11, Dell XPS 13 9345, ThinkPad T14s Gen 6, HP EliteBook Ultra G1q / OmniBook X, Galaxy Book4 Edge, Asus Vivobook S15 · dark square badge, white Snapdragon “S”, “X Elite” or “X Plus”", im:[[CX,"X Plus and X Elite"]], s:"Snapdragon X Elite laptop sticker", cr:'Photo: Thebronzejame, <a href="https://commons.wikimedia.org/wiki/File:Snapdragon_X_Processors.jpg" target="_blank" rel="noopener">CC BY-SA 4.0, Wikimedia Commons</a>'},
+ {rid:"qX2", w11:1, t:"Snapdragon X2 Elite / X2 Elite Extreme / X2 Plus", y:"2026", d:"Second gen, 3 nm, laptops from the first half of 2026 · X2E-96-100 (Extreme), X2E-88 / 80-100 (Elite), X2P-64 / 42-100 (Plus) · check the badge for “X2”", im:[], s:"Snapdragon X2 Elite laptop sticker"}
+];
+document.getElementById("qclist").innerHTML = QCROWS.map(r => `
+  <div class="row${r.grp?" grp":""}" id="${r.rid}">
+    <div class="th">${r.im.length ? r.im.map(([src,cap])=>`<img src="${src}" alt="${cap}" loading="lazy" referrerpolicy="no-referrer" data-cap="${r.t} — ${cap}" onerror="this.style.visibility='hidden'">`).join("") : `<div class="noimg">no badge image online</div>`}</div>
+    <div class="tx" style="cursor:default"><div class="t1">${r.t} · ${r.y}<span class="arm">ARM</span>${r.w11?'<span class="w11">Win 11</span>':""}</div><div class="t2">${r.d}</div>
+      <a class="src" href="${GI(r.s)}" target="_blank" rel="noopener">photos of real stickers ↗</a>${r.cr?`<div class="cr">${r.cr}</div>`:""}</div>
+  </div>`).join("");
+
+function decodeQC(s){
+  const R = (txt,rid,w11=true) => ({txt: txt + ' <span class="arm">ARM</span>' + (w11 ? ' <span class="w11">Win 11</span>' : ''), rid, id:rid, qc:true});
+  let m = s.match(/\bx\s*([12])\s*([ep])?\s*-\s*(\d\d)\s*-\s*(\d{3})/);
+  if(m){ const g=m[1], t=m[2]||"", n=+m[3];
+    if(g==="1") return t==="e" ? R(`<b>Snapdragon X Elite</b> X1E-${m[3]} · 12 cores · 2024`, "qX1")
+      : t==="p" ? R(`<b>Snapdragon X Plus</b> X1P-${m[3]} · ${n>=60?"10":"8"} cores · 2024`, "qX1")
+      : R(`<b>Snapdragon X</b> X1-${m[3]} (budget) · 8 cores · 2025`, "qX1");
+    return t==="e" ? R(`<b>Snapdragon X2 Elite${n===96?" Extreme":""}</b> X2E-${m[3]} · ${n>=88?"18":n===80||n===78?"12":"12–18"} cores · 2026`, "qX2")
+      : t==="p" ? R(`<b>Snapdragon X2 Plus</b> X2P-${m[3]} · ${n>=60?"10":"6"} cores · 2026`, "qX2")
+      : R(`<b>Snapdragon X2</b> · 2026`, "qX2"); }
+  if(/x\s*2\s*elite\s*extreme/.test(s)) return R("<b>Snapdragon X2 Elite Extreme</b> (X2E-96-100) · 18 cores · 2026", "qX2");
+  if(/x\s*2\s*(elite|plus)/.test(s)) return R(`<b>Snapdragon X2 ${/plus/.test(s)?"Plus":"Elite"}</b> · 2026 · the part number (X2E-/X2P-…) gives the exact chip`, "qX2");
+  if(/\bx\s*(elite|plus)\b/.test(s)) return R(`<b>Snapdragon X ${/plus/.test(s)?"Plus":"Elite"}</b> · 2024–25 · the part number (X1E-/X1P-…) gives the exact chip`, "qX1");
+  if(/\bsq\s*3\b|8cx\s*gen\s*3|7c\+?\s*gen\s*3/.test(s)) return R("<b>Snapdragon 8cx Gen 3 / 7c+ Gen 3 / SQ3</b> · 2022–23", "q8cx3");
+  if(/\bsq\s*[12]\b|\b8cx\b|\b8c\b|\b7c\b/.test(s)) return R("<b>Snapdragon 8cx / 8c / 7c / SQ1–2</b> · 2019–21", "q8cx");
+  if(/\b850\b/.test(s)) return R("<b>Snapdragon 850</b> · 2018 · Windows 11 support ends after 26H2", "q835");
+  if(/\b835\b/.test(s)) return R("<b>Snapdragon 835</b> · 2018 · no Windows 11", "q835", false);
+  if(/snapdragon|qualcomm/.test(s)) return R("<b>Snapdragon</b> (Windows on ARM) · add the model, e.g. X1E-78-100 or 8cx Gen 3", "qX1");
+  return null;
+}
 function decodeAMD(s){
   s = s.replace(/amd/g,"").replace(/\s+/g," ").trim();
   const R = (txt,rid) => ({txt: txt + (["aAth","aRyz","aRyz7","aRyz8","aR100","aAI"].includes(rid) && !/Ryzen 1000/.test(txt) ? ' <span class="w11">Win 11</span>' : ' · no official Win 11'), rid, amd:true, id:rid});
@@ -414,6 +493,7 @@ function decodeAMD(s){
 }
 function setBrand(b){
   document.body.classList.toggle("amd", b==="amd");
+  document.body.classList.toggle("qc", b==="qc");
   document.querySelectorAll("#bseg button").forEach(x=>x.classList.toggle("on", x.dataset.b===b));
   try{ localStorage.setItem("ibf-brand", b); }catch(e){}
 }
@@ -425,7 +505,7 @@ document.getElementById("bseg").addEventListener("click", e => { const b=e.targe
 const lb = document.getElementById("lb");
 document.addEventListener("click", ev => {
   const im = ev.target.closest(".b img, .row .th img"); if(!im) return;
-  lb.querySelector("img").src = im.src.replace(/scale-to-width-down\/\d+/,"scale-to-width-down/600");
+  lb.querySelector("img").src = im.src.replace(/scale-to-width-down\/\d+/,"scale-to-width-down/600").replace(/(FilePath\/[^?]+)\?width=\d+/,"$1?width=1000");
   lb.querySelector("p").textContent = im.dataset.cap;
   lb.classList.add("on");
 });
@@ -435,6 +515,7 @@ lb.addEventListener("click", () => lb.classList.remove("on"));
 function decode(raw){
   let s = raw.toLowerCase().replace(/intel|®|™|processor|cpu/g,"").replace(/[\s_]+/g," ").trim();
   if(!s) return null;
+  if(/snapdragon|qualcomm|\bx\s*[12]\s*[ep]?\s*-\s*\d\d\s*-\s*\d{3}|\bx\s*2?\s*(elite|plus)\b|\b8cx\b|\bsq\s*[123]\b/.test(s)){ const q=decodeQC(s); if(q) return q; }
   if(/amd|ryzen|athlon|turion|phenom|sempron|\ba(4|6|8|9|10|12)\s*-|\be[12]?\s*-\s*\d|\bc-?(30|50|60|70)\b|\b(tl|ml|mt|zm|rm|mk|tk|ql)-\d\d|^ai\b|^r[3579]\b/.test(s)){ const a=decodeAMD(s); if(a) return a; }
   // Core Ultra: "ultra 7 155h", "ultra x9 388h", "u7 258v"
   let m = s.match(/(?:ultra|u)\s*x?\s*([3579])\s*-?\s*([1-4])(\d\d)([a-z]*)/);
@@ -467,10 +548,10 @@ q.addEventListener("input", () => {
   hits.forEach(h=>h.classList.remove("hit")); hits=[];
   if(!r){ out.innerHTML=""; return; }
   out.innerHTML = r.txt + (r.w?' <span class="w11">Win 11</span>':'') + (r.id?` — <a href="#" id="seeb">see badge ↓</a>`:"");
-  if(r.id){ setBrand(r.amd?"amd":"intel");
+  if(r.id){ setBrand(r.amd?"amd":r.qc?"qc":"intel");
     hits=[document.getElementById(r.id), document.getElementById(r.rid)].filter(Boolean); hits.forEach(h=>h.classList.add("hit"));
     document.getElementById("seeb").onclick = ev => { ev.preventDefault();
-      const tgt = (r.amd || document.body.classList.contains("compact")) ? r.rid : r.id;
+      const tgt = (r.amd || r.qc || document.body.classList.contains("compact")) ? r.rid : r.id;
       document.getElementById(tgt).scrollIntoView({behavior:"smooth"}); }; }
 });
 q.addEventListener("keydown", e => { if(e.key==="Enter"){ const a=out.querySelector("a"); if(a){ q.blur(); a.click(); } }});

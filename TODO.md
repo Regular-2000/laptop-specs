@@ -411,6 +411,8 @@ OPEN / next:
 - cpu.html refreshed 2026-11-27 (Panther Lake / Wildcat Lake Series 3 badges, Arrow Lake HX Plus, Ryzen AI 400, AI Max+ 392/388,
   Ryzen 10/100/200 renames, Core i5-110). Next check: Nova Lake (Core Ultra Series 4) after CES Jan 2027 — model numbers
   (400 vs 4000) and badge; AMD Zen 6 laptop chips.
+- Snapdragon tab: only the X-series row has a badge photo (Commons, CC BY-SA). SM's own sticker photos of
+  X Elite / X Plus / 8cx Gen 3 (X13s) units would fill the gaps.
 - Badge images depend on Logopedia hotlinks — if they break, swap to Commons files where licensed, else link-outs.
 - Possible: link brand-page CPU cells to `cpu.html?q=…` where the cell holds a real model number.
 
