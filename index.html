@@ -7,8 +7,11 @@
 <style>
   :root{--bg:#12151c;--panel:#1b1f2a;--text:#e8ebf2;--dim:#9aa3b5;--line:#333b4d;--dell:#4ea1ff;--tp:#e2352b;--hp:#0096d6;--gt:#e8a33d;--pn:#5cc8a1;--pr:#8fb8ff;--ch:#e5b567;--cpu:#56c2e6}
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-  body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:24px;text-align:center}
+  html{height:100%}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  /* body grows with its content (no fixed height): centred when it fits, starts at the top when it
+     doesn't — a fixed-height centred column pushed the top of the page off-screen on phones */
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;box-sizing:border-box;padding:24px;text-align:center}
   h1{font-size:22px;margin:0 0 4px}
   p.sub{color:var(--dim);margin:0 0 26px;max-width:440px}
   .cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;width:100%;max-width:820px}
@@ -88,7 +91,7 @@
   </div>
   <footer>Tap a brand, then tap any model for full specs, a photo and the official spec page. On mobile use your browser's "Add to Home Screen" for one-tap access.</footer>
   <!-- SITE VERSION: bump with EVERY commit that touches the site (date, then .2/.3 for more commits that day) -->
-  <div id="ver" data-v="2026.11.27.4" data-what="CPU badges: Snapdragon tab">Version <b>2026.11.27.4</b> · 🏷️ CPU badges: new Snapdragon (Windows on ARM) tab; refreshed to Nov 2026 (Core Ultra Series 3, Core Series 3, Ryzen AI 400, Ryzen renames) · 🔌 Charger plugs: SM's own photos, Dell 130 W slim, Precision 55x0 fixed to 4.5 mm<span id="dep"></span></div>
+  <div id="ver" data-v="2026.11.28.1" data-what="Home page: phone scroll fix">Version <b>2026.11.28.1</b> · 📱 Home page: fixed on phones — the title, search box and Dell card were stuck above the top of the screen · 🏷️ CPU badges: new Snapdragon (Windows on ARM) tab; refreshed to Nov 2026 (Core Ultra Series 3, Core Series 3, Ryzen AI 400, Ryzen renames) · 🔌 Charger plugs: SM's own photos, Dell 130 W slim, Precision 55x0 fixed to 4.5 mm<span id="dep"></span></div>
   <script>
   // When GitHub Pages last published THIS page (from the server's Last-Modified header) —
   // tells you whether the browser is showing the newest deploy. Skipped if the server sent none
