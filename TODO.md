@@ -433,10 +433,16 @@ Builder: `python3 tools/sold_build.py ebay_raw/<date>_sold.json [--write]` — a
   1040 G11, Latitude 9440/9450/9330 well above the estimate; Latitude 3440/3450/3550 below it.
 - Finding: AMD EliteBook 845/865 G9–G10 now sell AT or ABOVE the Intel 840/860 of the same generation — the HP E7 row note
   "cheaper; good value hunting" no longer matches sold data (left as is — SM's call).
-NEXT (sitting 2, ≥ 3 h after 04:57 on 2026-11-30): refresh 2018–2021 gen-8+ key rows so the ***1 vs ***0 comparison is same-day:
-Latitude 5490/5590/5400/5500/5410/5510/5420/5520/5320/7390/7490/7400/7420/3410/3420/3510/3520, ThinkPad T480/T490/T14 Gen 1–2/
-X280/X390/X13 Gen 1–2/L480/L14 Gen 1–2/E480/P52/P53/X1C 6–9/X1 Extreme 1–5, HP 840 G5–G8/450 G6–G8/640 G8/650 G8/745 G5/
-x360 1030/1040 G7–G8/Firefly G7–G8; then Precision page + rugged rows (no prices yet).
+DONE sitting 2 (08:08–08:25 ET): 39 more searches, no block. Raw `ebay_raw/2026-11-30b_sold.json`; both files pooled
+(17,267 unique items): `python3 tools/sold_build.py ebay_raw/2026-11-30_sold.json ebay_raw/2026-11-30b_sold.json --write`.
+Audit/summary written as `…30b_sold_classified.csv` / `…30b_sold_summary.csv`. ~165 rows now on Nov 2026 sold data (2018–2025 Dell /
+ThinkPad / HP + ZBook 15/17 G5–G6, Fury/Power/Studio G7–G10, Dragonfly G2–G4, x360 1030/1040 G7–G8, Dell 5424/5430 Rugged, 7220 Tab).
+73x0 rows (7320/7330/7340/7350) now count clamshells only (Detachable / 2-in-1 excluded); "BIOS 🔒" titles = parts.
+Same-day 5xx1 vs 5xx0 medians: 5491 +$9, 5591 +$6, 5401 −$20, 5501 +$45, 5411 +$45, 5511 +$20, 5421 +$13, 5521 +$60,
+5431 +$158, 5531 +$118 — the performance twin only carries a real premium from the 2022 (DDR5) pair on.
+Still unpriced / thin (< 5 usable): 3430, X13 Gen 5, L14 Gen 5, Dragonfly G1, ProBook 640/650 G7, 7424/7330 Rugged Ext.,
+7230/7030 Rugged Tab., Pro Rugged 13/14 — and the Precision page (no prices yet). 5410 note: a liquidator wave of 128 GB /
+no-OS units at ~$100 pulls its median below the older 5400 right now.
 
 ## ⚠ eBay scraping pace — NEVER do rapid searches (SM's rule, 2026-11-16)
 On 2026-11-16 ~110 eBay search loads in one session at 4–9 s gaps got eBay to answer **403 on search** for
@@ -452,7 +458,7 @@ SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP
 from GitHub Pages' Last-Modified header (automatic). Bump `data-v` + the visible text in the
 `<div id="ver">` with every commit that touches the site — date of the commit, `.2` / `.3` for more
 commits the same day, and a few words on what changed. That is how SM tells in the browser whether
-the newest version is live. Current: 2026.11.30.1.
+the newest version is live. Current: 2026.11.30.2.
 
 ## ⚠ Build note — specdata.js cache stamp
 The three HTML pages import the loader via `import('./specdata.js?b=YYYYMMDD')` (a cache

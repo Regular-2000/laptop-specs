@@ -49,7 +49,7 @@ plus the time GitHub Pages published the page. Bump it with every commit — see
 - Prices: `price` + `price_note` columns. Notes starting with **"Real eBay sold IQR"**
   are measured from actual eBay sold listings (interquartile range, filtered to working
   single units); **"Est. (calibrated…)"** are estimates calibrated against that sold data.
-  Snapshot: July 2026; most 2022–2025 rows + Latitude ***1 rows re-measured Nov 30 2026 (`tools/sold_build.py`). Vintage (pre-2009) rows are flagged: the collector market trends
+  Snapshot: July 2026; 2018–2025 Dell / ThinkPad / HP rows (incl. ZBooks, Dragonfly, Dell rugged) re-measured Nov 30 2026 (`tools/sold_build.py`). Vintage (pre-2009) rows are flagged: the collector market trends
   *up*, so clean examples can sell well above the listed range.
 - Storage is structured (`st_25sata`, `st_msata`, `st_m2sata`, `st_m2nvme`, `st_ide`,
   `st_emmc`, `st_m2len`, `st_note`) with 0/1/2 = no/yes/optional — this drives the
