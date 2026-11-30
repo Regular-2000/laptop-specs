@@ -1,0 +1,76 @@
+brand,model,n,p25,median,p75,seen,classes,old_price,old_note,sampled
+dell,5431,120,307,399,409,161,best_offer=12 defect=8 lot_or_range=1 multi_model=2 ok=120 parts=5 stripped=13,,,
+dell,5531,50,310,388,400,75,best_offer=8 defect=1 lot_or_range=3 new_openbox=1 ok=50 parts=7 specless=1 stripped=4,,,
+dell,5421,50,172,199,219,134,best_offer=25 defect=7 lot_or_range=4 multi_model=4 new_openbox=1 ok=50 parts=14 specless=6 stripped=23,,,
+dell,5521,64,195,282,350,103,best_offer=5 lot_or_range=7 multi_model=3 ok=64 parts=7 specless=1 stripped=16,,,
+dell,5411,68,144,165,200,120,best_offer=17 defect=2 lot_or_range=3 multi_model=4 new_openbox=1 nobatt=2 ok=68 parts=16 stripped=7,,,
+dell,5511,71,152,210,250,117,best_offer=11 defect=2 lot_or_range=2 multi_model=3 ok=71 parts=17 stripped=11,,,
+dell,5401,47,118,130,172,116,best_offer=14 lot_or_range=12 multi_model=5 nobatt=3 ok=47 parts=11 specless=1 stripped=23,,,
+dell,5501,54,160,200,237,121,best_offer=19 defect=1 lot_or_range=4 new_openbox=1 ok=54 parts=20 specless=1 stripped=21,,,
+dell,5491,59,110,134,150,119,best_offer=13 lot_or_range=5 multi_model=7 ok=59 parts=9 specless=1 stripped=25,,,
+dell,5591,51,145,155,180,120,best_offer=11 defect=1 lot_or_range=8 multi_model=5 new_openbox=3 ok=51 parts=21 specless=2 stripped=18,,,
+dell,5430,116,210,241,318,188,best_offer=12 defect=5 lot_or_range=7 multi_model=6 new_openbox=3 ok=116 parts=18 specless=3 stripped=18,$179–238,"Real eBay sold IQR, Jul 2026 (n=39, median $201). i7 / FHD /",
+dell,5530,140,225,270,309,226,best_offer=25 lot_or_range=11 multi_model=5 new_openbox=3 ok=140 parts=33 specless=3 stripped=6,$183–345,"Real eBay sold IQR, Jul 2026 (n=42, median $260). i7 / FHD /",
+dell,5330,20,194,228,296,31,best_offer=2 lot_or_range=2 multi_model=3 new_openbox=1 ok=20 parts=2 stripped=1,$203–359,"Real eBay sold IQR, Jul 2026 (n=21, median $225). i7 / FHD /",
+dell,5440,151,276,323,365,228,best_offer=22 defect=18 lot_or_range=2 multi_model=3 new_openbox=7 ok=151 parts=14 specless=1 stripped=10,$250–349,"Real eBay sold IQR, Jul 2026 (n=46, median $281). i7 / FHD /",
+dell,5540,128,283,366,449,198,best_offer=31 lot_or_range=6 multi_model=3 new_openbox=2 ok=128 older_cpu=2 parts=12 specless=1 stripped=13,$250–425,"Real eBay sold IQR, Jul 2026 (n=41, median $336). i7 / FHD /",
+dell,5340,70,200,285,352,127,best_offer=17 defect=2 lot_or_range=5 multi_model=5 new_openbox=3 ok=70 parts=11 specless=2 stripped=12,$247–400,"Real eBay sold IQR, Jul 2026 (n=47, median $330). i7 / FHD /",
+dell,5450,107,375,459,510,177,best_offer=29 defect=2 new_openbox=11 ok=107 parts=17 stripped=11,$360–520,Est. (calibrated to Jul 2026 sold data). i7 / FHD / backlit-,
+dell,5550,98,400,450,600,163,best_offer=23 multi_model=3 new_openbox=6 ok=98 older_cpu=2 parts=5 specless=7 stripped=19,$360–520,Est. (calibrated to Jul 2026 sold data). i7 / FHD / backlit-,
+dell,5350,39,350,400,436,93,best_offer=13 new_openbox=13 ok=39 older_cpu=2 parts=10 specless=1 stripped=15,$360–520,Est. (calibrated to Jul 2026 sold data). i7 / FHD / backlit-,
+dell,7430,131,259,300,370,181,best_offer=15 defect=3 lot_or_range=4 multi_model=2 new_openbox=2 ok=131 parts=12 specless=4 stripped=8,$215–325,Est. (calibrated to Jul 2026 sold data). Premium build resel,
+dell,7330,26,272,320,370,39,best_offer=3 lot_or_range=6 multi_model=2 ok=26 parts=1 stripped=1,$200–290,"Real eBay sold IQR, Jul 2026 (n=45, median $240). Premium bu",
+dell,7440,101,360,400,476,144,best_offer=21 defect=1 lot_or_range=3 multi_model=3 new_openbox=1 nobatt=1 ok=101 older_cpu=1 parts=10 specless=1 stripped=1,$349–450,"Real eBay sold IQR, Jul 2026 (n=43, median $440). Premium bu",
+dell,7340,28,307,343,398,34,best_offer=3 ok=28 stripped=3,$275–410,Est. (calibrated to Jul 2026 sold data). Premium build resel,
+dell,7450,66,500,560,630,101,best_offer=14 defect=1 lot_or_range=3 multi_model=1 new_openbox=7 ok=66 older_cpu=2 parts=6 stripped=1,$425–600,"Real eBay sold IQR, Jul 2026 (n=29, median $550). Premium bu",
+dell,7350,7,438,454,628,20,best_offer=2 defect=1 new_openbox=7 ok=7 parts=3,$405–580,Est. (calibrated to Jul 2026 sold data). Premium build resel,
+dell,3440,42,190,205,250,93,best_offer=11 multi_model=3 new_openbox=2 ok=42 older_cpu=6 parts=20 specless=1 stripped=8,$240–349,"Real eBay sold IQR, Jul 2026 (n=38, median $295). Budget lin",
+dell,3540,56,222,249,300,129,best_offer=18 lot_or_range=1 multi_model=2 new_openbox=1 ok=56 older_cpu=7 parts=16 specless=7 stripped=21,$200–295,Est. (calibrated to Jul 2026 sold data). Budget line — big o,
+dell,3450,50,240,264,304,94,best_offer=7 lot_or_range=2 multi_model=1 new_openbox=9 nobatt=1 ok=50 older_cpu=6 parts=18,$290–415,Est. (calibrated to Jul 2026 sold data). Budget line — big o,
+dell,3550,56,229,275,336,137,best_offer=14 defect=2 lot_or_range=2 multi_model=5 new_openbox=11 ok=56 older_cpu=9 parts=15 specless=6 stripped=17,$290–415,Est. (calibrated to Jul 2026 sold data). Budget line — big o,
+dell,3430,3,185,190,349,8,best_offer=1 lot_or_range=1 ok=3 parts=2 stripped=1,$150–230,Est. (calibrated to Jul 2026 sold data). Budget line — big o,
+dell,3530,6,154,191,200,10,lot_or_range=1 ok=6 stripped=3,$150–230,Est. (calibrated to Jul 2026 sold data). Budget line — big o,
+dell,3330,39,122,150,180,110,best_offer=28 defect=2 lot_or_range=16 multi_model=2 ok=39 older_cpu=5 parts=11 stripped=7,$150–230,Est. (calibrated to Jul 2026 sold data). Budget line — big o,
+dell,9430,71,365,429,484,153,best_offer=29 defect=43 ok=71 parts=2 stripped=8,$337–470,"Real eBay sold IQR, Jul 2026 (n=47, median $389). Flagship, ",
+dell,9440,30,515,590,689,43,best_offer=6 defect=1 lot_or_range=1 ok=30 parts=2 stripped=3,$295–440,"Est. (calibrated to Jul 2026 sold data). Flagship, but solde",
+dell,9450,7,760,950,1049,18,best_offer=7 new_openbox=4 ok=7,$430–625,"Est. (calibrated to Jul 2026 sold data). Flagship, but solde",
+dell,9330,19,386,425,442,22,best_offer=3 ok=19,$230–345,"Est. (calibrated to Jul 2026 sold data). Flagship, but solde",
+dell,Pro Plus 14,49,550,600,730,104,best_offer=6 defect=1 new_openbox=42 ok=49 parts=5 stripped=1,$700–1100,Est. 2025 rename — still in warranty channel; eBay runs bare,
+dell,Pro Plus 16,40,675,750,884,74,best_offer=10 lot_or_range=1 new_openbox=22 ok=40 specless=1,$700–1100,Est. 2025 rename — still in warranty channel; eBay runs bare,
+dell,Pro Plus 13,5,700,713,745,11,best_offer=2 new_openbox=3 ok=5 parts=1,$700–1100,Est. 2025 rename — still in warranty channel; eBay runs bare,
+thinkpad,T14 Gen 3 / T14s Gen 3 / T15 Gen 3 / T16 Gen 1,48,319,400,475,65,best_offer=6 defect=2 lot_or_range=4 ok=48 parts=2 specless=1 stripped=2,$334–592,"Est. cross-checked vs small eBay sold sample, Jul 2026 (n=7,",T14 Gen 3 titles; T14s / T16 vary
+thinkpad,T14 Gen 4 / T14s Gen 4 / T16 Gen 2,31,425,510,568,40,best_offer=5 new_openbox=1 ok=31 parts=1 specless=1 stripped=1,$459–540,"Est. cross-checked vs small eBay sold sample, Jul 2026 (n=6,",T14 Gen 4 titles; T14s / T16 vary
+thinkpad,T14 Gen 5 / T14s Gen 5 / T16 Gen 3,13,570,600,799,24,best_offer=3 new_openbox=8 ok=13,$360–520,Est. (calibrated to Jul 2026 sold data). The default used Th,T14 Gen 5 titles; T14s / T16 vary
+thinkpad,X1 Carbon Gen 10,20,460,520,636,46,best_offer=10 defect=1 lot_or_range=1 ok=20 older_cpu=4 parts=9 specless=1,$220–330,Est. (calibrated to Jul 2026 sold data). Premium thin — veri,
+thinkpad,X1 Carbon Gen 11,27,588,700,800,47,best_offer=2 defect=1 lot_or_range=1 new_openbox=1 ok=27 older_cpu=4 parts=6 specless=4 stripped=1,$520–750,"Est. cross-checked vs small eBay sold sample, Jul 2026 (n=6,",
+thinkpad,X1 Carbon Gen 12,63,883,1050,1199,106,best_offer=3 new_openbox=5 ok=63 older_cpu=29 parts=6,$830–1200,"Est. cross-checked vs small eBay sold sample, Jul 2026 (n=4,",
+thinkpad,X1 Carbon Gen 13,45,1300,1479,1650,121,best_offer=8 lot_or_range=3 new_openbox=40 ok=45 older_cpu=17 parts=6 specless=2,$645–910,Est. (calibrated to Jul 2026 sold data). Premium thin — veri,
+thinkpad,L14 Gen 3 / L15 Gen 3,20,320,352,395,42,best_offer=4 lot_or_range=1 ok=20 parts=15 stripped=2,$195–365,"Real eBay sold IQR, Jul 2026 (n=8, median $330). Value/fleet",L14 + L15 Gen 3 titles
+thinkpad,L14 Gen 4 / L15 Gen 4,21,269,320,375,28,best_offer=5 ok=21 parts=2,$330–370,"Real eBay sold IQR, Jul 2026 (n=9, median $350). Value/fleet",L14 + L15 Gen 4 titles
+thinkpad,L14 Gen 5 / L16 Gen 1,4,376,455,492,12,best_offer=2 new_openbox=4 ok=4 parts=2,$450–510,"Real eBay sold IQR, Jul 2026 (n=8, median $490). Value/fleet",L14 Gen 5 + L16 Gen 1 titles
+thinkpad,E14 Gen 4 / E15 Gen 4,11,202,270,295,21,best_offer=2 lot_or_range=1 ok=11 parts=5 specless=1 stripped=1,$165–245,Est. (calibrated to Jul 2026 sold data). Budget line — cheap,E14 + E15 Gen 4 titles
+thinkpad,E14 Gen 5 / E16 Gen 1,37,320,380,490,50,best_offer=5 defect=1 new_openbox=2 ok=37 parts=1 stripped=4,$210–310,Est. (calibrated to Jul 2026 sold data). Budget line — cheap,E14 Gen 5 + E16 Gen 1 titles
+thinkpad,E14 Gen 6 / E16 Gen 2,15,442,455,505,27,best_offer=4 lot_or_range=1 new_openbox=3 ok=15 older_cpu=1 parts=2 stripped=1,$305–440,Est. (calibrated to Jul 2026 sold data). Budget line — cheap,E14 Gen 6 + E16 Gen 2 titles
+thinkpad,P14s Gen 3,13,450,600,650,35,best_offer=14 ok=13 parts=5 specless=2 stripped=1,$220–330,Est. (calibrated to Jul 2026 sold data). Workstation — GPU m,
+thinkpad,P14s Gen 4,17,630,780,810,26,best_offer=5 defect=1 ok=17 parts=2 stripped=1,$285–420,Est. (calibrated to Jul 2026 sold data). Workstation — GPU m,
+thinkpad,X13 Gen 3,21,320,370,466,22,ok=21 parts=1,$320–450,"Est. cross-checked vs small eBay sold sample, Jul 2026 (n=3,",
+thinkpad,X13 Gen 4,8,371,575,680,10,best_offer=1 lot_or_range=1 ok=8,$400–600,"Est. cross-checked vs small eBay sold sample, Jul 2026 (n=4,",
+thinkpad,X13 Gen 5,3,740,760,780,4,new_openbox=1 ok=3,$360–520,Est. (calibrated to Jul 2026 sold data). Compact travel favo,
+thinkpad,P1 Gen 5 / P16 Gen 1 / P16s / P15v,48,691,910,1057,60,best_offer=4 defect=2 new_openbox=1 ok=48 parts=4 stripped=1,$220–330,Est. (calibrated to Jul 2026 sold data). Workstation — GPU m,P1 Gen 5 titles; P16 / P16s / P15v vary
+thinkpad,P1 Gen 6 / P16 Gen 2 / P16s Gen 2,25,1099,1430,1850,33,best_offer=5 new_openbox=2 ok=25 parts=1,$285–420,Est. (calibrated to Jul 2026 sold data). Workstation — GPU m,P1 Gen 6 titles; P16 / P16s vary
+thinkpad,P1 Gen 7 / P16s Gen 3 / P14s Gen 5,13,1799,1950,2200,27,best_offer=10 new_openbox=2 ok=13 specless=2,$415–595,Est. (calibrated to Jul 2026 sold data). Workstation — GPU m,P1 Gen 7 titles; P16s / P14s vary
+hp,840 G9 / 860 G9,127,286,344,400,190,best_offer=19 defect=1 lot_or_range=4 new_openbox=1 ok=127 parts=21 specless=1 stripped=16,$190–290,Est. (calibrated to Jul 2026 sold data). Mainstream EliteBoo,840 + 860 G9 titles
+hp,845 G9 / 865 G9,48,304,356,400,64,best_offer=3 lot_or_range=1 ok=48 parts=9 specless=1 stripped=2,$180–275,Est. (calibrated to Jul 2026 sold data). AMD EliteBook — sam,845 + 865 G9 titles
+hp,1040 G9,32,315,325,361,116,best_offer=10 new_openbox=1 ok=32 parts=52 specless=18 stripped=3,$210–315,Est. (calibrated to Jul 2026 sold data). Premium thin — alwa,
+hp,840 G10 / 860 G10,150,319,350,400,215,best_offer=27 defect=3 lot_or_range=2 new_openbox=4 ok=150 parts=20 stripped=9,$250–365,Est. (calibrated to Jul 2026 sold data). Mainstream EliteBoo,840 + 860 G10 titles
+hp,845 G10 / 865 G10,101,358,400,529,110,best_offer=3 new_openbox=1 ok=101 parts=5,$235–350,Est. (calibrated to Jul 2026 sold data). AMD EliteBook — sam,845 + 865 G10 titles
+hp,1040 G10,12,308,393,526,25,best_offer=2 lot_or_range=1 new_openbox=1 ok=12 parts=7 specless=2,$275–405,Est. (calibrated to Jul 2026 sold data). Premium thin — alwa,
+hp,840 G11 / 860 G11,141,450,471,599,235,best_offer=32 defect=1 lot_or_range=2 new_openbox=21 ok=141 older_cpu=1 parts=21 specless=3 stripped=13,$360–520,Est. (calibrated to Jul 2026 sold data). Mainstream EliteBoo,840 + 860 G11 titles
+hp,845 G11 / 865 G11,35,359,450,644,57,best_offer=3 lot_or_range=1 new_openbox=10 ok=35 parts=6 specless=1 stripped=1,$340–490,Est. (calibrated to Jul 2026 sold data). AMD EliteBook — sam,845 + 865 G11 titles
+hp,1040 G11,11,924,970,1187,25,best_offer=4 new_openbox=6 ok=11 older_cpu=1 specless=1 stripped=2,$395–570,Est. (calibrated to Jul 2026 sold data). Premium thin — alwa,
+hp,440 G9 / 450 G9,125,230,255,300,222,best_offer=34 defect=4 lot_or_range=5 new_openbox=3 nobatt=1 ok=125 older_cpu=1 parts=25 specless=2 stripped=22,$165–245,Est. (calibrated to Jul 2026 sold data). Budget line — big s,440 + 450 G9 titles
+hp,440 G10 / 450 G10,85,275,315,360,140,best_offer=20 new_openbox=6 ok=85 older_cpu=2 parts=13 specless=3 stripped=11,$210–310,Est. (calibrated to Jul 2026 sold data). Budget line — big s,440 + 450 G10 titles
+hp,440 G11 / 460 G11,42,400,457,569,85,best_offer=15 lot_or_range=2 new_openbox=8 ok=42 older_cpu=1 parts=12 specless=4 stripped=1,$305–440,Est. (calibrated to Jul 2026 sold data). Budget line — big s,440 + 460 G11 titles
+hp,Firefly 14 G9 / 16 G9,51,290,400,490,83,best_offer=14 lot_or_range=4 new_openbox=1 ok=51 parts=8 specless=1 stripped=4,$201–315,"Est. cross-checked vs small eBay sold sample, Jul 2026 (n=3,",Firefly 14 + 16 G9 titles
+hp,Firefly 14 G10 / 16 G10,48,374,477,598,58,best_offer=4 nobatt=1 ok=48 parts=2 specless=1 stripped=2,$250–510,"Est. cross-checked vs small eBay sold sample, Jul 2026 (n=6,",Firefly 14 + 16 G10 titles
+hp,Firefly 14 G11 / Fury 16 G11,43,468,599,750,79,best_offer=6 new_openbox=7 ok=43 parts=20 specless=1 stripped=2,$408–600,"Real eBay sold IQR, Jul 2026 (n=8, median $560). Firefly G11",Firefly G11 titles; Fury 16 G11 not sampled

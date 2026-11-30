@@ -416,6 +416,28 @@ OPEN / next:
 - Badge images depend on Logopedia hotlinks — if they break, swap to Commons files where licensed, else link-outs.
 - Possible: link brand-page CPU cells to `cpu.html?q=…` where the cell holds a real model number.
 
+## 18. eBay SOLD comps refresh (2026-11-30, sitting 1 of 2)
+DONE: 39 sold searches (+1 sign-in redirect) in Claude in Chrome, 20–30 s apart, no block. Raw `ebay_raw/2026-11-30_sold.json`
+(9,163 cards, 8,706 unique items), audit `…_sold_classified.csv` (every matched title + its class), `…_sold_summary.csv`.
+Builder: `python3 tools/sold_build.py ebay_raw/<date>_sold.json [--write]` — all rules live there.
+- eBay now sends SOLD searches to sign-in unless the browser is signed in → use Chrome (signed in), not the built-in browser.
+- OR syntax works: `latitude (5431,5531)`, `elitebook (845,865) (g9,g10,g11)`. Pulls are pooled + de-duplicated by item id, then
+  each grid row takes the titles its regexes match. Sort = end date, recent first (`_sop=13`), page 1 only → busy models cover
+  ~2–3 weeks, quiet ones ~90 days.
+- `ok` = used/refurb condition, single unit, RAM or SSD stated, not stripped / no-battery / defect ("battery issue", "bad USB",
+  "dmg"…), not for parts / lot / spec range / multi-variation price, CPU not older than the row, not "Best Offer accepted"
+  (eBay shows the asking price for those). New / open-box excluded. Price = item price without shipping.
+- n ≥ 10 → "Real eBay sold IQR, Nov 2026"; 5–9 → same + "thin sample"; < 5 → row left as it was (3430, X13 Gen 5, L14 Gen 5).
+- 72 rows rewritten this sitting: 38 Dell (incl. all ten Latitude ***1 rows — first prices ever), 19 ThinkPad, 15 HP.
+- Big corrections vs the old estimates: ThinkPad P1 Gen 5/6/7 and P14s Gen 3/4 were 2–4× too low; X1 Carbon Gen 10 and 13,
+  1040 G11, Latitude 9440/9450/9330 well above the estimate; Latitude 3440/3450/3550 below it.
+- Finding: AMD EliteBook 845/865 G9–G10 now sell AT or ABOVE the Intel 840/860 of the same generation — the HP E7 row note
+  "cheaper; good value hunting" no longer matches sold data (left as is — SM's call).
+NEXT (sitting 2, ≥ 3 h after 04:57 on 2026-11-30): refresh 2018–2021 gen-8+ key rows so the ***1 vs ***0 comparison is same-day:
+Latitude 5490/5590/5400/5500/5410/5510/5420/5520/5320/7390/7490/7400/7420/3410/3420/3510/3520, ThinkPad T480/T490/T14 Gen 1–2/
+X280/X390/X13 Gen 1–2/L480/L14 Gen 1–2/E480/P52/P53/X1C 6–9/X1 Extreme 1–5, HP 840 G5–G8/450 G6–G8/640 G8/650 G8/745 G5/
+x360 1030/1040 G7–G8/Firefly G7–G8; then Precision page + rugged rows (no prices yet).
+
 ## ⚠ eBay scraping pace — NEVER do rapid searches (SM's rule, 2026-11-16)
 On 2026-11-16 ~110 eBay search loads in one session at 4–9 s gaps got eBay to answer **403 on search** for
 SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP depend on eBay — don't burn it.
@@ -430,7 +452,7 @@ SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP
 from GitHub Pages' Last-Modified header (automatic). Bump `data-v` + the visible text in the
 `<div id="ver">` with every commit that touches the site — date of the commit, `.2` / `.3` for more
 commits the same day, and a few words on what changed. That is how SM tells in the browser whether
-the newest version is live. Current: 2026.11.20.4.
+the newest version is live. Current: 2026.11.30.1.
 
 ## ⚠ Build note — specdata.js cache stamp
 The three HTML pages import the loader via `import('./specdata.js?b=YYYYMMDD')` (a cache
