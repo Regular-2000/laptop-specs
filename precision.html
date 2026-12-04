@@ -94,6 +94,7 @@
   .deep{display:none;font-size:11.5px;color:var(--dim);border-left:2px solid var(--line);padding:3px 0 3px 8px;margin-top:4px}
   .famBtn{cursor:pointer;color:#4ea1ff;border:1px solid #4ea1ff;background:none;border-radius:9px;padding:0 7px;font-size:11px;margin-left:6px;user-select:none}
   #fambar{display:none;position:sticky;top:0;z-index:60;margin:6px 10px;padding:6px 10px;border:1px solid #e5b567;border-radius:8px;background:#1a1408;color:#e5b567;font-size:12.5px}
+  #fambar a.xp{color:#4ea1ff;font-weight:600;text-decoration:underline}
   #fambar .fx{cursor:pointer;color:#0c0f15;background:#e5b567;border-radius:7px;padding:2px 9px;margin-left:10px;font-weight:600;white-space:nowrap}
 
   /* mobile density: ~90% scale that owner prefers, minus touch-useless hints */
@@ -467,6 +468,19 @@ function pwrFam(d){const f=pwrFams(d);return f.length?f[0]:null;}  // first fami
 let famFilt=null;
 const famBar=document.getElementById('fambar');
 function famPass(d){if(!famFilt)return true;return famFilt.kind==='bat'?d.bat_fam===famFilt.key:pwrFams(d).includes(famFilt.key);}
+// cross-page battery families: Latitude and Precision share packs (GRT01, 3HWPP, RJ40G...), but live on separate pages.
+// When the battery filter is on, list matching rows from the other page with a link that opens it pre-filtered (?bat=KEY).
+let _xp=null;
+function xpageBat(key){
+  (_xp=_xp||loadCSV('dell.csv')).then(function(L){
+    if(!famFilt||famFilt.kind!=='bat'||famFilt.key!==key)return;
+    const hits=L.filter(function(d){return d.bat_fam===key;});
+    if(!hits.length)return;
+    const s=document.createElement('span');
+    s.innerHTML=' · also fits on the Latitude page: <a class="xp" href="dell.html?bat='+encodeURIComponent(key)+'">'+hits.map(function(d){return 'Latitude '+d.m;}).join(', ')+' →</a>';
+    famBar.insertBefore(s,famBar.querySelector('.fx'));
+  }).catch(function(){});
+}
 window.FAMGO=function(kind,key){
   if(famFilt&&famFilt.kind===kind&&famFilt.key===key){FAMCLEAR();return;}
   famFilt={kind:kind,key:key};
@@ -477,6 +491,7 @@ window.FAMGO=function(kind,key){
   let n=0;ALL.forEach(function(d){if(famPass(d))n++;});
   famBar.innerHTML=(kind==='bat'?'🔋 Showing models compatible with the <b>'+key+'</b> battery family':'🔌 Showing models charged by a <b>'+key+'</b> charger (match wattage on workstations)')+' — '+n+' rows <span class="fx" onclick="FAMCLEAR()">✕ clear filter</span>';
   famBar.style.display='block';
+  if(kind==='bat')xpageBat(key);
   panel.classList.remove('show');if(selEl){selEl.classList.remove('sel');selEl=null;}
   if(curSeries!=="ALL"){curSeries="ALL";document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));allTab.classList.add('active');render();}else{apply();}
 };
@@ -544,6 +559,9 @@ render();
 // deep link from chargers.html: ?fam=<charger family key> opens the ⇄ same-charger filter directly
 const dfam=new URLSearchParams(location.search).get('fam');
 if(dfam&&PWRFAMS.some(p=>p[1]===dfam)) FAMGO('pwr',dfam);
+// deep link from the other page's battery filter: ?bat=<battery family key>
+const dbat=new URLSearchParams(location.search).get('bat');
+if(dbat&&ALL.some(d=>d.bat_fam===dbat)) FAMGO('bat',dbat);
 </script>
 </body>
 </html>

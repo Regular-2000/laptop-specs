@@ -46,6 +46,9 @@ Rules:
 ThinkPad: X220 0A36282, X230 0A36307, T420 42T4795, T430 0A36302, Power Bridge
 45N1136/01AV427 (T440–T480/X240–X270), E480 01AV445, X1C6 01AV494.
 Dell: T54FJ (E5430/E6430 family), F3YGT (7280–7490), GJKNX (5280–5590), E7440 34GKR.
+Dell (2026-12-03): RJ40G (Latitude 5420/5520 + Precision 3560 — BTI RJ40G-BTI and Total Micro RJ40G-TM lists agree;
+42Wh WY9DX 3-cell is a SHORTER pack, not interchangeable). GRT01 (5421/5431/5521/5531 + Precision 3561/3571), 3HWPP (5401/5411/5501/5511 + Precision 3541/3551).
+Battery filter is now cross-page: Dell ⇄ Precision bar lists the other page's matches and links with ?bat=KEY.
 HP: CC06 (8460p–8570p), VH08 (8x60w/8x70w), CS03XL (840 G3/G4), SS03XL (840 G5/G6),
 BT04XL (Folio 9470m), PR06 (4x30s), RR03XL (ProBook 440/450 G4/G5), SE03XL (ZBook 15 G3).
 
