@@ -161,6 +161,24 @@ plus the time GitHub Pages published the page. Bump it with every commit — see
   itself or other sources, the note says so instead of picking one.
 - No prices, no likely-GPU odds, no screen value premium yet — those need slow live pulls (TODO §15).
 
+## Dell Inspiron / Vostro / Dell 14-16 page (added 2026-12-12)
+
+- `inspiron.html` + `inspiron.csv` — Dell consumer and small-business laptops ~2010 → 2026. Generated from
+  `precision.html` by `tools/make_inspiron_html.py` (chain: getac → precision → inspiron; re-run both scripts after a
+  renderer fix). `index.html` loads `inspiron.csv` via `EXTRA_CSV` (brand key `inspiron`).
+- **Tabs:** ③ 3000 budget (incl. 2010–11 N/M-series, 1464/1564/1764, Mini) · ⑤ 5000 mainstream (incl. 14R/15R/17R) ·
+  ⑦ 7000 premium / Plus / Gaming (incl. 13z/14z/15z, R SE) · ⟲ 2-in-1 · Ⓥ Vostro (own tab, SM's choice) ·
+  Ⓓ 2025+ Dell 14 / 15 / 16 / Plus / S (DC/DB/D/DS codes; 3rd–4th digits = model year).
+- **One chip per chassis** (SM, 2026-12-12): Intel/AMD/entry-CPU siblings (3520/3525, 5410/5415, 3580/3581/3583/3584…)
+  share a chip only when Dell's pages give the same RAM type, slots, max and storage layout; every number stays searchable.
+  CPU-dependent memory (e.g. Vostro 3535, Dell 15 DC15255: DDR4 SODIMM *or* soldered LPDDR5) → split-colour chip.
+- **Grey chips** (`gen=unk`) = not harvested yet. Listed so search finds them; next pass fills them (TODO §19).
+  Legacy (2010–2014) years are placed from the Dell catalogue's model-number series and say so in the note.
+- Same extra columns as Precision (`gpu`, `scr` …). `gpu_mxm` stays blank: Inspiron/Vostro dGPUs are normally soldered
+  but no service manual was checked yet.
+- **Sources:** Dell Setup & Specifications / Owner's Manual HTML pages (dell.com/support/manuals), read in the built-in
+  browser 2026-12-12; raw text in `inspiron_raw/`, parsed by `tools/inspiron_parse.py` → `tools/inspiron_build_csv.py`.
+
 ## Chargers page (added 2026-11-27)
 
 - `chargers.html` + `chargers.csv` (one row per plug type) + `charger_makers.csv` (label-code → factory decoder).

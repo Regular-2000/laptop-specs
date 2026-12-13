@@ -444,6 +444,29 @@ Still unpriced / thin (< 5 usable): 3430, X13 Gen 5, L14 Gen 5, Dragonfly G1, Pr
 7230/7030 Rugged Tab., Pro Rugged 13/14 — and the Precision page (no prices yet). 5410 note: a liquidator wave of 128 GB /
 no-OS units at ~$100 pulls its median below the older 5400 right now.
 
+## 19. Dell Inspiron / Vostro / Dell 14-16 page (started 2026-12-12)
+DONE: `inspiron.html` / `inspiron.csv` (README "Dell Inspiron / Vostro / Dell 14-16 page"). SM's scope (2026-12-12): Inspiron
+~2010 → 2025, chassis chips split on real differences, tabs by tier (3000/5000/7000/2-in-1), **Vostro on its own tab**, plus the
+2025+ consumer Dell 14/15/16 (not Dell Pro). 421 chips; 133 carry Dell-sourced specs, the rest are grey placeholders.
+How the data was gathered (reuse):
+- Catalogue: `/support/components/productselector/getproducts?category=all-products/esuprt_laptop/esuprt_laptop_inspiron`
+  (also `_vostro`, `_dell`, `_dell_plus`), same-origin GET in the built-in browser → `inspiron_raw/*_dell_catalog.tsv`.
+- Manual links per model: navigate `/support/product-details/en-us/product/<code>/resources/manuals` (client-rendered),
+  collect `.manual-container a` into localStorage, ~15 models per browser_batch → `inspiron_raw/*_manual_links.json`.
+- Spec text: `/support/manuals/en-us/<code>/<doc>/?guid=&lang=en-us` gives the TOC; spec topics fetched same-origin and
+  cut at `id="divTopicContent"` with string slicing (DOMParser on 190 KB pages is slow in the pane).
+- ⚠ **Dell rate limit:** 6 parallel workers with Promise.all per model got the whole of dell.com/support an Akamai
+  "Access Denied" after ~300 models (2026-12-12 ~20:10 ET). Next time: ONE worker, sequential topics, ≥1 s gaps, stop at the
+  first 403/short page. The block also affects the SN bot's Dell lookups from the same PC while it lasts.
+OPEN / next:
+- Fill grey chips: ~117 modern models (2015–2024) whose HTML pages weren't read before the block — rerun the harvester slowly.
+- 2014–2016 models with PDF-only specs (3441/3541/5547/7548/5558/…): `dl.dell.com/manuals/all-products/…/<model>_Reference Guide_en-us.pdf`
+  (= model-specific specs) via WebFetch with a one-line extraction prompt; 2010–2012 models: the "setup guide" PDF holds the specs.
+- Older Setup & Specs pages (2016–2018) put the CPU list under "system-information" — not harvested; those chips show the CPU
+  generation from Dell's graphics table only.
+- `gpu_mxm` (soldered vs removable) from service manuals; re-paste levels; bat_fam; charger plug where Dell gives wattage only.
+- Prices: none yet (slow eBay sold pulls only).
+
 ## ⚠ eBay scraping pace — NEVER do rapid searches (SM's rule, 2026-11-16)
 On 2026-11-16 ~110 eBay search loads in one session at 4–9 s gaps got eBay to answer **403 on search** for
 SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP depend on eBay — don't burn it.
@@ -458,7 +481,7 @@ SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP
 from GitHub Pages' Last-Modified header (automatic). Bump `data-v` + the visible text in the
 `<div id="ver">` with every commit that touches the site — date of the commit, `.2` / `.3` for more
 commits the same day, and a few words on what changed. That is how SM tells in the browser whether
-the newest version is live. Current: 2026.11.30.2.
+the newest version is live. Current: 2026.12.12.1.
 
 ## ⚠ Build note — specdata.js cache stamp
 The three HTML pages import the loader via `import('./specdata.js?b=YYYYMMDD')` (a cache
