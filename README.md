@@ -179,6 +179,8 @@ plus the time GitHub Pages published the page. Bump it with every commit — see
 - **Sources:** Dell Setup & Specifications / Owner's Manual HTML pages (dell.com/support/manuals), read in the built-in
   browser 2026-12-12; raw text in `inspiron_raw/`, parsed by `tools/inspiron_parse.py` → `tools/inspiron_build_csv.py`.
 
+- Prices (2026-12-13): `python3 tools/sold_build_inspiron.py ebay_raw/2026-12-13_inspiron_sold.json [--write]` → `price` / `price_note` in inspiron.csv + rows in ebay_prices.csv; then `python3 tools/make_inspiron_html.py`. Same rules as `sold_build.py` (used/refurb single units, RAM or SSD stated, n ≥ 10 real, 5–9 thin, < 5 blank).
+
 ## Chargers page (added 2026-11-27)
 
 - `chargers.html` + `chargers.csv` (one row per plug type) + `charger_makers.csv` (label-code → factory decoder).

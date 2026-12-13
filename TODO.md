@@ -465,7 +465,11 @@ OPEN / next:
 - Older Setup & Specs pages (2016–2018) put the CPU list under "system-information" — not harvested; those chips show the CPU
   generation from Dell's graphics table only.
 - `gpu_mxm` (soldered vs removable) from service manuals; re-paste levels; bat_fam; charger plug where Dell gives wattage only.
-- Prices: none yet (slow eBay sold pulls only).
+- Prices: DONE 2026-12-13 (v2026.12.13.1) — 40 SOLD searches in SM's signed-in Chrome, 25–35 s apart, no block;
+  raw `ebay_raw/2026-12-13_inspiron_sold.json` (5,543 unique), builder `tools/sold_build_inspiron.py` (rows generated
+  from the chips; numbers reused across eras routed by title CPU; code-less "Dell 14/16 Plus" titles only where one
+  chip fits). 108 chips priced (74 with n >= 10). Thin / unpriced: most 2017-2018 7xxx and 2-in-1s, Vostro 3480/3580,
+  5401/5405, 2026 Dell 14/15/16 (mostly new units, excluded). Next sitting >= 3 h after a previous one.
 
 ## ⚠ eBay scraping pace — NEVER do rapid searches (SM's rule, 2026-11-16)
 On 2026-11-16 ~110 eBay search loads in one session at 4–9 s gaps got eBay to answer **403 on search** for
@@ -481,7 +485,7 @@ SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP
 from GitHub Pages' Last-Modified header (automatic). Bump `data-v` + the visible text in the
 `<div id="ver">` with every commit that touches the site — date of the commit, `.2` / `.3` for more
 commits the same day, and a few words on what changed. That is how SM tells in the browser whether
-the newest version is live. Current: 2026.12.12.1.
+the newest version is live. Current: 2026.12.13.1.
 
 ## ⚠ Build note — specdata.js cache stamp
 The three HTML pages import the loader via `import('./specdata.js?b=YYYYMMDD')` (a cache

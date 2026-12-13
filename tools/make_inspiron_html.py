@@ -37,7 +37,7 @@ rsub(r'<footer>Dell Precision mobile workstations.*?</footer>',
      'Vostro (small-business twins of the Inspiron chassis) and the 2025–26 consumer “Dell 14 / 15 / 16 / Plus / S” rename. '
      'Specs from Dell’s own Setup &amp; Specifications / Owner’s Manual pages on dell.com/support — each panel row says which document. '
      'Siblings that share a chassis and the same memory/storage layout (Intel / AMD / Celeron versions, e.g. 3520 / 3525) share one chip; the other numbers are searchable. '
-     '<b>Grey chips</b> are not harvested yet — the next pass fills them from Dell’s manuals. No prices yet.</footer>')
+     '<b>Grey chips</b> are not harvested yet — the next pass fills them from Dell’s manuals. <b>Prices</b> = real eBay sold IQR (Dec 2026, US, used/refurb single units, excl. shipping) on 108 chips; n &lt; 5 left blank.</footer>')
 
 sub('// ===== Data lives in precision.csv', '// ===== Data lives in inspiron.csv')
 sub("const ALL=await loadCSV('precision.csv');", "const ALL=await loadCSV('inspiron.csv');")
@@ -92,5 +92,6 @@ sub("lr.innerHTML='<td colspan=\"'+span+'\">▲ 2018+ (8th gen Core / Xeon E-210
 left = [l for l in out.splitlines() if re.search(r'Precision', l) and 'Latitude and Precision' not in l]
 if left:
     print('NOTE lines still mentioning Precision:', *[l.strip()[:120] for l in left[:6]], sep='\n  ')
+out = out.replace('💰 eBay sold (mid-2026)*', '💰 eBay sold (Dec 2026)*')
 (root / 'inspiron.html').write_text(out, encoding='utf-8')
 print('wrote inspiron.html', len(out))

@@ -1,0 +1,190 @@
+series,model,year,n,p25,median,p75,seen,classes
+B,3530,2023,76,279,327,380,123,best_offer=9 lot_or_range=2 new_openbox=18 ok=76 parts=8 specless=6 stripped=4
+B,3531,2023,3,28,30,55,8,new_openbox=1 ok=3 parts=3 stripped=1
+B,3535,2023,41,262,315,350,63,best_offer=3 lot_or_range=1 new_openbox=10 ok=41 parts=5 specless=1 stripped=2
+B,3420,2022,1,140,140,140,1,ok=1
+B,3520 / 3525,2022,76,187,220,271,147,best_offer=20 lot_or_range=2 multi_model=1 new_openbox=10 ok=76 parts=23 specless=3 stripped=11 variation=1
+B,3521,2022,3,40,40,50,3,ok=3
+B,3510,2021,11,65,88,123,29,best_offer=4 lot_or_range=2 new_openbox=1 ok=11 parts=4 stripped=7
+B,3511,2021,88,144,164,192,185,best_offer=22 lot_or_range=10 multi_model=1 new_openbox=4 ok=88 parts=42 specless=3 stripped=15
+B,3515,2021,4,139,146,154,8,best_offer=2 new_openbox=1 ok=4 parts=1
+B,3501,2020,73,125,150,179,147,best_offer=19 defect=1 lot_or_range=5 multi_model=3 new_openbox=5 ok=73 parts=24 specless=3 stripped=14
+B,3502,2020,8,50,74,120,14,best_offer=2 lot_or_range=1 ok=8 specless=1 stripped=2
+B,3505,2020,32,129,150,167,67,best_offer=7 lot_or_range=5 new_openbox=1 ok=32 parts=15 specless=1 stripped=6
+B,3493,2019,9,99,105,149,21,best_offer=2 defect=1 lot_or_range=1 new_openbox=3 ok=9 parts=2 stripped=3
+B,3590,2019,1,95,95,95,6,best_offer=2 ok=1 parts=1 specless=1 stripped=1
+B,3593,2019,77,100,128,150,155,best_offer=27 lot_or_range=7 multi_model=2 ok=77 parts=30 specless=3 stripped=9
+B,3595,2019,3,46,50,50,6,best_offer=2 ok=3 parts=1
+B,3790 / 3793,2019,54,144,196,239,101,best_offer=8 defect=1 lot_or_range=1 new_openbox=1 ok=54 parts=21 specless=2 stripped=13
+B,3480,2018,0,,,,2,parts=1 specless=1
+B,3481,2018,0,,,,2,parts=2
+B,3482,2018,3,32,35,40,5,best_offer=1 ok=3 parts=1
+B,3580,2018,16,70,80,102,26,defect=1 lot_or_range=1 ok=16 parts=5 specless=1 stripped=2
+B,3582,2018,3,65,80,84,5,multi_model=1 ok=3 specless=1
+B,3583,2018,48,90,110,131,92,best_offer=8 lot_or_range=5 multi_model=1 ok=48 parts=20 specless=3 stripped=7
+B,3584,2018,2,84,96,108,5,multi_model=1 ok=2 specless=1 stripped=1
+B,3585,2018,30,96,108,129,53,best_offer=6 lot_or_range=1 ok=30 parts=10 stripped=6
+B,3780,2018,1,150,150,150,8,best_offer=2 nobatt=1 ok=1 parts=2 stripped=2
+B,3781,2018,2,99,100,102,5,best_offer=2 ok=2 parts=1
+B,3785,2018,1,134,134,134,9,best_offer=3 ok=1 parts=3 stripped=2
+B,3576,2017,2,90,91,91,7,best_offer=1 ok=2 parts=2 stripped=2
+B,3567,2016,0,,,,1,multi_model=1
+B,3551,2015,1,32,32,32,1,ok=1
+B,3558,2015,0,,,,1,multi_model=1
+B,3147,2013,1,46,46,46,4,defect=1 lot_or_range=1 multi_model=1 ok=1
+B,3521,2013,10,25,33,55,18,defect=1 ok=10 parts=6 specless=1
+B,3520,2012,1,300,300,300,3,ok=1 parts=1 stripped=1
+M,5440 / 5445,2024,10,281,319,357,27,best_offer=3 new_openbox=9 ok=10 parts=4 specless=1
+M,5441,2024,4,365,380,417,15,best_offer=1 new_openbox=8 ok=4 parts=1 specless=1
+M,5640 / 5645,2024,31,389,475,530,64,best_offer=8 new_openbox=9 ok=31 parts=11 specless=4 stripped=1
+M,5430,2023,15,334,372,415,18,best_offer=2 ok=15 parts=1
+M,5630,2023,15,330,399,439,25,best_offer=6 ok=15 parts=4
+M,5635,2023,6,235,247,349,11,best_offer=2 new_openbox=2 ok=6 parts=1
+M,5420,2022,6,252,284,314,12,best_offer=1 lot_or_range=1 new_openbox=1 nobatt=1 ok=6 parts=1 stripped=1
+M,5425,2022,21,215,249,265,42,best_offer=3 new_openbox=2 ok=21 parts=13 stripped=3
+M,5620,2022,19,247,264,299,44,best_offer=9 lot_or_range=3 ok=19 parts=11 stripped=1 variation=1
+M,5625,2022,19,267,300,344,29,best_offer=4 new_openbox=1 ok=19 parts=4 stripped=1
+M,5310,2021,21,222,240,265,38,best_offer=3 lot_or_range=1 ok=21 parts=9 stripped=4
+M,5410/5418 / 5415,2021,8,147,202,230,24,best_offer=4 lot_or_range=3 ok=8 parts=6 specless=1 stripped=2
+M,5510/5518,2021,55,199,228,287,114,best_offer=12 defect=1 lot_or_range=1 new_openbox=1 nobatt=1 ok=55 parts=15 specless=3 stripped=25
+M,5515,2021,18,204,255,322,37,best_offer=7 ok=18 parts=9 stripped=3
+M,5401/5408 / 5405,2020,0,,,,1,best_offer=1
+M,5402/5409,2020,9,131,150,182,19,best_offer=4 multi_model=1 ok=9 parts=3 stripped=2
+M,5501/5508,2020,5,110,150,180,15,best_offer=2 lot_or_range=2 ok=5 parts=3 stripped=3
+M,5502/5509,2020,41,175,190,224,85,best_offer=8 defect=4 lot_or_range=2 multi_model=2 new_openbox=1 nobatt=2 ok=41 parts=19 stripped=6
+M,5505,2020,4,137,235,325,13,best_offer=3 lot_or_range=1 new_openbox=1 ok=4 parts=1 stripped=3
+M,5390 / 5391,2019,3,142,150,151,8,ok=3 parts=5
+M,5490,2019,0,,,,1,parts=1
+M,5493,2019,4,99,122,146,11,best_offer=2 ok=4 stripped=5
+M,5593 / 5594,2019,59,126,170,203,126,best_offer=18 lot_or_range=4 new_openbox=2 nobatt=1 ok=59 parts=19 specless=1 stripped=22
+M,5485 / 5480,2018,4,159,192,222,10,best_offer=1 ok=4 parts=2 specless=1 stripped=2
+M,5488,2018,1,134,134,134,1,ok=1
+M,5580,2018,1,150,150,150,2,ok=1 parts=1
+M,5583 / 5584,2018,18,118,142,158,39,best_offer=5 ok=18 parts=10 specless=1 stripped=5
+M,5585,2018,4,126,145,150,9,best_offer=3 ok=4 parts=1 specless=1
+M,5370,2017,2,74,76,77,4,best_offer=1 ok=2 parts=1
+M,5570,2017,75,104,130,159,166,best_offer=20 defect=1 lot_or_range=2 multi_model=1 new_openbox=5 nobatt=4 ok=75 parts=36 specless=1 stripped=21
+M,5575,2017,9,108,110,150,18,best_offer=3 multi_model=1 new_openbox=1 ok=9 parts=4
+M,5770 / 5775,2017,30,140,160,200,48,best_offer=3 multi_model=3 new_openbox=1 ok=30 parts=7 specless=1 stripped=3
+M,Gaming 5576 / Gaming 5577,2017,17,155,200,250,36,best_offer=9 ok=17 parts=8 specless=1 stripped=1
+M,5565 / 5567,2016,12,104,110,118,23,best_offer=3 defect=1 lot_or_range=1 ok=12 parts=3 stripped=3
+M,5566,2016,2,95,110,125,6,best_offer=1 ok=2 parts=2 stripped=1
+M,5765 / 5767,2016,0,,,,3,parts=1 stripped=2
+M,5559,2015,2,72,94,117,7,best_offer=3 multi_model=1 ok=2 parts=1
+M,5547,2014,0,,,,1,stripped=1
+M,14R 5420,2012,0,,,,1,specless=1
+P,Plus 7440,2024,7,417,475,486,10,new_openbox=2 ok=7 stripped=1
+P,Plus 7441,2024,3,358,375,392,5,new_openbox=1 ok=3 parts=1
+P,Plus 7640,2024,16,449,570,646,28,best_offer=4 lot_or_range=1 new_openbox=2 ok=16 parts=4 stripped=1
+P,Plus 7430,2023,4,251,290,327,9,ok=4 parts=3 stripped=2
+P,Plus 7630,2023,11,390,500,596,17,best_offer=1 ok=11 parts=3 stripped=2
+P,Plus 7420,2022,2,249,308,366,8,best_offer=1 new_openbox=1 ok=2 parts=4
+P,Plus 7620,2022,15,451,550,600,24,best_offer=2 lot_or_range=1 ok=15 parts=5 specless=1
+P,7610,2021,14,266,327,447,29,best_offer=4 lot_or_range=1 new_openbox=3 ok=14 parts=5 stripped=2
+P,7300,2020,4,194,198,202,10,nobatt=1 ok=4 parts=5
+P,7400,2020,1,160,160,160,4,lot_or_range=1 ok=1 parts=1 specless=1
+P,7500,2020,4,163,208,256,13,ok=4 parts=2 specless=7
+P,7501,2020,5,199,199,249,10,best_offer=1 lot_or_range=1 ok=5 parts=3
+P,7391,2019,5,162,168,185,13,best_offer=2 ok=5 parts=3 stripped=3
+P,7490,2019,5,162,200,225,9,best_offer=1 ok=5 parts=2 stripped=1
+P,7590,2019,5,250,255,280,10,lot_or_range=2 ok=5 parts=3
+P,7591,2019,14,198,237,267,25,lot_or_range=1 ok=14 parts=8 stripped=2
+P,7380,2018,5,90,130,130,5,ok=5
+P,7580,2018,2,178,185,192,4,ok=2 parts=1 stripped=1
+P,7370,2017,8,104,139,152,15,best_offer=3 nobatt=1 ok=8 parts=3
+P,7472,2017,0,,,,14,best_offer=2 parts=3 stripped=9
+P,7570,2017,3,95,105,162,8,best_offer=2 ok=3 parts=2 stripped=1
+P,7572,2017,1,75,75,75,2,ok=1 parts=1
+P,Gaming 7577,2017,8,160,172,272,27,best_offer=2 lot_or_range=1 ok=8 parts=12 specless=2 stripped=2
+P,7560,2016,6,100,100,126,9,lot_or_range=1 ok=6 parts=2
+P,Gaming 7567,2016,5,216,222,229,10,ok=5 parts=5
+P,7737,2013,0,,,,2,multi_model=1 parts=1
+C,7440 2-in-1 / 7445 2-in-1,2024,77,340,400,450,101,best_offer=5 lot_or_range=1 new_openbox=11 ok=77 parts=3 specless=4
+C,7640 2-in-1,2024,18,500,577,622,24,new_openbox=1 ok=18 parts=4 specless=1
+C,7430 2-in-1,2023,9,275,325,360,13,best_offer=1 ok=9 parts=2 stripped=1
+C,7435 2-in-1,2023,26,184,232,285,35,best_offer=7 nobatt=1 ok=26 parts=1
+C,7630 2-in-1,2023,12,369,425,513,15,new_openbox=1 ok=12 parts=2
+C,7420 2-in-1 / 7425 2-in-1,2022,53,225,262,315,74,best_offer=3 lot_or_range=2 nobatt=1 ok=53 parts=10 specless=3 stripped=2
+C,7620 2-in-1,2022,19,280,315,352,31,best_offer=4 lot_or_range=1 new_openbox=1 nobatt=1 ok=19 parts=3 specless=2
+C,5410 2-in-1,2021,18,201,232,242,41,best_offer=1 lot_or_range=3 new_openbox=1 nobatt=1 ok=18 parts=9 specless=1 stripped=7
+C,7415 2-in-1,2021,17,200,225,250,24,best_offer=1 lot_or_range=1 new_openbox=1 ok=17 parts=4
+C,5400 2-in-1 / 5406 2-in-1,2020,25,150,170,180,42,best_offer=2 lot_or_range=3 ok=25 parts=6 specless=3 stripped=3
+C,7300 2-in-1,2020,2,221,222,224,4,ok=2 parts=1 specless=1
+C,7306 2-in-1,2020,5,250,254,254,9,best_offer=1 lot_or_range=1 ok=5 parts=1 specless=1
+C,7405 2-in-1,2020,4,150,179,216,11,lot_or_range=1 new_openbox=1 ok=4 parts=2 stripped=3
+C,7500 2-in-1 Black,2020,5,249,258,270,8,best_offer=1 lot_or_range=1 multi_model=1 ok=5
+C,7500 2-in-1 Silver,2020,5,249,258,270,8,best_offer=1 lot_or_range=1 multi_model=1 ok=5
+C,7506 2-in-1,2020,37,185,240,325,67,best_offer=7 lot_or_range=3 new_openbox=3 ok=37 parts=11 specless=1 stripped=5
+C,7706 2-in-1,2020,21,313,350,400,37,best_offer=6 ok=21 parts=5 specless=3 stripped=2
+C,5491 2-in-1,2019,10,111,165,202,19,best_offer=3 lot_or_range=3 ok=10 parts=2 stripped=1
+C,5591 2-in-1,2019,5,169,200,205,8,best_offer=1 ok=5 parts=2
+C,7390 2-in-1,2019,3,174,190,209,5,best_offer=1 ok=3 stripped=1
+C,7391 2-in-1,2019,7,162,190,198,15,best_offer=5 ok=7 parts=2 stripped=1
+C,7590 2-in-1,2019,4,159,188,211,6,multi_model=1 ok=4 parts=1
+C,7591 2-in-1,2019,8,219,279,294,18,best_offer=4 multi_model=1 new_openbox=1 ok=8 parts=4
+C,7791 2-in-1,2019,3,282,290,297,7,best_offer=2 ok=3 parts=2
+C,5481 2-in-1,2018,12,88,110,120,23,best_offer=1 ok=12 parts=7 specless=3
+C,5485 2-in-1 / 5482 2-in-1,2018,8,104,146,211,15,best_offer=1 defect=1 ok=8 parts=2 stripped=3
+C,5582 2-in-1,2018,2,132,132,132,4,best_offer=2 ok=2
+C,7386 2-in-1,2018,2,102,112,121,8,best_offer=1 ok=2 parts=3 stripped=2
+C,7586 2-in-1,2018,3,180,230,235,12,best_offer=2 multi_model=1 ok=3 parts=4 stripped=2
+C,7786 2-in-1,2018,3,250,260,280,4,best_offer=1 ok=3
+C,5378 2-in-1 / 5379 2-in-1,2017,0,,,,1,best_offer=1
+C,5578 2-in-1 / 5579 2-in-1,2017,1,66,66,66,2,ok=1 parts=1
+C,7373 2-in-1,2017,6,140,155,184,14,best_offer=3 ok=6 parts=4 stripped=1
+C,7375 2-in-1 / 7378 2-in-1,2017,12,80,92,113,17,best_offer=1 lot_or_range=1 nobatt=1 ok=12 parts=1 specless=1
+C,7579 2-in-1,2017,0,,,,3,best_offer=2 parts=1
+C,7778 2-in-1 / 7779 2-in-1,2017,1,195,195,195,3,best_offer=1 ok=1 parts=1
+V,3430 / 3435,2023,16,197,232,275,25,best_offer=2 lot_or_range=1 ok=16 parts=3 specless=2 stripped=1
+V,3530,2023,19,230,250,304,32,best_offer=4 new_openbox=1 ok=19 parts=5 stripped=3
+V,3535,2023,2,314,317,321,2,ok=2
+V,5630,2023,9,249,301,399,18,defect=1 lot_or_range=1 new_openbox=1 ok=9 parts=2 stripped=4
+V,3420 / 3425,2022,25,150,175,200,41,best_offer=6 lot_or_range=3 new_openbox=1 ok=25 parts=1 stripped=5
+V,3520 / 3525,2022,12,183,204,225,35,best_offer=6 lot_or_range=3 ok=12 parts=10 specless=2 stripped=2
+V,5620 / 5625,2022,32,257,285,330,67,best_offer=10 lot_or_range=1 ok=32 parts=10 stripped=14
+V,7620,2022,19,420,461,527,33,best_offer=4 defect=2 lot_or_range=2 ok=19 parts=6
+V,3510 / 3515,2021,35,130,158,180,72,best_offer=15 lot_or_range=2 ok=35 parts=12 specless=1 stripped=7
+V,5310,2021,3,125,125,135,5,new_openbox=1 ok=3 specless=1
+V,5410,2021,34,182,196,224,60,best_offer=7 defect=1 lot_or_range=2 ok=34 parts=11 stripped=5
+V,5510,2021,43,196,229,269,84,best_offer=17 lot_or_range=3 nobatt=1 ok=43 parts=11 stripped=9
+V,7510,2021,25,300,350,399,43,best_offer=7 defect=1 lot_or_range=1 ok=25 parts=4 specless=1 stripped=4
+V,3400 / 3401,2020,8,127,139,149,10,best_offer=2 ok=8
+V,3500 / 3501,2020,13,143,155,220,27,best_offer=10 lot_or_range=1 ok=13 parts=3
+V,5301,2020,0,,,,8,lot_or_range=1 parts=2 specless=4 stripped=1
+V,5401,2020,3,91,116,121,10,lot_or_range=2 nobatt=1 ok=3 parts=2 specless=1 stripped=1
+V,5402,2020,10,175,235,264,30,lot_or_range=1 ok=10 parts=14 stripped=5
+V,5501,2020,10,136,146,153,16,best_offer=5 ok=10 parts=1
+V,5502,2020,5,125,143,165,25,best_offer=10 nobatt=1 ok=5 parts=4 stripped=5
+V,7500,2020,31,260,300,327,73,best_offer=15 lot_or_range=2 nobatt=4 ok=31 parts=12 specless=1 stripped=8
+V,3490 / 3491,2019,6,114,142,146,12,best_offer=1 ok=6 parts=1 specless=1 stripped=3
+V,3590 / 3591,2019,14,118,125,156,38,best_offer=9 lot_or_range=2 ok=14 parts=2 stripped=11
+V,5390,2019,2,100,120,140,4,best_offer=1 ok=2 parts=1
+V,5391,2019,1,130,130,130,6,best_offer=2 nobatt=1 ok=1 parts=1 specless=1
+V,5490,2019,4,139,173,205,14,best_offer=4 ok=4 parts=2 stripped=4
+V,5590,2019,18,122,171,197,49,best_offer=9 lot_or_range=2 nobatt=1 ok=18 parts=12 stripped=7
+V,7590,2019,13,200,200,230,26,best_offer=4 ok=13 parts=5 stripped=4
+V,3480 / 3481,2018,1,72,72,72,3,lot_or_range=1 ok=1 parts=1
+V,3580 / 3581 / 3583 / 3584,2018,1,75,75,75,4,best_offer=1 lot_or_range=1 ok=1 specless=1
+V,5481,2018,1,150,150,150,11,best_offer=2 ok=1 parts=4 stripped=4
+V,5581,2018,12,98,114,140,30,best_offer=1 lot_or_range=2 ok=12 parts=6 specless=1 stripped=8
+V,5370,2017,4,40,92,142,4,ok=4
+V,5471,2017,2,112,121,131,6,best_offer=1 nobatt=1 ok=2 parts=2
+V,5568,2016,0,,,,2,parts=1 stripped=1
+V,3400,2010,0,,,,1,parts=1
+V,3500,2010,6,62,70,74,8,ok=6 parts=1 specless=1
+D,D14260,2026,0,,,,2,new_openbox=2
+D,D15260,2026,1,698,698,698,3,multi_model=1 new_openbox=1 ok=1
+D,D15265,2026,0,,,,1,multi_model=1
+D,DC14250,2025,2,412,424,437,11,best_offer=1 new_openbox=8 ok=2
+D,DC14255,2025,0,,,,4,new_openbox=4
+D,DC15250,2025,39,237,300,336,106,best_offer=7 lot_or_range=2 multi_model=1 new_openbox=50 ok=39 parts=5 specless=2
+D,DC15255,2025,23,281,323,350,37,best_offer=2 multi_model=1 new_openbox=8 ok=23 parts=2 specless=1
+D,DC16250,2025,5,350,400,433,16,best_offer=1 new_openbox=9 ok=5 stripped=1
+D,DC16251,2025,19,414,447,575,36,best_offer=2 new_openbox=13 ok=19 parts=1 stripped=1
+D,DC16255,2025,4,527,584,639,9,new_openbox=5 ok=4
+D,Plus 2-in-1 DB04250,2025,11,549,600,680,18,best_offer=1 new_openbox=4 ok=11 parts=2
+D,Plus 2-in-1 DB04255,2025,4,381,465,575,8,best_offer=1 new_openbox=3 ok=4
+D,Plus 2-in-1 DB06250,2025,15,550,623,820,25,best_offer=3 lot_or_range=1 new_openbox=5 ok=15 parts=1
+D,Plus DB14250,2025,9,455,549,679,9,ok=9
+D,Plus DB16250,2025,11,699,750,925,37,new_openbox=23 ok=11 parts=1 specless=2
+D,Plus DB16255,2025,13,690,750,800,17,new_openbox=4 ok=13
