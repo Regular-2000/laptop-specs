@@ -3,6 +3,17 @@
 import json, csv, re, collections
 
 P = json.load(open('parsed.json'))
+import os
+if os.path.exists('parsed_html2.json'):          # 2026-12-13 sequential re-harvest of the models Dell blocked on 12-12
+    for k, v in json.load(open('parsed_html2.json')).items():
+        old = P.get(k)
+        if not old or not (old['mem']['type'] and old['disp']['res']):
+            v['read'] = '2026-12-13'; P[k] = v
+PDF = json.load(open('parsed_pdf.json')) if os.path.exists('parsed_pdf.json') else {}
+for k, v in PDF.items():                           # Dell PDF manuals (2010-2016 + service-manual-only models)
+    old = P.get(k)
+    if not old or not (old['mem']['type'] and old['disp']['res']):
+        P[k] = v
 cat = [l.rstrip('\n').split('\t') for l in open('catalog.tsv') if l.strip()]
 NAME = {}
 for g, s, n, c in cat:
@@ -123,7 +134,7 @@ def pwr_text(p):
         return 'Dell 4.5mm small barrel · ' + ws + (' + USB-C PD' if 'USB-C' in c else '')
     if 'USB-C' in c:
         return 'USB-C PD only · ' + ws
-    return ws + ' adapter|>Dell spec page gives wattage only — check the plug on the unit (most Inspiron/Vostro of this era use the 4.5 mm small barrel).'
+    return ws + ' adapter|>Dell’s document gives the wattage only — check the plug on the unit.'
 
 rows = []
 harvested = set()
@@ -141,13 +152,21 @@ for g, s, name, code, *_ in models:
     row.update(brand='inspiron', series=ser, model=nm, size=size,
                url=f'https://www.dell.com/support/home/en-us/product-support/product/{code}/overview')
     ok = False
-    if v and v['mem']['type'] and (v['sto']['25'] or v['sto']['m2'] or v['sto']['emmc']) and v['disp']['res']:
+    if v and v['mem']['type'] and (v['sto']['25'] or v['sto']['m2'] or v['sto']['emmc'] or v['sto'].get('msata')) and v['disp']['res']:
         ok = True
     if 'legacy' in s:
         row['_legacy'] = '1'
     if v:
         cpus = v['cpus']; ig = v['ig_gen']
         yr = year_of(name, code, cpus, v['gens'], ig)
+        if v.get('pdf'):
+            fy = re.search(r'\b(20[01]\d)\b', v.get('flag', ''))
+            gs = [int(g) for g in v['gens'] if str(g).isdigit()]
+            if fy: yr = int(fy.group(1))
+            elif yr and yr >= 2019 and gs and max(gs) <= 7:
+                yr = {2: 2011, 3: 2012, 4: 2014, 5: 2015, 6: 2016, 7: 2017}[max(gs)]
+            elif yr and yr >= 2017 and re.search(r'(?<!LP)DDR3', v['mem']['type'] or ''):
+                yr = None                           # DDR3 can't be a 2017+ Inspiron: let the catalogue year table place it
         row['year'] = str(yr or '')
         m = v['mem']
         row['gen'] = gen_key(m) if ok else 'unk'
@@ -171,6 +190,7 @@ for g, s, name, code, *_ in models:
             row['st_m2nvme'] = '1' if st['nvme'] else ''
             row['st_m2sata'] = '1' if st['m2sata'] else ''
         row['st_emmc'] = '1' if st['emmc'] else ''
+        row['st_msata'] = '1' if st.get('msata') else ''
         if st['lens'] == ['2230']: row['st_m2len'] = '2230'
         notes = []
         if len(st['lens']) > 1: notes.append('M.2 ' + '/'.join(st['lens']))
@@ -179,7 +199,7 @@ for g, s, name, code, *_ in models:
         row['st_note'] = ' · '.join(notes)
         tag = []
         if st['emmc']: tag.append('eMMC')
-        if st['25'] or st['m2sata']: tag.append('SATA')
+        if st['25'] or st['m2sata'] or st.get('msata'): tag.append('SATA')
         if st['nvme']: tag.append('NVMe')
         row['tag'] = '/'.join(tag) or ('?' if not ok else 'SATA')
         row['w11'] = w11(cpus, v['gens'], ig, yr)
@@ -195,12 +215,20 @@ for g, s, name, code, *_ in models:
         row['pwr'] = pwr_text(v['pwr'])
         row['bat'] = 'internal' if v['bat'] else ''
         row['bat_note'] = ' · '.join(v['bat'])
-        doc = v['doc'].split('/')[1]
-        row['note'] = f"Source: Dell {('Setup & Specifications' if re.search('s(etup)?[-_]?(and)?[-_]?spec|_ss|sns|ss$', doc, re.I) else 'Owner’s Manual')} on dell.com/support (HTML manual “{doc}”, read {TODAY})."
-        row['gpu_note'] = f'Dell spec page ({doc}), read {TODAY}. Inspiron/Vostro discrete GPUs are normally soldered, but the removable/soldered flag stays blank until a service manual is checked.'
-        row['scr_note'] = f'Dell spec page ({doc}), read {TODAY}. The panel actually fitted varies unit to unit — check the service-tag config.'
+        doc = v['doc'].split('/')[1] if '/' in v['doc'] else v['doc']
+        rd = v.get('read', TODAY)
+        row['note'] = f"Source: Dell {('Setup & Specifications' if re.search('s(etup)?[-_]?(and)?[-_]?spec|_ss|sns|ss$', doc, re.I) else 'Owner’s Manual')} on dell.com/support (HTML manual “{doc}”, read {rd})."
+        row['gpu_note'] = f'Dell spec page ({doc}), read {rd}. Inspiron/Vostro discrete GPUs are normally soldered, but the removable/soldered flag stays blank until a service manual is checked.'
+        row['scr_note'] = f'Dell spec page ({doc}), read {rd}. The panel actually fitted varies unit to unit — check the service-tag config.'
+        if v.get('pdf'):
+            row['note'] = f"Source: Dell {v['doc']} on dl.dell.com (read 2026-12-13; values pulled from the PDF by an automated extraction — spot-check odd ones)." + (f" Note: {v['flag']}." if v.get('flag') else '')
+            row['gpu_note'] = f"Dell {v['doc']}, read 2026-12-13. Soldered/removable GPU flag not checked."
+            row['scr_note'] = f"Dell {v['doc']}, read 2026-12-13. The panel actually fitted varies unit to unit."
+            gs = [int(g) for g in v['gens'] if str(g).isdigit()]
+            if yr and yr <= 2017: row['w11'] = '0'
+            elif gs and min(gs) >= 8: row['w11'] = '1'
         if not ok:
-            row['note'] = 'Partly harvested: Dell’s spec page for this model was only partly read before Dell rate-limited the pull (2026-12-12) — blank fields are not verified yet. ' + row['note']
+            row['note'] = 'Partly harvested: Dell’s documents for this model gave only part of the specs — blank fields are not verified yet. ' + row['note']
         harvested.add(code)
     else:
         n4 = num(name)
