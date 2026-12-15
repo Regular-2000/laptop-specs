@@ -470,7 +470,7 @@ OPEN / next:
   `tools/inspiron_pdf_to_parsed.py`). Shared guides flagged in the chip note (e.g. 3541/3542/3543, 14R 5420/15R 5520/SE 7420/7520).
   Still grey: most 2010–2011 setup-guide models (setup guides carry almost no specs), Vostro 3445/3446/3405/5470,
   17R 5720 / SE 7720, 5425 (2013), M421R/M431R/M521R, 12 5280 2-in-1.
-- HTML re-harvest (one request at a time, ~1 s gaps) of the 119 modern models running 2026-12-13 evening — merges next.
+- HTML re-harvest DONE 2026-12-15 (v2026.12.15.1): 119 models, one request at a time (~1–1.5 s gaps), no block. Raw `inspiron_raw/2026-12-13_dell_html_specs2.json`; 101 had spec tables (the rest are service manuals, covered by the PDF pass). 286/367 chips sourced.
 - Prices: DONE 2026-12-13 (v2026.12.13.1) — 40 SOLD searches in SM's signed-in Chrome, 25–35 s apart, no block;
   raw `ebay_raw/2026-12-13_inspiron_sold.json` (5,543 unique), builder `tools/sold_build_inspiron.py` (rows generated
   from the chips; numbers reused across eras routed by title CPU; code-less "Dell 14/16 Plus" titles only where one
@@ -491,7 +491,7 @@ SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP
 from GitHub Pages' Last-Modified header (automatic). Bump `data-v` + the visible text in the
 `<div id="ver">` with every commit that touches the site — date of the commit, `.2` / `.3` for more
 commits the same day, and a few words on what changed. That is how SM tells in the browser whether
-the newest version is live. Current: 2026.12.13.2.
+the newest version is live. Current: 2026.12.15.1.
 
 ## ⚠ Build note — specdata.js cache stamp
 The three HTML pages import the loader via `import('./specdata.js?b=YYYYMMDD')` (a cache
