@@ -49,6 +49,8 @@ def d_codeless(r):
 def era(t):
     """'new' (2019+ CPU), 'old' (2015- CPU) or None, from the title's CPU."""
     tg = title_gen(t)
+    if tg: return 'new' if tg >= 8 else 'old'          # the stated CPU wins over "Win 11" / "NVMe" (refurbs reinstall)
+    if re.search(r'\b[NJ][45]\d{3}\b|\bpentium\s*(silver|gold)\b|\bathlon\b', t, re.I): return 'new'
     if re.search(r'\bryzen\b|\bcore\s*ultra\b|\bultra\s*[579]\b|\bn[12]00\b|\bwindows\s*11\b|\bwin\s*11\b|\bddr[45]\b|\bnvme\b', t, re.I) or (tg and tg >= 8): return 'new'
     if (tg and tg <= 6) or re.search(r'\bwindows\s*(7|vista|xp)\b|\bwin\s*7\b|\bddr3\b|\bpentium\s*[bp]\d|\bcore\s*2\b|\bcore\s*i[357]\b(?!-?\d)', t, re.I): return 'old'
     return None
@@ -118,7 +120,7 @@ def main():
             others = {x.upper() for x in NUM.findall(t)} & line_nums[L] - set(nums)
             cc = 'multi_model' if others else classify(it, 'inspiron', c['model'], c['cpu'])
             cls[cc] += 1
-            audit.append([date, c['series'], c['model'], cc, it['price'], it.get('ship'), it['sold'], it.get('cond', ''), it['id'], it['q'], t])
+            audit.append([date, c['series'], c['year'], c['model'], cc, it['price'], it.get('ship'), it['sold'], it.get('cond', ''), it['id'], it['q'], t])
             if cc == 'ok': ok.append(it['price'])
         n = len(ok)
         row = dict(series=c['series'], model=c['model'], year=c['year'], n=n, p25='', median='', p75='', seen=sum(cls.values()),
@@ -135,7 +137,7 @@ def main():
             r[iN] = head + '. ' + tail if tail else head + '.'
     base = path[:-5]
     with open(base + '_classified.csv', 'w', encoding='utf-8', newline='') as f:
-        w = csv.writer(f, lineterminator='\n'); w.writerow(['date', 'series', 'chip', 'class', 'price', 'ship', 'sold', 'cond', 'item_id', 'query', 'title']); w.writerows(audit)
+        w = csv.writer(f, lineterminator='\n'); w.writerow(['date', 'series', 'year', 'chip', 'class', 'price', 'ship', 'sold', 'cond', 'item_id', 'query', 'title']); w.writerows(audit)
     with open(base + '_summary.csv', 'w', encoding='utf-8', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(summ[0].keys()), lineterminator='\n'); w.writeheader(); w.writerows(summ)
     priced = [s for s in summ if s['n'] >= THIN_N]
