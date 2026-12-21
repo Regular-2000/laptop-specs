@@ -49,6 +49,11 @@ Dell: T54FJ (E5430/E6430 family), F3YGT (7280–7490), GJKNX (5280–5590), E744
 Dell (2026-12-03): RJ40G (Latitude 5420/5520 + Precision 3560 — BTI RJ40G-BTI and Total Micro RJ40G-TM lists agree;
 42Wh WY9DX 3-cell is a SHORTER pack, not interchangeable). GRT01 (5421/5431/5521/5531 + Precision 3561/3571), 3HWPP (5401/5411/5501/5511 + Precision 3541/3551).
 Battery filter is now cross-page: Dell ⇄ Precision bar lists the other page's matches and links with ?bat=KEY.
+Dell (2026-12-20): **33YDH** family = Latitude 3380/3480/3490/3580/3590/3400/3500 (56Wh 4-cell 15.2 V; Dell 451-BCQY + BTI + Total Micro + Dell
+build sheets 7FHHV). The 3-cell is the trap: 3400/3500 factory 3-cell = **YRDD6** (Dell 1VX1H, SHORT cable 3GRNJ/T27F6); **WDX0R** (3x80/3x90
+factory 3-cell) only plugs into the LONG cable XRTPM that the 4-cell uses. 4-cell fills the 2.5″ bay (3-cell units carry HDD bracket WJ0KT).
+Detail per part/cable (volts, Wh, size, Dell P/Ns, sources, confidence): **`battery_parts.csv`** — the side sheet SM asked for; grid rows
+keep only the highlight + a link. Open: 3500 long-cable P/N (read a 4-cell 3500's label); 3x80/3x90 cable split unverified.
 HP: CC06 (8460p–8570p), VH08 (8x60w/8x70w), CS03XL (840 G3/G4), SS03XL (840 G5/G6),
 BT04XL (Folio 9470m), PR06 (4x30s), RR03XL (ProBook 440/450 G4/G5), SE03XL (ZBook 15 G3).
 
