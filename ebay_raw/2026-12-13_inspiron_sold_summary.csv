@@ -13,7 +13,7 @@ B,3595,2019,3,46,50,50,6,best_offer=2 ok=3 parts=1
 B,3790 / 3793,2019,54,144,196,239,101,best_offer=8 defect=1 lot_or_range=1 new_openbox=1 ok=54 parts=21 specless=2 stripped=13
 B,3480 / 3481,2018,0,,,,4,parts=3 specless=1
 B,3482,2018,3,32,35,40,5,best_offer=1 ok=3 parts=1
-B,3580 / 3581 / 3583 / 3584 / 3585,2018,96,90,104,129,175,best_offer=14 defect=1 lot_or_range=7 multi_model=1 ok=96 parts=35 specless=5 stripped=16
+B,3580 / 3581 / 3583 / 3584 / 3585,2018,94,90,104,129,175,best_offer=14 defect=1 lot_or_range=7 multi_model=1 ok=94 older_cpu=2 parts=35 specless=5 stripped=16
 B,3582,2018,3,65,80,84,5,multi_model=1 ok=3 specless=1
 B,3780 / 3781 / 3785,2018,4,102,118,138,22,best_offer=7 nobatt=1 ok=4 parts=6 stripped=4
 B,3576,2017,2,90,91,91,7,best_offer=1 ok=2 parts=2 stripped=2
@@ -67,7 +67,7 @@ P,7300,2020,4,194,198,202,10,nobatt=1 ok=4 parts=5
 P,7400,2020,1,160,160,160,4,lot_or_range=1 ok=1 parts=1 specless=1
 P,7500 / 7501,2020,9,183,199,249,22,best_offer=1 lot_or_range=1 ok=9 parts=4 specless=7
 P,7391,2019,5,162,168,185,13,best_offer=2 ok=5 parts=3 stripped=3
-P,7490,2019,5,162,200,225,9,best_offer=1 ok=5 parts=2 stripped=1
+P,7490,2019,3,212,225,232,9,best_offer=1 ok=3 older_cpu=2 parts=2 stripped=1
 P,7590,2019,5,250,255,280,10,lot_or_range=2 ok=5 parts=3
 P,7591,2019,14,198,237,267,25,lot_or_range=1 ok=14 parts=8 stripped=2
 P,7380,2018,5,90,130,130,5,ok=5

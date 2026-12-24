@@ -49,7 +49,7 @@ def intel_gen(c):
         m = re.search(r' (\d)\d\d', c); return 'C' + m.group(1)
     return None
 
-GEN_RX = [(r'HD Graphics 5[0-9]{2}\b', 6), (r'HD Graphics 6[0-9]{2}\b', 7), (r'UHD Graphics 6[0-9]{2}\b', 8),
+GEN_RX = [(r'(?<!U)HD Graphics 5[0-9]{2}\b', 6), (r'(?<!U)HD Graphics 6[0-9]{2}\b', 7), (r'UHD Graphics 6[0-9]{2}\b', 8),
           (r'Iris Plus Graphics 6[0-9]{2}', 8), (r'Iris Xe', 11), (r'HD Graphics (5500|5300|6000)', 5),
           (r'HD Graphics (4400|4200|5000|4600)', 4)]
 
@@ -171,7 +171,11 @@ for code, v in R.items():
     for p, g in GEN_RX:
         if re.search(p, gpu_t or allt):
             ig_gen = g; break
-    res[code] = dict(doc=v['doc'], cpus=c, gens=gens, ig_gen=ig_gen, mem=memory(mem_t), sto=storage(sto_t),
+    # Dell's own words win: "8th Generation Intel Core i5/i7" in the processor table (2026-12-24 fix)
+    wg = sorted({int(x) for x in re.findall(r'(\d{1,2})(?:st|nd|rd|th)\s+Gen(?:eration)?\s+(?:Intel\s+)?Core', cpu_t or allt, re.I)})
+    if wg and not gens:
+        gens = [str(x) for x in wg]; ig_gen = min(wg)
+    res[code] = dict(doc=v['doc'], cpus=c, gens=gens, ig_gen=ig_gen, gen_words=wg, mem=memory(mem_t), sto=storage(sto_t),
                      gpus=gpus(gpu_t), igpu=re.findall(r'(Intel (?:Iris Xe|Iris Plus|UHD|HD|Arc)[ \w]*?Graphics(?: \d{3,4})?|AMD Radeon(?: \w+)? Graphics|Radeon Vega \d+|Intel Graphics|Qualcomm Adreno)', gpu_t)[:3],
                      disp=display(dis_t), pwr=power(pw_t, port_t), bat=battery(bat_t or allt),
                      has=dict(cpu=bool(cpu_t), mem=bool(mem_t), sto=bool(sto_t), gpu=bool(gpu_t), dis=bool(dis_t), pw=bool(pw_t), bat=bool(bat_t)))

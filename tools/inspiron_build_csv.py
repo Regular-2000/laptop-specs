@@ -99,9 +99,12 @@ def w11(cpus, gens, ig, year):
     if year and year <= 2016: return '0'
     return ''
 
-def cpu_text(cpus, ig):
+def cpu_text(cpus, ig, words=None):
     if cpus:
         return ' · '.join(cpus[:8]) + (' …' if len(cpus) > 8 else '')
+    if words:
+        gs = ' / '.join(f'{g}th' for g in sorted(words))
+        return f'Intel {gs} gen Core (Dell spec table; exact CPU models not listed there)'
     if ig:
         return f'Intel {ig}th gen Core / Pentium / Celeron (per Dell\'s graphics table — CPU list not harvested yet)'
     return ''
@@ -203,7 +206,10 @@ for g, s, name, code, *_ in models:
         if st['nvme']: tag.append('NVMe')
         row['tag'] = '/'.join(tag) or ('?' if not ok else 'SATA')
         row['w11'] = w11(cpus, v['gens'], ig, yr)
-        row['cpu'] = cpu_text(cpus, ig)
+        wg = v.get('gen_words') or []
+        if not cpus and wg:                       # Dell's "Nth Generation Intel Core" line decides (mixed list -> check the CPU)
+            row['w11'] = '1' if min(wg) >= 8 else ('0' if max(wg) <= 7 else '')
+        row['cpu'] = cpu_text(cpus, ig, v.get('gen_words'))
         ig_txt = ', '.join(dict.fromkeys(x.strip() for x in v['igpu']))
         dg = []
         for gname in v['gpus']:

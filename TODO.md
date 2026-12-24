@@ -475,6 +475,11 @@ OPEN / next:
   60 with too few titles. Run sold_build_inspiron.py first after any chip change (audit carries series+year+chip).
   Also: era routing now trusts the title CPU over "Win 11" (old 2013 3521s were landing on the 2022 3521 chip).
 - Older Inspirons (2010–2016 grey chips): parked by SM 2026-12-15.
+- 2026-12-24 (v2026.12.24.1): CPU-generation fix — GEN_RX matched "UHD Graphics 620" as HD 620 (7th gen); now (?<!U)HD,
+  and Dell's own "Nth Generation Intel Core" line in the processor table wins when no CPU models are listed
+  (parsers + build_csv w11). ~40 chips moved 7th -> 8th/10th gen. 7490 (2019) lost its price: its "sales" were
+  Latitude 7490 i7-8650U titles, now dropped as older-CPU. eBay renamed result cards (li.s-card, title in
+  "primary" text) — the sold scraper needs that selector next sitting. 7786: targeted sold search, comps on chip.
 - HTML re-harvest DONE 2026-12-15 (v2026.12.15.1): 119 models, one request at a time (~1–1.5 s gaps), no block. Raw `inspiron_raw/2026-12-13_dell_html_specs2.json`; 101 had spec tables (the rest are service manuals, covered by the PDF pass). 286/367 chips sourced.
 - Prices: DONE 2026-12-13 (v2026.12.13.1) — 40 SOLD searches in SM's signed-in Chrome, 25–35 s apart, no block;
   raw `ebay_raw/2026-12-13_inspiron_sold.json` (5,543 unique), builder `tools/sold_build_inspiron.py` (rows generated
@@ -496,7 +501,7 @@ SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP
 from GitHub Pages' Last-Modified header (automatic). Bump `data-v` + the visible text in the
 `<div id="ver">` with every commit that touches the site — date of the commit, `.2` / `.3` for more
 commits the same day, and a few words on what changed. That is how SM tells in the browser whether
-the newest version is live. Current: 2026.12.15.2.
+the newest version is live. Current: 2026.12.24.1.
 
 ## ⚠ Build note — specdata.js cache stamp
 The three HTML pages import the loader via `import('./specdata.js?b=YYYYMMDD')` (a cache
