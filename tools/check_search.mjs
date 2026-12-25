@@ -29,6 +29,7 @@ const CASES=[
   ['yoga c940',['ideapad'],['hp'],/C940/],
   ['v15 g2 itl',['ideapad'],['dell'],/^V15 G2/],
   ['15ach6h',['ideapad'],['dell'],/^Legion 5 15/],
+  ['81we',['ideapad'],['dell','hp'],/^IdeaPad 3 15/],
 ];
 for(const [s,must,not,re] of CASES){
   const h=hits(s), b=new Set(h.map(d=>d.brand));

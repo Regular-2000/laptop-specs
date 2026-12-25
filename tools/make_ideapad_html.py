@@ -28,7 +28,7 @@ sub('<title>Dell Precision Timeline — RAM, GPU, Screens & Storage Reference</t
 sub('--accent:#4ea1ff', '--accent:#ef6a5a')
 sub('<h1>Dell Precision <small>· mobile workstations · RAM, GPU, screens &amp; storage by year</small></h1>',
     '<h1>Lenovo consumer <small>· IdeaPad · Flex · Yoga · Legion / LOQ · ThinkBook · V-series · RAM, storage, GPU &amp; screens by year</small></h1>')
-sub('placeholder="Model or GPU, e.g. 7540 / rtx a2000"', 'placeholder="Model, e.g. 15IIL05 / Yoga 7 / mx350"')
+sub('placeholder="Model or GPU, e.g. 7540 / rtx a2000"', 'placeholder="Model, e.g. 15IIL05 / 81WE / Yoga 7"')
 rsub(r'<div class="laddercap">tabs = product line.*?</div>',
      '<div class="laddercap">tabs = product line · <span style="text-transform:none;letter-spacing:0">Lenovo code: 15 = size · IIL / ALC… = CPU platform (I = Intel, A = AMD) · last digits = generation (05 = 2020, 6 = 2021, 7 = 2022, 8 = 2023, 9 = 2024, 10 = 2025) · blank = not verified, never a guess</span></div>')
 rsub(r'<footer>Dell Precision mobile workstations.*?</footer>',
