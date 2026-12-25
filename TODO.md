@@ -355,6 +355,21 @@ OPEN:
 - 3189 stays an alias on the 31x0 education row (soldered, already covered).
 - Not ***9 but not searchable either (only mentioned in notes): 5285, 7275, 7285 detachables, 5290 2-in-1, 7390 2-in-1.
 
+## 20. Latitude "NNNN 2-in-1" rows (2026-12-25)
+DONE: 3310 / 5290 / 5300 / 5310 / 7400 2-in-1, each its own row beside the laptop (`slotOf()` → tier + 0.6 for `/^[3579]\d{3} 2-in-1$/`; a future
+one needs only a CSV row). Sources: Dell Setup & Specifications + service manuals, cross-checked with 8 Dell build sheets in `bom/dell`.
+Why separate: 3310 = 4.5 mm charger (laptop 7.4 mm), 42Wh, 2230 only · 5290 = 12.3" detachable, LPDDR3 soldered, USB-C only · 7400 = LPDDR3
+soldered, USB-C only, own battery (G8F6M 52Wh / 78Wh) · 5300 / 5310 = nearly the same as the laptop (shared MXV9V battery family).
+- Prices: 3310 / 5300 / 5310 / 7400 from the saved Nov 30 pulls (`sold_build.py` rows with 2-in-1 titles only, Chromebooks out; 7400 n=6, thin).
+  5290 pair from one search on 2026-12-25 (`ebay_raw/2026-12-25_5290_sold.tsv`) — not in the pooled JSON, so sold_build.py does not touch them.
+- Fixed: the 3310 laptop had no 2-in-1 filter, its price mixed both ($99–154 → $82–130).
+- Odds: `typ_build.py` can now feed two rows from one pull (row_map.csv last 5 lines).
+OPEN:
+- **5310 laptop row says "USB-C PD · 65W" only; Dell's 5310 guide lists a 7.4 mm barrel (65 / 90 W) plus an optional USB-C adapter.** Not changed — SM's call.
+- 3310 2-in-1 battery: Dell P/N 1VX1H is also on Latitude 3400 / Vostro 5581 build sheets; `bat_fam` blank until the cable is checked by hand.
+- 7400 2-in-1 re-paste level 2 is a judgement (fan stays, but shield / foil / cables on top).
+- Not added: 7200 / 7210 / 7310 / 7390 / 7410 / 7420 2-in-1, 7320 Detachable, 5285, 7275, 7285, 9410 – 9450 variants.
+
 ## 15. Dell Precision page (started 2026-11-19)
 DONE: `precision.html` + `precision.csv` (see README "Dell Precision page"). SM's scope (2026-11-19): own page; per model
 the GPU option list + VRAM, removable (MXM / Dell module) vs soldered, likely-GPU odds; screen options (what existed +
@@ -507,7 +522,7 @@ SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP
 from GitHub Pages' Last-Modified header (automatic). Bump `data-v` + the visible text in the
 `<div id="ver">` with every commit that touches the site — date of the commit, `.2` / `.3` for more
 commits the same day, and a few words on what changed. That is how SM tells in the browser whether
-the newest version is live. Current: 2026.12.25.1.
+the newest version is live. Current: 2026.12.25.2.
 
 ## ⚠ Build note — specdata.js cache stamp
 The three HTML pages import the loader via `import('./specdata.js?b=YYYYMMDD')` (a cache

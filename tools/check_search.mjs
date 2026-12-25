@@ -22,6 +22,8 @@ const CASES=[
   ['840 g5',['hp'],['dell','precision','inspiron'],/840 G5/],
   ['t480',['thinkpad'],['getac','panasonic'],/T480/],
   ['7786',['inspiron'],['thinkpad'],/7786/],
+  ['3310 2-in-1',['dell'],['hp'],/^3310 2-in-1$/],
+  ['7400v',['dell'],['hp','thinkpad'],/^7400 2-in-1$/],
 ];
 for(const [s,must,not,re] of CASES){
   const h=hits(s), b=new Set(h.map(d=>d.brand));

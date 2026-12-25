@@ -87,7 +87,8 @@ def load_ebay():
     cpu = {}
     for b in ('dell', 'thinkpad', 'hp'):
         for x in csv.DictReader(open(os.path.join(ROOT, b + '.csv'), encoding='utf-8', newline='')): cpu[(b, x['model'])] = x['cpu']
-    rmap = {(r['brand'], r['pull_model']): r for r in rows}
+    rmap = collections.defaultdict(list)                  # one pull can feed several rows (7400 → 7400 + 7400 2-in-1)
+    for r in rows: rmap[(r['brand'], r['pull_model'])].append(r)
     best = {}
     for f in sorted(glob.glob(os.path.join(ROOT, 'ebay_raw', '*_active.json'))):
         d = json.load(open(f, encoding='utf-8'))
@@ -96,9 +97,9 @@ def load_ebay():
             p['date'] = d['date']; p['file'] = os.path.basename(f)
             best[(p['brand'], p['model'])] = p            # later files win
     res = {}
-    for k, p in best.items():
-        m = rmap.get(k)
-        if not m: print('!! eBay pull without row_map entry:', k); continue
+    for k in best:
+        if k not in rmap: print('!! eBay pull without row_map entry:', k)
+    for p, m in [(p, m) for k, p in best.items() for m in rmap.get(k, [])]:
         must = re.compile(m['must'], re.I); exc = re.compile(m['exclude'], re.I) if m['exclude'] else None
         mg = row_min_gen(cpu.get((p['brand'], m['csv_model']), ''))
         seen = set(); ram = collections.Counter(); ssd = collections.Counter(); kept = drop = 0; oldcpu = 0
@@ -161,7 +162,7 @@ def main():
                 note.append('eBay active listings (US), %s, search "%s"%s: %d listings counted (identical titles once; '
                             'lots, for-parts, spec ranges%s dropped), RAM stated in %d, SSD in %d. "none" = sold without '
                             'RAM / without a drive. 32 GB+ and 1 TB+ are mostly refurbisher upgrades.'
-                            % (q['date'], q['query'], (' — lead model ' + e['lead'] + ' only') if '/' in r[iM] else '',
+                            % (q['date'], q['query'], (' — lead model ' + e['lead'] + ' only') if '/' in r[iM] else ' — 2-in-1 titles only' if '2-in-1' in r[iM] else '',
                                e['kept'], (' and %d older-CPU look-alikes' % e['oldcpu']) if e['oldcpu'] else '', rn, sn))
             if us:
                 d = max(us, key=lambda x: U.num(x['n']))

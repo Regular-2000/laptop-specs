@@ -243,3 +243,8 @@ dell,5491,5491,\blatitude\b.*\b5491\b|\b5491\b.*\blatitude\b,\binspiron\b|\bvost
 dell,7389,7389,\blatitude\b.*\b7389\b|\b7389\b.*\blatitude\b,\binspiron\b|\bvostro\b|\bprecision\b|\boptiplex\b|\bxps\b|\brugged\b
 dell,5179,5179,\blatitude\b.*\b5179\b|\b5179\b.*\blatitude\b,\binspiron\b|\bvostro\b|\bprecision\b|\boptiplex\b|\bxps\b|\brugged\b
 dell,5289,5289,\blatitude\b.*\b5289\b|\b5289\b.*\blatitude\b,\binspiron\b|\bvostro\b|\bprecision\b|\boptiplex\b|\bxps\b|\brugged\b
+dell,3310,3310 2-in-1,^(?=.*\blatitude\b)(?=.*\b3310\b)(?=.*(?:\b2[- ]?in[- ]?1\b|\b2/1\b|\bconvertible\b|\bdetachable\b)),\binspiron\b|\bvostro\b|\bprecision\b|\bchrome(book)?\b
+dell,5290,5290 2-in-1,^(?=.*\blatitude\b)(?=.*\b5290\b)(?=.*(?:\b2[- ]?in[- ]?1\b|\b2/1\b|\bconvertible\b|\bdetachable\b)),\binspiron\b|\bvostro\b|\bprecision\b|\bchrome(book)?\b
+dell,5300,5300 2-in-1,^(?=.*\blatitude\b)(?=.*\b5300\b)(?=.*(?:\b2[- ]?in[- ]?1\b|\b2/1\b|\bconvertible\b|\bdetachable\b)),\binspiron\b|\bvostro\b|\bprecision\b|\bchrome(book)?\b
+dell,5310,5310 2-in-1,^(?=.*\blatitude\b)(?=.*\b5310\b)(?=.*(?:\b2[- ]?in[- ]?1\b|\b2/1\b|\bconvertible\b|\bdetachable\b)),\binspiron\b|\bvostro\b|\bprecision\b|\bchrome(book)?\b
+dell,7400,7400 2-in-1,^(?=.*\blatitude\b)(?=.*\b7400\b)(?=.*(?:\b2[- ]?in[- ]?1\b|\b2/1\b|\bconvertible\b|\bdetachable\b)),\binspiron\b|\bvostro\b|\bprecision\b|\bchrome(book)?\b

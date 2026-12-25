@@ -82,9 +82,14 @@ for m in ['5490', '5590', '5400', '5500', '5410', '5510', '5420', '5520', '5300'
           '7400', '7300', '7410', '7310', '7420', '7320', '3400', '3500', '3590', '3410', '3420', '3520', '3310',
           '9410', '9420', '9510', '9520']:
     ex = r'|\b2[- ]?in[- ]?1\b' if m[0] in '357' and m[1] in '45' else ''
-    if m in ('7390', '7400', '7410', '5300', '5310', '9410', '9510'): ex += r'|\b2[- ]?in[- ]?1\b|\b2/1\b'   # convertibles have no own row
+    if m in ('7390', '7400', '7410', '5300', '5310', '9410', '9510'): ex += r'|\b2[- ]?in[- ]?1\b|\b2/1\b'   # convertibles: own rows below, or none
+    if m == '3310': ex += r'|\b2[- ]?in[- ]?1\b|\b2/1\b'                        # 2-in-1 titles used to leak into the clamshell price
     if m == '7320': ex += r'|\bdetachable\b|\b2[- ]?in[- ]?1\b|\b2/1\b|\b2in1\b'
     ROWS[('dell', m)] = lat(m, ex) + ('',)
+# 2-in-1s with their own row (2026-12-25): same pulls as the clamshell, 2-in-1 titles only; Chromebook versions left out
+TWO = r'\b2[- ]?in[- ]?1\b|\b2/1\b|\bconvertible\b|\bdetachable\b'
+for m in ['3310', '5290', '5300', '5310', '7400']:
+    ROWS[('dell', m + ' 2-in-1')] = (r'^(?=.*\blatitude\b)(?=.*\b%s\b)(?=.*(?:%s))' % (m, TWO), D_EXC + r'|\bchrome(book)?\b', '')
 ROWS[(T, 'T480 / T480s / T580')] = (r'\bt[45]80\b', r'\bt480s\b|\bt470\b|\bt490\b', 'T480 + T580 titles; T480s not sampled')
 ROWS[(T, 'T490 / T490s / T495 / T590')] = (r'\bt49[05]\b|\bt590\b', r'\bt490s\b|\bt480\b|\bt14\b', 'T490 / T495 / T590 titles; T490s not sampled')
 ROWS[(T, 'T14 Gen 1 / T14s Gen 1 / T15')] = (tp('t14', 1), r'\bt14s\b|\bgen\s*1\d', 'T14 Gen 1 titles; T14s / T15 vary')
@@ -158,8 +163,8 @@ def q(vals, p):
 
 def classify(it, brand, model, cpu):
     t = it['t']; cond = it.get('cond', '')
-    if brand == 'dell' and re.match(r'^\d{4}$', model):
-        others = {x for x in LAT_TOK.findall(t) if x != model}
+    if brand == 'dell' and re.match(r'^\d{4}( 2-in-1)?$', model):
+        others = {x for x in LAT_TOK.findall(t) if x != model[:4]}
         if others: return 'multi_model'
     if re.search(r'parts', cond, re.I) or re.search(r'for parts|parts only|parts/repair|not working|\bas[- ]is\b|broken|no post|no boot|no power|cracked|bios lock|locked|🔒|bios pass', t, re.I): return 'parts'
     if DROP.search(t): return 'lot_or_range'
