@@ -148,7 +148,7 @@
     <div class="lg ddr3" data-g="ddr3">DDR3</div>
     <div class="lg ddr4" data-g="ddr4">DDR4</div>
     <div class="lg ddr5" data-g="ddr5">DDR5</div>
-    <div id="win11toggle" title="Show only Windows 11 eligible models">Win 11 only</div>
+    <div id="win11toggle" title="Show only models confirmed Windows 11 eligible. Rows not verified yet are hidden while this is on.">Win 11 only</div>
     <div id="rs232toggle" title="Show only models with a serial (RS-232 / DB9) port on the machine itself — native or factory option. Dock-only serial is listed in the detail panel but not counted.">⊶ RS-232</div>
     <div id="rptoggle" title="CPU re-paste difficulty. Click to cycle: any → easy or better (levels 1–2: bottom cover, no keyboard/board work) → anything short of pulling the motherboard (≤3). Models not yet verified are hidden while this is on.">🔧 Re-paste: any</div>
     <span class="stf" data-f="bay25" title="Has a 2.5″ SATA drive bay">2.5″ SATA</span>
@@ -188,7 +188,7 @@
 // ===== Data lives in dell.csv (universal schema shared with thinkpad.csv) =====
 // Columns: brand,series,model,year,col,size,cpu,gen,ram,slots,max,sold,w11,tag,stor,os,note
 // cache-bust the loader import so a stale browser-cached specdata.js can't mask data/logic updates
-const {loadCSV,loadAllBrands,showCompactList,rsLabel,rpLabel}=await import('./specdata.js?b=20261119c');
+const {loadCSV,loadAllBrands,showCompactList,rsLabel,rpLabel,w11Badge}=await import('./specdata.js?b=20261225');
 const D=await loadCSV('dell.csv');
 // Rugged / Rugged Extreme / XFR machines get their own column (all screen sizes grouped).
 // d.sz keeps the real screen-size column for sorting inside the Rugged column.
@@ -249,7 +249,7 @@ function makeChip(d){
   ch.innerHTML='<b>'+face+'</b><span>'+sub+'</span>';  // storage type only (RAM gen = colour)
   ch.onclick=()=>select(d,ch);
   ch.dataset.model=(d.m+' '+(d.aliases||'')+' '+(d.bat_fam||'')+' '+(d.pwr?d.pwr.split(String.fromCharCode(124,62))[0]:'')+(d.rs232>0?' rs232 rs-232 serial db9 com port':'')).toLowerCase();  // aliases + battery family + charger type all searchable
-  ch.dataset.gen=d.gen; ch.dataset.w11=d.w11;
+  ch.dataset.gen=d.gen; ch.dataset.w11=d.w11===undefined?'':d.w11;
   els.push({el:ch,d});
   return ch;
 }
@@ -364,7 +364,7 @@ function select(d,el){
   const dell=dellUrl(d);
   pC.innerHTML=
     '<h2>Latitude '+d.m+'</h2><div class="sub">'+d.y+' · '+d.size+' · '+
-    (d.w11?'<span class="badge b-yes">Win 11 ✓</span>':'<span class="badge b-no">No Win 11</span>')+
+    w11Badge(d)+
     (d.sold?'<span class="badge b-sold">Soldered RAM</span>':'')+'</div>'+
     '<a class="photo" href="'+imgSearch+'" target="_blank" rel="noopener" title="open image search">'+
       '<img src="'+imgSrc+'" alt="'+d.m+'" onerror="this.parentNode.classList.add(\'noimg\')">'+
@@ -430,7 +430,7 @@ document.getElementById('clist').onclick=async function(){
     if(sTxt) extras.push('search: "'+sTxt+'"');
     if(famFilt) extras.push((famFilt.kind==='bat'?'battery family ':'charger ')+famFilt.key);
     showCompactList({
-      models:all.filter(d=>genVis(d)&&(!w11Only||d.w11!==0)&&(!rsOnly||d.rs232>0)&&rpPass(d)&&(!sTxt||sTx(d).includes(sTxt))&&stPass(d)&&famPass(d)),
+      models:all.filter(d=>genVis(d)&&(!w11Only||d.w11===1)&&(!rsOnly||d.rs232>0)&&rpPass(d)&&(!sTxt||sTx(d).includes(sTxt))&&stPass(d)&&famPass(d)),
       brandLabel:'Dell Latitude', ctxKind:famFilt?famFilt.kind:(rsOnly?'rs232':(rpMax?'rp':null)),
       stOnKeys:[...stOn], allStOn:stOn.size===STKEYS.length, extras
     });
@@ -479,7 +479,7 @@ function apply(){
   let firstHit=null;
   els.forEach(({el,d})=>{
     const genOk=genVis(d);
-    const wOk=!w11Only||d.w11;
+    const wOk=!w11Only||d.w11===1;
     const rOk=(!rsOnly||d.rs232>0)&&rpPass(d);
     const sOk=!s||el.dataset.model.includes(s);
     const show=genOk&&wOk&&rOk&&sOk&&stPass(d)&&famPass(d);

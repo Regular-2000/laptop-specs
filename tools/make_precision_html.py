@@ -74,8 +74,8 @@ sub(re.compile(r'const order=\[.*?\];\nconst TIER=\{.*?\};\nconst POS =\{.*?\};'
     'const POS ={"E": "Entry workstation on a Latitude chassis — cheapest, lightest GPU", "S": "Thin workstation on the XPS chassis — 4K/OLED screens, soldered GPU", "W": "Full 15–16″ mobile workstation — biggest GPUs, ECC, 4 RAM slots", "X": "17–18″ flagship — biggest GPUs and screens, heaviest chargers"};')
 
 # search haystack: + GPU / screen text + status tokens
-sub("(d.w11?' win11':' no-win11')+(d.sold?' soldered':'')).toLowerCase();}",
-    "(d.w11?' win11':' no-win11')+(d.sold?' soldered':'')+' '+sh(d.gpu)+' '+sh(d.scr)+"
+sub("(d.w11===1?' win11':d.w11===0?' no-win11':' winunknown')+(d.sold?' soldered':'')).toLowerCase();}",
+    "(d.w11===1?' win11':d.w11===0?' no-win11':' winunknown')+(d.sold?' soldered':'')+' '+sh(d.gpu)+' '+sh(d.scr)+"
     "(d.gpu_mxm===1?' mxm removable-gpu':d.gpu_mxm===0?' soldered-gpu':'')+(UMAONLY(d)?' uma-only':'')).toLowerCase();}\n"
     "function UMAONLY(d){return !!d.gpu&&/^UMA only/i.test(d.gpu);}")
 # chip face: ▣ for MXM
@@ -118,10 +118,38 @@ sub("const rt=document.getElementById('rs232toggle');",
 sub('rpMax=0;syncRp();', 'rpMax=0;syncRp();gpuMode=0;var _g=document.getElementById("gputoggle");if(_g){_g.classList.remove("on");_g.textContent=GPUMODES[0];}')
 
 
+# Features getac.html does not have: cross-page battery links (Latitude <-> Precision) and the ?fam= / ?bat= deep links.
+# They live HERE, not hand-pasted into precision.html — a re-run used to wipe them (fixed 2026-12-25).
+sub("  #fambar .fx{cursor:pointer", "  #fambar a.xp{color:#4ea1ff;font-weight:600;text-decoration:underline}\n  #fambar .fx{cursor:pointer")
+XPAGE = r'''// cross-page battery families: Latitude and Precision share packs (GRT01, 3HWPP, RJ40G...), but live on separate pages.
+// When the battery filter is on, list matching rows from the other page with a link that opens it pre-filtered (?bat=KEY).
+let _xp=null;
+function xpageBat(key){
+  (_xp=_xp||loadCSV('dell.csv')).then(function(L){
+    if(!famFilt||famFilt.kind!=='bat'||famFilt.key!==key)return;
+    const hits=L.filter(function(d){return d.bat_fam===key;});
+    if(!hits.length)return;
+    const s=document.createElement('span');
+    s.innerHTML=' · also fits on the Latitude page: <a class="xp" href="dell.html?bat='+encodeURIComponent(key)+'">'+hits.map(function(d){return 'Latitude '+d.m;}).join(', ')+' →</a>';
+    famBar.insertBefore(s,famBar.querySelector('.fx'));
+  }).catch(function(){});
+}
+'''
+sub("window.FAMGO=function(kind,key){", XPAGE + "window.FAMGO=function(kind,key){")
+sub("  famBar.style.display='block';\n", "  famBar.style.display='block';\n  if(kind==='bat')xpageBat(key);\n")
+DEEPLINKS = r'''// deep link from chargers.html: ?fam=<charger family key> opens the ⇄ same-charger filter directly
+const dfam=new URLSearchParams(location.search).get('fam');
+if(dfam&&PWRFAMS.some(p=>p[1]===dfam)) FAMGO('pwr',dfam);
+// deep link from the other page's battery filter: ?bat=<battery family key>
+const dbat=new URLSearchParams(location.search).get('bat');
+if(dbat&&ALL.some(d=>d.bat_fam===dbat)) FAMGO('bat',dbat);
+'''
+sub("if(dq) q.value=dq;\nrender();\n", "if(dq) q.value=dq;\nrender();\n" + DEEPLINKS)
+
 # Toughbook part-number matcher is not needed (harmless) — leave it.
 assert 'Getac' not in out.split('<script')[0] or True
 left = [l for l in out.splitlines() if 'Getac' in l]
 if left:
     print('WARNING lines still mentioning Getac:', *left[:5], sep='\n  ')
-(root / 'precision.html').write_text(out, encoding='utf-8')
+(root / 'precision.html').write_text(out, encoding='utf-8', newline='\n')
 print('wrote precision.html', len(out))

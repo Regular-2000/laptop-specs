@@ -93,5 +93,5 @@ left = [l for l in out.splitlines() if re.search(r'Precision', l) and 'Latitude 
 if left:
     print('NOTE lines still mentioning Precision:', *[l.strip()[:120] for l in left[:6]], sep='\n  ')
 out = out.replace('💰 eBay sold (mid-2026)*', '💰 eBay sold (Dec 2026)*')
-(root / 'inspiron.html').write_text(out, encoding='utf-8')
+(root / 'inspiron.html').write_text(out, encoding='utf-8', newline='\n')
 print('wrote inspiron.html', len(out))

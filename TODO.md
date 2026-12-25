@@ -496,19 +496,25 @@ SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP
   (Chrome blocks a 2nd automatic download); never navigate the working tab away before the file is in Downloads.
 - Same spirit for any other site (UserBenchmark: ≤ ~30 page loads per sitting, captcha = hard stop).
 
+## ⚠ Build note — check before every push (2026-12-25)
+`python tools/check_site.py` must end with "OK to publish." After pushing, copy the changed files to the PC folder and run it with
+`--sync`: local and GitHub must be identical (on 2026-12-25 `dell.html`, `precision.html` and `precision.csv` were found 3 weeks behind).
+- Windows 11 blanks: 38 rows from 2017+ are blank = "check CPU". Fill `w11` with 0/1 once the CPU list is confirmed (1 Dell Latitude
+  31x0 row, 37 on the Inspiron page; many 2022+ ones are probably eligible).
+
 ## ⚠ Build note — front-page version line (EVERY commit)
 `index.html` shows "Version YYYY.MM.DD · <what changed>" at the bottom, plus "published <time>" read
 from GitHub Pages' Last-Modified header (automatic). Bump `data-v` + the visible text in the
 `<div id="ver">` with every commit that touches the site — date of the commit, `.2` / `.3` for more
 commits the same day, and a few words on what changed. That is how SM tells in the browser whether
-the newest version is live. Current: 2026.12.24.1.
+the newest version is live. Current: 2026.12.25.1.
 
 ## ⚠ Build note — specdata.js cache stamp
 The three HTML pages import the loader via `import('./specdata.js?b=YYYYMMDD')` (a cache
 buster, because GitHub Pages caches JS ~10 min without revalidating). CSV fetches use
 `{cache:'no-cache'}` so DATA edits show on a normal refresh with no stamp change. BUT
-whenever `specdata.js` ITSELF changes, bump the `?b=` stamp in all three HTML files or
-visitors keep running the stale loader. Current stamp: 20261119c (all six brand pages + index.html).
+whenever `specdata.js` ITSELF changes, bump the `?b=` stamp in ALL nine HTML files that load it (seven brand pages, index.html,
+chargers.html) or visitors keep running the stale loader. Current stamp: 20261225. `tools/check_site.py` fails if they differ.
 
 ## 9. Battery market research
 Fake-OEM problem: $20–35 "genuine" packs on eBay are counterfeit almost without

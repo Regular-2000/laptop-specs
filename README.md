@@ -31,6 +31,10 @@ sub-pages. Until then: prefer grouped rows and aliases over new chips.
 - `dell.html` / `thinkpad.html` / `hp.html` — pure renderers, one per brand
 - `getac.html` / `panasonic.html` — rugged renderers (cloned from `hp.html`, identical code
   except the brand config block: META/order/TIER/POS/YEAROS/WIN11Y). Fix a bug in one → fix both.
+- `precision.html` / `inspiron.html` — **GENERATED, never edit by hand**: `getac.html` → `tools/make_precision_html.py` →
+  `tools/make_inspiron_html.py`. Page-specific features (GPU rows, cross-page battery links, `?fam=` / `?bat=` links) live in the scripts.
+- `tools/check_site.py` — **run before every push** (`python tools/check_site.py`): CSV schema and values, cache stamps, version
+  line, generated pages, search cases (3530, 7490, a full Toughbook part number…). `--sync` also compares the folder with GitHub.
 - `dell.csv` / `thinkpad.csv` / `hp.csv` / `getac.csv` / `panasonic.csv` — ALL model data lives here (universal schema)
 - The rugged CSVs are NOT in `specdata.js` BRAND_FILES on purpose: `index.html` loads them itself
   (`EXTRA_CSV`), so adding them needed no change to the shared loader and no cache-stamp bump.
@@ -122,7 +126,7 @@ plus the time GitHub Pages published the page. Bump it with every commit — see
 - **Search syntax (rugged pages):** space-separated words are AND-ed; a leading `-` excludes
   (`-ddr3 -ddr4 serial`, `b300 -g7`). Haystack = model, aliases, CPU, size, RAM, charger/battery
   family plus status tokens: `serial`/`rs232` (has port), `native-serial`, `optional-serial`,
-  `portnone` (spec ports list shows none), `portunknown` (not verified), `win11` / `no-win11`, `soldered`.
+  `portnone` (spec ports list shows none), `portunknown` (not verified), `win11` / `no-win11` / `winunknown`, `soldered`.
 - **⊶ Serial button** cycles: any → has port (1 or 2) → native only (1) → confirmed NONE (0) →
   not verified (blank). Chip face shows `⊶` (native) or `⊶°` (option).
 - **gen = `unk`** → grey chip "RAM ?": the generation exists (needed for search / Mark lookup) but

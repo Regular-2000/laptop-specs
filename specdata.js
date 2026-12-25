@@ -7,7 +7,10 @@
 //   series - tab/group key (ThinkPad: T/X/X1/L/E/P; HP: PB/E7/E8/U/Z; Dell: empty)
 //   model  - display name; col - screen-size column (Dell grid: 15/14/13/12)
 //   gen    - RAM generation key: sdr|ddr1|ddr2|ddr3|ddr4|ddr5 (drives chip colour)
-//   sold   - 1 = soldered RAM;  w11 - 1 = Windows 11 eligible (empty = unknown/0)
+//   sold   - 1 = soldered RAM
+//   w11    - Windows 11 (Microsoft's CPU list): 1 = eligible, 0 = not eligible, blank = unverified / depends on
+//            the CPU fitted. The loader keeps blank as undefined ("Win 11 ? check CPU" badge) — except year ≤ 2016,
+//            where blank safely means 0 (no CPU on the list is that old). Never read blank as "no".
 //   tag    - short storage label shown on the chip face
 //   Structured storage columns (0/blank = no, 1 = present, 2 = optional/config-dependent):
 //     st_25sata  - 2.5″ SATA bay          st_msata  - mSATA slot
@@ -148,6 +151,12 @@ export function rsLabel(d){
   if(d.rs232===2) return 'Some units only — depends on sub-model or factory option, check the unit';
   if(d.rs232===0) return 'No';
   return 'Unverified';
+}
+// Windows 11 badge for the detail panels (shared by all seven renderers): yes / no / unverified
+export function w11Badge(d){
+  if(d.w11===1) return '<span class="badge b-yes">Win 11 ✓</span>';
+  if(d.w11===0) return '<span class="badge b-no">No Win 11</span>';
+  return '<span class="badge b-sold" title="Not verified for this row, or it depends on the CPU fitted: Intel 8th gen+ / Ryzen 2000+ is generally eligible">Win 11 ? check CPU</span>';
 }
 // CPU re-paste difficulty label (1–4, blank = unverified)
 export const RPTXT={1:'Very easy — bottom cover + heatsink only, fan stays in place',
@@ -423,7 +432,7 @@ export async function loadCSV(url){
     const y=get(r,'year'); if(y) o.y=+y;
     const col=get(r,'col'); if(col) o.col=+col;
     const sold=get(r,'sold'); if(sold) o.sold=+sold;
-    const w11=get(r,'w11'); o.w11=w11?+w11:0;
+    const w11=get(r,'w11'); if(w11!=='') o.w11=+w11; else if(o.y&&o.y<=2016) o.w11=0;   // undefined = unverified
     for(const k of ['st_25sata','st_msata','st_m2sata','st_m2nvme','st_ide','st_emmc']){
       const v=get(r,k); o[k]=v?+v:0;
     }
