@@ -15,7 +15,8 @@ REPO = 'Regular-2000/laptop-specs'
 CORE = ('brand series model year col size cpu gen ram slots max sold w11 tag').split()
 EXTRA = set('gpu gpu_note gpu_mxm gpu_mxm_note scr scr_note gpu_typ gpu_typ_note'.split())
 SERIES = {'dell': {''}, 'thinkpad': set('T X X1 L E P Z'.split()), 'hp': set('PB E7 E8 U Z'.split()),
-          'getac': set('FSVT'), 'panasonic': set('FCST'), 'precision': set('ESWX'), 'inspiron': set('BMPCVD')}
+          'getac': set('FSVT'), 'panasonic': set('FCST'), 'precision': set('ESWX'), 'inspiron': set('BMPCVD'),
+          'ideapad': set('IFYGTV')}
 GEN = {'sdr', 'ddr1', 'ddr2', 'ddr3', 'ddr4', 'ddr5', 'unk'}
 ALLOWED = {'sold': '01', 'w11': '01', 'rs232': '012', 'repaste': '1234', 'gpu_mxm': '012',
            **{k: '012' for k in ('st_25sata', 'st_msata', 'st_m2sata', 'st_m2nvme', 'st_ide', 'st_emmc')}}
@@ -69,18 +70,18 @@ def check_pages():
 
 
 def check_generators():
-    """precision.html and inspiron.html must be exactly what their generators produce."""
+    """precision.html, inspiron.html and ideapad.html must be exactly what their generators produce."""
     with tempfile.TemporaryDirectory() as t:
         t = pathlib.Path(t); (t / 'tools').mkdir()
         shutil.copy(ROOT / 'getac.html', t)
-        for page in ('precision', 'inspiron'):
+        for page in ('precision', 'inspiron', 'ideapad'):
             script = shutil.copy(ROOT / 'tools' / f'make_{page}_html.py', t / 'tools')
             r = subprocess.run([sys.executable, '-X', 'utf8', str(script)], capture_output=True, text=True, encoding='utf-8')
             if r.returncode: fail(f'make_{page}_html.py stopped: {(r.stderr or r.stdout).strip()[-200:]}'); return 'broken'
             if (t / f'{page}.html').read_text(encoding='utf-8') != (ROOT / f'{page}.html').read_text(encoding='utf-8'):
                 fail(f'{page}.html was edited by hand or is out of date — put the change in tools/make_{page}_html.py '
                      f'(or getac.html) and re-run it, otherwise the next run wipes it')
-    return 'precision + inspiron pages match their generators'
+    return 'precision + inspiron + ideapad pages match their generators'
 
 
 def check_search():

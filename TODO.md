@@ -502,6 +502,14 @@ OPEN / next:
   chip fits). 108 chips priced (74 with n >= 10). Thin / unpriced: most 2017-2018 7xxx and 2-in-1s, Vostro 3480/3580,
   5401/5405, 2026 Dell 14/15/16 (mostly new units, excluded). Next sitting >= 3 h after a previous one.
 
+## 21. Lenovo consumer page (started 2026-12-25)
+- [x] Specs for 762 IdeaPad / Flex / Yoga / Legion / LOQ / ThinkBook / V products from PSREF → `ideapad.csv`
+- [ ] eBay sold prices + likely RAM/SSD: one sitting, ≤ 40 searches, 20–30 s apart (model `tools/sold_build_inspiron.py` /
+  `typ_build_inspiron.py`; result cards are now `li.s-card`). Start with the lines that show up in lots: IdeaPad 3, Slim 3, S145 / S340,
+  330 / 320, Flex 5, Yoga 7 / C740 / 720 / 730, Legion 5, ThinkBook 14 / 15, V14 / V15.
+- [ ] Re-paste difficulty and “GPU soldered” flags: Lenovo HMM per model (blank for now)
+- [ ] The laptop-snbot spec lookup could read `ideapad.csv` too (not asked for yet)
+
 ## ⚠ eBay scraping pace — NEVER do rapid searches (SM's rule, 2026-11-16)
 On 2026-11-16 ~110 eBay search loads in one session at 4–9 s gaps got eBay to answer **403 on search** for
 SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP depend on eBay — don't burn it.
@@ -522,13 +530,13 @@ SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP
 from GitHub Pages' Last-Modified header (automatic). Bump `data-v` + the visible text in the
 `<div id="ver">` with every commit that touches the site — date of the commit, `.2` / `.3` for more
 commits the same day, and a few words on what changed. That is how SM tells in the browser whether
-the newest version is live. Current: 2026.12.25.2.
+the newest version is live. Current: 2026.12.25.3.
 
 ## ⚠ Build note — specdata.js cache stamp
 The three HTML pages import the loader via `import('./specdata.js?b=YYYYMMDD')` (a cache
 buster, because GitHub Pages caches JS ~10 min without revalidating). CSV fetches use
 `{cache:'no-cache'}` so DATA edits show on a normal refresh with no stamp change. BUT
-whenever `specdata.js` ITSELF changes, bump the `?b=` stamp in ALL nine HTML files that load it (seven brand pages, index.html,
+whenever `specdata.js` ITSELF changes, bump the `?b=` stamp in ALL ten HTML files that load it (eight brand pages, index.html,
 chargers.html) or visitors keep running the stale loader. Current stamp: 20261225. `tools/check_site.py` fails if they differ.
 
 ## 9. Battery market research

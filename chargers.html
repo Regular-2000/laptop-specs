@@ -163,7 +163,7 @@ async function raw(url){ // generic CSV → array of objects keyed by header (sp
   return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]??'').trim()])));
 }
 // laptop-specs model rows (lazy) — used for "which plug does model X take?" and live model counts
-const EXTRA=['getac.csv','panasonic.csv','precision.csv'];
+const EXTRA=['getac.csv','panasonic.csv','precision.csv','ideapad.csv'];
 function loadSpec(){
   if(!specLoading) specLoading=sm.loadAllBrands().then(async a=>{const x=await Promise.all(EXTRA.map(f=>sm.loadCSV(f).catch(()=>[])));SPEC=a.concat(...x);return SPEC;});
   return specLoading;
@@ -172,8 +172,9 @@ function loadSpec(){
 const PF_DELL=[[/7\.4mm barrel/i,'7.4mm barrel'],[/4\.5mm small barrel/i,'Dell 4.5mm small barrel'],[/legacy dell barrel/i,'legacy Dell barrel'],[/usb-c/i,'USB-C']];
 const PF={dell:PF_DELL,precision:PF_DELL,
   hp:[[/7\.4mm HP barrel/i,'7.4mm HP smart-pin'],[/4\.5mm blue tip/i,'4.5mm blue tip'],[/usb-c/i,'USB-C']],
+  ideapad:[[/4\.0mm round tip/i,'Lenovo 4.0mm round tip'],[/slim tip/i,'slim tip'],[/usb-c/i,'USB-C']],
   thinkpad:[[/16V barrel/i,'16V barrel'],[/round tip/i,'round tip'],[/slim tip/i,'slim tip'],[/usb-c/i,'USB-C']]};
-const PAGE={dell:['dell.html','Dell Latitude'],precision:['precision.html','Dell Precision'],hp:['hp.html','HP'],thinkpad:['thinkpad.html','ThinkPad'],getac:['getac.html','Getac'],panasonic:['panasonic.html','Panasonic']};
+const PAGE={dell:['dell.html','Dell Latitude'],precision:['precision.html','Dell Precision'],hp:['hp.html','HP'],thinkpad:['thinkpad.html','ThinkPad'],getac:['getac.html','Getac'],panasonic:['panasonic.html','Panasonic'],ideapad:['ideapad.html','Lenovo IdeaPad / Yoga / Legion']};
 const short=p=>{const j=p.indexOf(SEP);return j<0?p:p.slice(0,j);};
 function famsOf(d){
   const L=PF[d.brand]; if(!L||!d.pwr) return [];

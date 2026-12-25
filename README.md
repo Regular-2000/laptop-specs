@@ -31,8 +31,8 @@ sub-pages. Until then: prefer grouped rows and aliases over new chips.
 - `dell.html` / `thinkpad.html` / `hp.html` — pure renderers, one per brand
 - `getac.html` / `panasonic.html` — rugged renderers (cloned from `hp.html`, identical code
   except the brand config block: META/order/TIER/POS/YEAROS/WIN11Y). Fix a bug in one → fix both.
-- `precision.html` / `inspiron.html` — **GENERATED, never edit by hand**: `getac.html` → `tools/make_precision_html.py` →
-  `tools/make_inspiron_html.py`. Page-specific features (GPU rows, cross-page battery links, `?fam=` / `?bat=` links) live in the scripts.
+- `precision.html` / `inspiron.html` / `ideapad.html` — **GENERATED, never edit by hand**: `getac.html` → `tools/make_precision_html.py` →
+  `tools/make_inspiron_html.py` and `tools/make_ideapad_html.py` (both read precision.html). Page-specific features (GPU rows, cross-page battery links, `?fam=` / `?bat=` links) live in the scripts.
 - `tools/check_site.py` — **run before every push** (`python tools/check_site.py`): CSV schema and values, cache stamps, version
   line, generated pages, search cases (3530, 7490, a full Toughbook part number…). `--sync` also compares the folder with GitHub.
 - `dell.csv` / `thinkpad.csv` / `hp.csv` / `getac.csv` / `panasonic.csv` — ALL model data lives here (universal schema)
@@ -184,6 +184,24 @@ plus the time GitHub Pages published the page. Bump it with every commit — see
   browser 2026-12-12; raw text in `inspiron_raw/`, parsed by `tools/inspiron_parse.py` → `tools/inspiron_build_csv.py`.
 
 - Prices (2026-12-13): `python3 tools/sold_build_inspiron.py ebay_raw/2026-12-13_inspiron_sold.json [--write]` → `price` / `price_note` in inspiron.csv + rows in ebay_prices.csv; then `python3 tools/make_inspiron_html.py`. Same rules as `sold_build.py` (used/refurb single units, RAM or SSD stated, n ≥ 10 real, 5–9 thin, < 5 blank).
+
+## Lenovo consumer page (added 2026-12-25)
+
+- `ideapad.html` + `ideapad.csv` — IdeaPad, Flex / 2-in-1, Yoga / Slim, Legion / LOQ / IdeaPad Gaming, ThinkBook and V-series,
+  2015 → 2025. Brand key `ideapad`; `index.html` loads it via `EXTRA_CSV`. Series codes `I F Y G T V`.
+- **One chip = model line + generation + size** (SM, 2026-12-25). CPU versions (15IIL05 / 15ARE05…) share a chip only when RAM
+  generation, slot layout and drive types match; inside the chip the panel shows CPU / RAM / GPU / screen / charger per version.
+  Every full code is in `aliases`, plus the Intel “3i” spelling and the 4-character **machine type** from the label (81WE, 82H8…).
+- **Source:** Lenovo PSREF only, read page by page in SM's Chrome on 2026-12-25 (762 products). Raw text:
+  `lenovo_raw/2026-12-25_psref.json.gz`. Rebuild: `python3 tools/ideapad_build/run.py` (keeps price / typ / repaste columns by
+  series + model + year), then `python3 tools/make_ideapad_html.py`. Details in `tools/ideapad_build/README.md`.
+- **`max … as sold`** = Lenovo's biggest factory configuration (“offering”), not a tested ceiling.
+- **Years** come from Lenovo's generation number (05 = 2020 … 10 = 2025) or the model series; PSREF has no launch dates.
+- Charger wording: PSREF says “round tip” / “slim tip” / “USB-C”; the 4.0 × 1.7 mm size of the round tip comes from `chargers.csv`.
+  Pre-2018 sheets often give only the wattage → “45W adapter”, plug not stated.
+- A few PSREF sheets have empty tables; those facts come from the product's “Models” tab and the note says so.
+- **Left out on purpose:** Chromebooks, education-only (100e / 300e / 500w / 13w / 14w), 2026 models, Legion Go, tablets, pre-2015 and
+  China-only lines. No prices / RAM-SSD odds yet (TODO §21).
 
 ## Chargers page (added 2026-11-27)
 
