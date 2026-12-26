@@ -358,12 +358,13 @@ OPEN:
 ## 21. Latitude storage corrections (2026-12-26, v2026.12.26.3)
 DONE with SM's OK, from `STORAGE_HANDOFF.md` (local file) + factory configs in the bot's archive: 7490, 5290, 5490, 5400, 5510, 5410, 3530, E5470
 (Dell manuals); 7300, 7400, 5300, E5570 (SM hands-on, M.2 SATA works); 3300, 3310, 3380 (eMMC as optional).
-- Style for "one of several drives": 2.5″ = 2, the M.2 slot = 1, plus a "one main drive" note.
+- v2026.12.26.4, SM hands-on: up to and including the 3400 / 5400 the 2.5″ bay is ALWAYS there (`1`) next to the M.2 slot: use either, some units run
+  both. Set on E5440 / 5480 / 5490 / 5400 and the 15″ twins E5540 / 5580 / 5590 / 5500. Factory M.2 units usually lack the 2.5″ bracket + cable
+  (12 of 12 archived 5480 / 5490 / 5400). 5410 / 5510 and later, and the 5290, stay `2`.
 - `tag` (chip label, also printed by the bot) = "SATA/NVMe" on every row whose M.2 takes both (24 labels fixed).
 - LEFT AS IS, SM's call: **5424 Rugged** 2.5″ (Dell config of tag FLKMTG2 lists a 500 GB 2.5″ drive and an HDD carrier; SM doesn't remember a
   2.5″ slot) and **5414 Rugged**.
-- OPEN: 3300 / 3310 show "M.2 2280" (blank `st_m2len`), but Dell's manuals and all 4 archived units say 2230. 5500 M.2 SATA unproven. 5590 / 5580 / 5480
-  still use the older `2-22--` style.
+- 3300 / 3310 now say M.2 2230 (Dell's manuals + archived units). OPEN: 5500 M.2 SATA unproven; M.2 slot on 5580 / 5590 / 5500 still marked optional.
 
 ## 20. Latitude "NNNN 2-in-1" rows (2026-12-25)
 DONE: 3310 / 5290 / 5300 / 5310 / 7400 2-in-1, each its own row beside the laptop (`slotOf()` → tier + 0.6 for `/^[3579]\d{3} 2-in-1$/`; a future
@@ -540,7 +541,7 @@ SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP
 from GitHub Pages' Last-Modified header (automatic). Bump `data-v` + the visible text in the
 `<div id="ver">` with every commit that touches the site — date of the commit, `.2` / `.3` for more
 commits the same day, and a few words on what changed. That is how SM tells in the browser whether
-the newest version is live. Current: 2026.12.26.3.
+the newest version is live. Current: 2026.12.26.4.
 
 ## ⚠ Build note — specdata.js cache stamp
 The three HTML pages import the loader via `import('./specdata.js?b=YYYYMMDD')` (a cache
