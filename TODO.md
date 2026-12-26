@@ -163,8 +163,9 @@ his hands (PassMark for some) — same tester, same methodology, real bought-and
 upgraded configs. Plan: `owner_bench.csv` (model, config_as_tested, speedometer31,
 webxprt5, passmark, date, notes) → "🔬 field-tested" badge in the detail panel
 with the score on the surface and config-as-tested behind the ⓘ. Doubles as the
-personal-verification marker. Waiting on: SM dumping the numbers (any format —
-messy list is fine, will be normalized).
+personal-verification marker. Numbers are in:
+`owner_bench.csv` was rebuilt 2026-12-26 from SM's Google Sheet "LaptopSpeedTest" (54 tests). Still to do: the badge
+itself — only the Latitude 3140 row mentions its scores so far.
 
 ## 10. Official-link `url` column (added 2026-07-24)
 A manual `url` column now exists (last col, schema = 32). Empty = the page auto-links a
@@ -530,7 +531,7 @@ SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP
 from GitHub Pages' Last-Modified header (automatic). Bump `data-v` + the visible text in the
 `<div id="ver">` with every commit that touches the site — date of the commit, `.2` / `.3` for more
 commits the same day, and a few words on what changed. That is how SM tells in the browser whether
-the newest version is live. Current: 2026.12.25.4.
+the newest version is live. Current: 2026.12.26.1.
 
 ## ⚠ Build note — specdata.js cache stamp
 The three HTML pages import the loader via `import('./specdata.js?b=YYYYMMDD')` (a cache
