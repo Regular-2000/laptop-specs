@@ -12,7 +12,8 @@
 //            the CPU fitted. The loader keeps blank as undefined ("Win 11 ? check CPU" badge) — except year ≤ 2016,
 //            where blank safely means 0 (no CPU on the list is that old). Never read blank as "no".
 //   tag    - short storage label shown on the chip face
-//   Structured storage columns (0/blank = no, 1 = present, 2 = optional/config-dependent):
+//   Structured storage columns (0/blank = no, 1 = the slot / bay is there, even if the unit shipped
+//   without a drive in it, 2 = the slot / bay itself is only on some units):
 //     st_25sata  - 2.5″ SATA bay          st_msata  - mSATA slot
 //     st_m2sata  - M.2 slot, SATA drives  st_m2nvme - M.2 slot, NVMe drives
 //     st_ide     - IDE/PATA               st_emmc   - soldered eMMC
@@ -75,12 +76,14 @@
 
 // Human-readable storage string composed from the structured columns.
 export function genStor(d){
-  const p=[]; const opt=v=>v===2?' (opt)':'';
+  const p=[]; const opt=v=>v===2?' (some units)':'';   // 2 = the slot / bay itself is only on some units — not "shipped without a drive"
   if(d.st_ide){ const l=(d.st_note||'').includes('1.8″')?'1.8″ IDE (PATA)':'2.5″ IDE (PATA)'; p.push(l+opt(d.st_ide)); }
   if(d.st_25sata) p.push('2.5″ SATA'+opt(d.st_25sata));
   if(d.st_msata) p.push('mSATA'+opt(d.st_msata));
   const len=d.st_m2len||'2280';
-  if(d.st_m2sata&&d.st_m2nvme) p.push('M.2 '+len+' SATA/NVMe'+opt(Math.max(d.st_m2sata,d.st_m2nvme)));
+  if(d.st_m2sata&&d.st_m2nvme&&d.st_m2sata!==d.st_m2nvme)            // slot always there, second drive type only on some units
+    p.push('M.2 '+len+(d.st_m2nvme===1?' PCIe NVMe (SATA on some units)':' SATA (NVMe on some units)'));
+  else if(d.st_m2sata&&d.st_m2nvme) p.push('M.2 '+len+' SATA/NVMe'+opt(d.st_m2sata));
   else if(d.st_m2sata) p.push('M.2 '+len+' SATA'+opt(d.st_m2sata));
   else if(d.st_m2nvme) p.push('M.2 '+len+' PCIe NVMe'+opt(d.st_m2nvme));
   if(d.st_emmc) p.push('eMMC'+opt(d.st_emmc));
@@ -210,7 +213,7 @@ function buildReportHTML(o){
     }).join('');
     return '<div class="yr"><div class="y">'+(yr||'—')+'</div><div class="cc">'+chips+'</div></div>';
   }).join('\n');
-  const optNote=o.single?' · ° / dashed = '+ST_LABEL[o.single]+' optional / config-dependent':'';
+  const optNote=o.single?' · ° / dashed = '+ST_LABEL[o.single]+' only on some units':'';
   return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="UTF-8">'+
     '<meta name="viewport" content="width=device-width, initial-scale=1.0">'+
     '<title>'+escH(o.brandLabel+' — '+o.title)+'</title><style>'+
@@ -273,7 +276,7 @@ function drawReportImage(o){
   const subTxt=o.models.length+' rows (a chip may group several models)'+
     (o.extras.length?' · filters: '+o.extras.join(' · '):'')+' · '+o.date+' · '+o.src;
   const footTxt='Always verify the exact sub-model / configuration before buying'+
-    (o.single?' · ° / dashed = '+ST_LABEL[o.single]+' optional / config-dependent':'');
+    (o.single?' · ° / dashed = '+ST_LABEL[o.single]+' only on some units':'');
   let maxX=0; for(const it of items) if(!it.yearLabel) maxX=Math.max(maxX,it.x+it.w);
   meas.font='bold 28px '+FONT; const hw=meas.measureText(o.brandLabel+' — '+o.title).width;
   meas.font='14px '+FONT;      const sw=meas.measureText(subTxt).width;
@@ -338,7 +341,7 @@ export function showCompactList(opts){
   const x=document.createElement('span'); x.className='cmp-b cmp-x'; x.textContent='✕ close (Esc)'; top.appendChild(x);
   const subBits=[];
   if(extras.length) subBits.push('Other active filters: '+extras.join(' · '));
-  if(single) subBits.push('dashed chip = '+ST_LABEL[single]+' optional / config-dependent — verify exact config');
+  if(single) subBits.push('dashed chip = '+ST_LABEL[single]+' only on some units — verify exact config');
   if(subBits.length){
     const sub=document.createElement('div'); sub.className='cmp-sub';
     sub.textContent=subBits.join(' · '); top.appendChild(sub);
@@ -364,15 +367,15 @@ export function showCompactList(opts){
       if(mixBg(d.gen)){ch.style.background=mixBg(d.gen);ch.style.color='#fff';}
       ch.textContent=d.m+(optional?' °':'');
       ch.title=(d.series?d.series+' · ':'')+ctxOf(d,opts.ctxKind)+' · '+d.ram+' · max '+d.max+
-        (optional?' · '+ST_LABEL[single]+' optional/config-dependent':'');
+        (optional?' · '+ST_LABEL[single]+' only on some units':'');
       cc.appendChild(ch);
-      names.push(d.m+(optional?' (opt)':''));
+      names.push(d.m+(optional?' (some units)':''));
     }
     line.appendChild(cc); ov.appendChild(line);
     txt.push('  '+(yr||'—')+': '+names.join(' · '));
   }
   const foot=document.createElement('div'); foot.className='cmp-foot';
-  foot.textContent=(single?'° / dashed = slot optional or config-dependent — always verify the exact sub-model. ':'Always verify the exact sub-model. ')+'Source: '+src;
+  foot.textContent=(single?'° / dashed = slot only on some units — always verify the exact sub-model. ':'Always verify the exact sub-model. ')+'Source: '+src;
   ov.appendChild(foot);
   txt.push('','Always verify the exact sub-model/config. Source: '+src);
 

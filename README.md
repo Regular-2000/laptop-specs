@@ -56,7 +56,8 @@ plus the time GitHub Pages published the page. Bump it with every commit — see
   Snapshot: July 2026; 2018–2025 Dell / ThinkPad / HP rows (incl. ZBooks, Dragonfly, Dell rugged) re-measured Nov 30 2026 (`tools/sold_build.py`). Vintage (pre-2009) rows are flagged: the collector market trends
   *up*, so clean examples can sell well above the listed range.
 - Storage is structured (`st_25sata`, `st_msata`, `st_m2sata`, `st_m2nvme`, `st_ide`,
-  `st_emmc`, `st_m2len`, `st_note`) with 0/1/2 = no/yes/optional — this drives the
+  `st_emmc`, `st_m2len`, `st_note`) with 0/1/2 = no / the slot or bay is there (even if the unit shipped
+  without a drive) / slot or bay only on some units — this drives the
   filter chips and the generated storage description.
 - Chargers (`pwr`) and batteries (`bat`, `bat_note`): connector family + nickname +
   typical shipped wattage on the surface; part numbers, buying tips, and warnings go

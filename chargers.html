@@ -151,7 +151,7 @@ const SEP=String.fromCharCode(124,62); // the "short |> deep" separator used acr
 
 // ---------- data ----------
 let CARDS=[], MAKERS=[], SPEC=null, specLoading=null;
-const sm=await import('./specdata.js?b=20261226');
+const sm=await import('./specdata.js?b=20261226b');
 async function loadData(){
   const [c,m]=await Promise.all([raw('chargers.csv'),raw('charger_makers.csv')]);
   CARDS=c; MAKERS=m;

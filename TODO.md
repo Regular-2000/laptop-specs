@@ -364,7 +364,13 @@ DONE with SM's OK, from `STORAGE_HANDOFF.md` (local file) + factory configs in t
 - `tag` (chip label, also printed by the bot) = "SATA/NVMe" on every row whose M.2 takes both (24 labels fixed).
 - LEFT AS IS, SM's call: **5424 Rugged** 2.5″ (Dell config of tag FLKMTG2 lists a 500 GB 2.5″ drive and an HDD carrier; SM doesn't remember a
   2.5″ slot) and **5414 Rugged**.
-- 3300 / 3310 now say M.2 2230 (Dell's manuals + archived units). OPEN: 5500 M.2 SATA unproven; M.2 slot on 5580 / 5590 / 5500 still marked optional.
+- 3300 / 3310 now say M.2 2230 (Dell's manuals + archived units). v2026.12.26.5: 5500 M.2 SATA confirmed (Dell 5500 Setup and
+  Specifications: M.2 2280 SATA up to 512 GB); 5500 / 5580 / 5590 M.2 slot = `1`.
+- WORDING (SM): "(opt)" was confusing, because the SLOT is always there and only the SSD was a factory option. `1` = slot / bay is there even if the unit
+  shipped without a drive; `2` now shows as "(some units)" = the slot itself is only on some units.
+- OPEN: (a) M.2 still `2` on E5470 / E5570 / E5270 / E5440 / E5540 / E5250 / 3380: slot always there, or really only on some units? (b) the 5480 / 5490 / 5400
+  note says "some units can run both"; Dell says no for the 5500, and owners on Dell's forum say a 2.5″ drive and an M.2 2280 share the same space, so
+  "both" there means a short 2242 SSD in the WWAN slot. SM to decide on the wording.
 
 ## 20. Latitude "NNNN 2-in-1" rows (2026-12-25)
 DONE: 3310 / 5290 / 5300 / 5310 / 7400 2-in-1, each its own row beside the laptop (`slotOf()` → tier + 0.6 for `/^[3579]\d{3} 2-in-1$/`; a future
@@ -541,14 +547,14 @@ SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP
 from GitHub Pages' Last-Modified header (automatic). Bump `data-v` + the visible text in the
 `<div id="ver">` with every commit that touches the site — date of the commit, `.2` / `.3` for more
 commits the same day, and a few words on what changed. That is how SM tells in the browser whether
-the newest version is live. Current: 2026.12.26.4.
+the newest version is live. Current: 2026.12.26.5.
 
 ## ⚠ Build note — specdata.js cache stamp
 The three HTML pages import the loader via `import('./specdata.js?b=YYYYMMDD')` (a cache
 buster, because GitHub Pages caches JS ~10 min without revalidating). CSV fetches use
 `{cache:'no-cache'}` so DATA edits show on a normal refresh with no stamp change. BUT
 whenever `specdata.js` ITSELF changes, bump the `?b=` stamp in ALL ten HTML files that load it (eight brand pages, index.html,
-chargers.html) or visitors keep running the stale loader. Current stamp: 20261226. `tools/check_site.py` fails if they differ.
+chargers.html) or visitors keep running the stale loader. Current stamp: 20261226b. `tools/check_site.py` fails if they differ.
 
 ## 9. Battery market research
 Fake-OEM problem: $20–35 "genuine" packs on eBay are counterfeit almost without

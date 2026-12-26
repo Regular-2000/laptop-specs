@@ -191,7 +191,7 @@
 // ===== Data lives in hp.csv (universal schema shared with dell.csv / thinkpad.csv) =====
 // Columns: brand,series,model,year,col,size,cpu,gen,ram,slots,max,sold,w11,tag,stor,os,note
 // cache-bust the loader import so a stale browser-cached specdata.js can't mask data/logic updates
-const {loadCSV,loadAllBrands,showCompactList,rsLabel,rpLabel,w11Badge,attachBench,benchRow}=await import('./specdata.js?b=20261226');
+const {loadCSV,loadAllBrands,showCompactList,rsLabel,rpLabel,w11Badge,attachBench,benchRow}=await import('./specdata.js?b=20261226b');
 const ALL=await loadCSV('hp.csv');
 await attachBench(ALL);   // 🔬 our own speed tests (owner_bench.csv)
 
