@@ -410,6 +410,49 @@ export function showCompactList(opts){
   document.body.appendChild(ov);
 }
 
+// ===== 🔬 Field-tested speed (owner_bench.csv — SM's own benchmark runs) =====
+// One CSV row = one test. site_page (= brand / CSV name) + site_model (the EXACT `model` cell of that CSV) say which
+// chip it belongs to; both blank = the machine has no row on the site (iPhone, MacBook...). No name guessing here.
+// notes: text inside [square brackets] is for us and is never shown on the page.
+// attachBench(rows) adds d.bench=[tests] and makes the row findable by typing "field-tested"; benchRow(d) = panel row.
+// If the file can't be loaded the page simply works without it.
+export async function attachBench(list){
+  try{
+    const res=await fetch('owner_bench.csv',{cache:'no-cache'}); if(!res.ok) return;
+    const rows=parseCSV(await res.text()), head=rows.shift().map(h=>h.trim());
+    const at=new Map();
+    for(const r of rows){
+      const t=Object.fromEntries(head.map((h,i)=>[h,(r[i]||'').trim()]));
+      if(!t.site_model||!t.speedometer31) continue;
+      const k=t.site_page+'|'+t.site_model; if(!at.has(k)) at.set(k,[]); at.get(k).push(t);
+    }
+    for(const d of list){
+      const b=at.get(d.brand+'|'+d.m);
+      if(b){ d.bench=b; d.aliases=((d.aliases||'')+' field-tested').trim(); }
+    }
+  }catch(e){}
+}
+export function benchRow(d){
+  if(!d.bench) return '';
+  const pub=t=>t.notes.replace(/\s*\[[^\]]*\]/g,'').trim();
+  const ram=t=>t.ram_config.replace(/^(\d+) \(\1\)$/,'$1 (1 stick)').replace(/^(\d+)\s*/,'$1 GB ').trim();
+  const sp=t=>(+t.speedometer31+1e-9).toFixed(1);   // 7.35 → 7.4, same as the sheet
+  const named=t=>!t.model.endsWith(d.m);      // grouped chip or a variant: say which machine was tested
+  const tests=d.bench.map((t,i,a)=>{
+    const n=pub(t);
+    return '<div class="bt" style="margin-bottom:5px">'+(named(t)&&!(i&&a[i-1].model===t.model)?escH(t.model)+'<br>':'')+
+      '<b>Speedometer '+sp(t)+'</b>'+(t.webxprt5?' · WebXPRT '+escH(t.webxprt5):'')+(t.passmark?' · PassMark '+escH(t.passmark):'')+
+      '<br><span style="font-size:11.5px;color:var(--dim)">'+[t.cpu||t.cpu_gen,ram(t),n].filter(Boolean).map(escH).join(' · ')+'</span></div>';
+  }).join('');
+  const deep=d.bench.map(t=>'<b>'+sp(t)+'</b>: '+
+      [t.ram_type,t.storage,t.os,t.browser,t.date].filter(Boolean).map(escH).join(' · ')).join('<br>')+
+    '<br><br>Our own runs on real machines: Speedometer 3.1 and WebXPRT 5 in the browser, higher = faster. '+
+    'Rough scale from these tests: about 8 = 3rd-gen i5 · 10 = 4th-gen i5 · 16–18 = 8th-gen quad-core · 25–32 = 12th gen · 33–37 = Core Ultra 5. '+
+    'Two runs on one laptop can differ by about 20%, so ignore small gaps.';
+  return '<div class="row bench"><div class="k">🔬 Field-tested speed <span class="infoBtn" style="text-transform:none" title="how it was tested" onclick="const d=this.closest(&quot;.row&quot;).querySelector(&quot;.deep&quot;);d.style.display=d.style.display===&quot;block&quot;?&quot;none&quot;:&quot;block&quot;">ⓘ</span></div>'+
+    '<div class="v">'+tests+'<div class="deep">'+deep+'</div></div></div>';
+}
+
 // Load a CSV file and return an array of model objects using the short
 // property names the renderers expect (m, y, col, gen, ram, ...).
 export async function loadCSV(url){

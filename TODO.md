@@ -157,15 +157,14 @@ Lenovo round tip (R50/Z60m chargers!), Lenovo slim tip, HP 7.4mm smart-pin
 allowed and encouraged — this is a reference diagram, not an eBay condition
 disclosure. Blocked on: photosession room availability.
 
-## 8. Field-tested owner benchmarks 🔬
-SM has Speedometer 3.1 + WebXPRT 5 results for EVERY machine that passed through
-his hands (PassMark for some) — same tester, same methodology, real bought-and-
-upgraded configs. Plan: `owner_bench.csv` (model, config_as_tested, speedometer31,
-webxprt5, passmark, date, notes) → "🔬 field-tested" badge in the detail panel
-with the score on the surface and config-as-tested behind the ⓘ. Doubles as the
-personal-verification marker. Numbers are in:
-`owner_bench.csv` was rebuilt 2026-12-26 from SM's Google Sheet "LaptopSpeedTest" (54 tests). Still to do: the badge
-itself — only the Latitude 3140 row mentions its scores so far.
+## 8. Field-tested owner benchmarks 🔬 — DONE 2026-12-26 (v2026.12.26.2)
+`owner_bench.csv` = SM's own runs (Speedometer 3.1, WebXPRT 5, PassMark for some), one row per test, taken from his Google
+Sheet "LaptopSpeedTest". Panels show a "🔬 Field-tested speed" row; typing `field-tested` in a page search lights every tested chip.
+- **New test = one new CSV row.** `site_page` = CSV name (dell, hp, thinkpad, inspiron, precision...), `site_model` = the EXACT
+  `model` cell of that CSV. Both blank = no row on the site (iPhone, MacBook, Cubi...). `tools/check_site.py` fails if it doesn't match.
+- `notes`: short text shows on the page; anything inside [square brackets] stays private to the file (the repo itself is public).
+- Code: `attachBench()` + `benchRow()` in `specdata.js`. Renaming a grouped `model` cell means updating `site_model` too.
+- Open: Inspiron 3501 11th gen scored 13.1, below the 10th-gen one (18.8) — looks like a bad run, retest if one turns up.
 
 ## 10. Official-link `url` column (added 2026-07-24)
 A manual `url` column now exists (last col, schema = 32). Empty = the page auto-links a
@@ -531,14 +530,14 @@ SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP
 from GitHub Pages' Last-Modified header (automatic). Bump `data-v` + the visible text in the
 `<div id="ver">` with every commit that touches the site — date of the commit, `.2` / `.3` for more
 commits the same day, and a few words on what changed. That is how SM tells in the browser whether
-the newest version is live. Current: 2026.12.26.1.
+the newest version is live. Current: 2026.12.26.2.
 
 ## ⚠ Build note — specdata.js cache stamp
 The three HTML pages import the loader via `import('./specdata.js?b=YYYYMMDD')` (a cache
 buster, because GitHub Pages caches JS ~10 min without revalidating). CSV fetches use
 `{cache:'no-cache'}` so DATA edits show on a normal refresh with no stamp change. BUT
 whenever `specdata.js` ITSELF changes, bump the `?b=` stamp in ALL ten HTML files that load it (eight brand pages, index.html,
-chargers.html) or visitors keep running the stale loader. Current stamp: 20261225. `tools/check_site.py` fails if they differ.
+chargers.html) or visitors keep running the stale loader. Current stamp: 20261226. `tools/check_site.py` fails if they differ.
 
 ## 9. Battery market research
 Fake-OEM problem: $20–35 "genuine" packs on eBay are counterfeit almost without

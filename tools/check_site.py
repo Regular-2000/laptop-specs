@@ -59,6 +59,22 @@ def check_csvs():
     return f'{total} rows in {len(SERIES)} CSVs'
 
 
+def check_bench():
+    """owner_bench.csv: every test must point at exactly one existing row (or at none: both cells blank)."""
+    rows = list(csv.DictReader(io.StringIO(text('owner_bench.csv'), newline='')))
+    names = {b: Counter(r['model'].strip() for r in csv.DictReader(io.StringIO(text(b + '.csv'), newline=''))) for b in SERIES}
+    hit = set()
+    for n, r in enumerate(rows, 2):
+        pg, m, at = r['site_page'], r['site_model'], f"owner_bench.csv row {n} ({r['model']})"
+        for k in ('speedometer31', 'webxprt5', 'passmark'):
+            if r[k] and not re.fullmatch(r'\d+(\.\d+)?', r[k]): fail(f"{at}: {k} = '{r[k]}' is not a number")
+        if not pg and not m: continue
+        c = names.get(pg, {}).get(m, 0)
+        if c != 1: fail(f"{at}: site_page/site_model '{pg}' / '{m}' matches {c} rows, must be exactly 1")
+        hit.add((pg, m))
+    return f'{len(rows)} tests on {len(hit)} site rows'
+
+
 def check_pages():
     stamps = {}
     for p in sorted(ROOT.glob('*.html')):
@@ -113,7 +129,7 @@ def check_sync():
 if __name__ == '__main__':
     try: sys.stdout.reconfigure(encoding='utf-8')
     except AttributeError: pass
-    steps = [('Data', check_csvs), ('Pages', check_pages), ('Generators', check_generators), ('Search', check_search)]
+    steps = [('Data', check_csvs), ('Speed tests', check_bench), ('Pages', check_pages), ('Generators', check_generators), ('Search', check_search)]
     if '--sync' in sys.argv: steps.append(('Sync', check_sync))
     for name, fn in steps:
         n = len(fails)

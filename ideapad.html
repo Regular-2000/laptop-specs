@@ -196,8 +196,9 @@
 // ===== Data lives in ideapad.csv (universal schema shared with dell.csv / thinkpad.csv) =====
 // Columns: brand,series,model,year,col,size,cpu,gen,ram,slots,max,sold,w11,tag,stor,os,note
 // cache-bust the loader import so a stale browser-cached specdata.js can't mask data/logic updates
-const {loadCSV,loadAllBrands,showCompactList,rsLabel,rpLabel,w11Badge}=await import('./specdata.js?b=20261225');
+const {loadCSV,loadAllBrands,showCompactList,rsLabel,rpLabel,w11Badge,attachBench,benchRow}=await import('./specdata.js?b=20261226');
 const ALL=await loadCSV('ideapad.csv');
+await attachBench(ALL);   // 🔬 our own speed tests (owner_bench.csv)
 
 const GENLABEL={unk:"Not verified yet",sdr:"SDRAM (PC100/133)",ddr1:"DDR",ddr2:"DDR2",ddr3:"DDR3 / LPDDR3",ddr4:"DDR4 / LPDDR4x",ddr5:"DDR5 / LPDDR5(x)"};
 // OS typically shipped/preinstalled, by release year
@@ -388,6 +389,7 @@ function select(d,el,sk){
     '<div class="linklabel">'+(d.url?'Official Lenovo spec sheet (PSREF):':'Look up on Lenovo PSREF'+(models.length>1?' (per model)':'')+':')+'</div>'+
     '<div class="links">'+linkHtml+'</div>'+
     '<div class="row"><div class="k">CPU</div><div class="v">'+BYV(d.cpu)+'</div></div>'+
+    benchRow(d)+
     '<div class="row"><div class="k">Memory</div><div class="v">'+BYV(d.ram)+'<br>'+d.slots+' · max <b>'+d.max+'</b></div></div>'+
     '<div class="row"><div class="k">Storage</div><div class="v">'+d.stor+'</div></div>'+
     (d.gpu?'<div class="row"><div class="k">🎮 Graphics options</div><div class="v gpul">'+DEEP(BYV(d.gpu)+(d.gpu_note?' '+String.fromCharCode(124,62)+' '+d.gpu_note:''))+'</div></div>':'<div class="row"><div class="k">🎮 Graphics options</div><div class="v rsu">Not verified yet</div></div>')+
