@@ -41,7 +41,7 @@ HD 8790M configs) — harvest during UB runs.
   FOUND WHILE DOING IT (need SM's call): (a) no Latitude **3510** row in dell.csv (UBM has 1,694 PCs;
   raw is saved, unmapped); (b) the **7490** row says "M.2 2280 PCIe NVMe" only (`st_m2sata` blank), but the
   drives actually found in 7490s are mostly M.2 **SATA** (SC311, Micron 1100, KSG60) — the slot
-  takes both, like the 5490 / 7390 rows already say; `st_m2sata` should probably be 1; (c) UBM "Latitude 5450"/"3450" ids 26364/15754
+  takes both, like the 5490 / 7390 rows already say; `st_m2sata` should probably be 1 — **DONE 2026-12-26, see §21**; (c) UBM "Latitude 5450"/"3450" ids 26364/15754
   look like the 2015 Broadwell machines (low ids from the 2015–16 range, not opened yet) — check
   the CPU list before mapping them to the 2024 rows.
 
@@ -355,6 +355,16 @@ OPEN:
 - 3189 stays an alias on the 31x0 education row (soldered, already covered).
 - Not ***9 but not searchable either (only mentioned in notes): 5285, 7275, 7285 detachables, 5290 2-in-1, 7390 2-in-1.
 
+## 21. Latitude storage corrections (2026-12-26, v2026.12.26.3)
+DONE with SM's OK, from `STORAGE_HANDOFF.md` (local file) + factory configs in the bot's archive: 7490, 5290, 5490, 5400, 5510, 5410, 3530, E5470
+(Dell manuals); 7300, 7400, 5300, E5570 (SM hands-on, M.2 SATA works); 3300, 3310, 3380 (eMMC as optional).
+- Style for "one of several drives": 2.5″ = 2, the M.2 slot = 1, plus a "one main drive" note.
+- `tag` (chip label, also printed by the bot) = "SATA/NVMe" on every row whose M.2 takes both (24 labels fixed).
+- LEFT AS IS, SM's call: **5424 Rugged** 2.5″ (Dell config of tag FLKMTG2 lists a 500 GB 2.5″ drive and an HDD carrier; SM doesn't remember a
+  2.5″ slot) and **5414 Rugged**.
+- OPEN: 3300 / 3310 show "M.2 2280" (blank `st_m2len`), but Dell's manuals and all 4 archived units say 2230. 5500 M.2 SATA unproven. 5590 / 5580 / 5480
+  still use the older `2-22--` style.
+
 ## 20. Latitude "NNNN 2-in-1" rows (2026-12-25)
 DONE: 3310 / 5290 / 5300 / 5310 / 7400 2-in-1, each its own row beside the laptop (`slotOf()` → tier + 0.6 for `/^[3579]\d{3} 2-in-1$/`; a future
 one needs only a CSV row). Sources: Dell Setup & Specifications + service manuals, cross-checked with 8 Dell build sheets in `bom/dell`.
@@ -530,7 +540,7 @@ SM's own Chrome (eBay home still worked). SM's own buying/selling account and IP
 from GitHub Pages' Last-Modified header (automatic). Bump `data-v` + the visible text in the
 `<div id="ver">` with every commit that touches the site — date of the commit, `.2` / `.3` for more
 commits the same day, and a few words on what changed. That is how SM tells in the browser whether
-the newest version is live. Current: 2026.12.26.2.
+the newest version is live. Current: 2026.12.26.3.
 
 ## ⚠ Build note — specdata.js cache stamp
 The three HTML pages import the loader via `import('./specdata.js?b=YYYYMMDD')` (a cache
